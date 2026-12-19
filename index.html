@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lauschendes Tal</title>
+<meta name="claude:search" content="Ein ruhiges Ökosystem-Spiel über ein Tal mit Bach, Wiesen, Äckern, Hecken und Wald. Man lauscht, schaut in der Nahansicht genau hin und entscheidet Jahreszeit für Jahreszeit, was man pflanzt, mäht oder wachsen lässt. Eine Kartenansicht in Feldern, dazu ein Feldbuch, eine Gegend aus sieben Tälern um einen See und ein begehbares 3D-Tal zu Fuß. Ähnlich einer Lebenssimulation oder einem Gartenspiel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: still, aufmerksam, warm – ein Feldbuch, kein Dashboard
+   IDEA: das Notizbuch eines Menschen, der ein Tal kennenlernt
+   PICTURE: das Tal selbst, von oben, Kachel für Kachel
+   COLOUR and TYPE: Moos, Ocker, Bachblau; Alegreya Sans
+   LAYOUT: eine Spalte, Karte oben, Feldnotiz darunter, Jahr-Knopf unten */
+:root{color-scheme:light dark;--bg:light-dark(#dfe7d5,#0f1712);--panel:light-dark(#f7f9f2,#19241d);--ink:light-dark(#17221a,#e3ebde);--muted:light-dark(#566659,#9db0a1);--line:light-dark(#c6d3bd,#2b3a30);--moss:light-dark(#2f6b3f,#7cc08b);--mossbg:light-dark(#2f6b3f,#3f8a52);--sun:#e5b437;--loss:light-dark(#8b5a3c,#d49a72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:92px}
+.wrap{max-width:520px;margin:0 auto;padding:0 12px}
+header{padding:14px 0 8px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font-size:30px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
+.yr{color:var(--muted);font-size:15px;margin-top:2px}
+.bud{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:14px;color:var(--muted);white-space:nowrap;flex:none}
+.bud>div{display:flex;align-items:center}
+.dots{display:inline-flex;gap:3px;vertical-align:middle;margin-left:4px}
+.dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;display:block}
+.dots i.on{background:currentColor}
+.k{color:var(--moss)}.m{color:#3b8fc4}
+nav{display:flex;gap:6px;margin:4px 0 10px}
+nav button{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;font:inherit;font-size:16px;font-weight:500}
+nav button[aria-selected=true]{background:var(--mossbg);color:#fff;border-color:transparent}
+.map{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;padding:2px;background:#5c7a45;border-radius:14px;overflow:hidden;position:relative;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.t{position:relative;aspect-ratio:1;overflow:hidden;border:0;padding:0;cursor:pointer;border-radius:3px;background:#86ad55}
+.t:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+.t.sel{box-shadow:inset 0 0 0 3px #fff8d8}
+.t.acker{background:repeating-linear-gradient(115deg,#d2b266 0 5px,#c09f55 5px 8px)}
+.t.wiese{background:#83ab55}.t.wiese.dung{background:#6f9e47}
+.t.brache{background:#a8b462}.t.wald{background:#305a30}.t.feucht{background:#6a9d86}
+.t.hof{background:#b49a7d}
+.t .f{position:absolute;width:18%;height:18%;border-radius:50%}
+.t .s{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5f8f45,#284f27 70%);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.t .r{position:absolute;inset:22% 18%;background:#8a4b3a;border-radius:2px;box-shadow:0 3px 0 #6b3a2c}
+.t .weg{position:absolute;left:0;right:0;top:43%;height:13%;background:#9c8664;box-shadow:inset 0 0 0 1.5px rgba(70,52,30,.35);z-index:1}
+.t .weg.v{left:44%;right:auto;width:12%;top:0;bottom:0;height:auto}
+.t .s.n{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(#3e6a42,#1f3f26)}
+.t .tw{position:absolute;border-radius:50%;box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
+.t .log{position:absolute;left:18%;width:52%;bottom:20%;height:9%;background:#7a5a3a;border-radius:4px;transform:rotate(-18deg);box-shadow:0 1px 0 #4f3a24}
+.t .damm{position:absolute;left:8%;right:8%;top:46%;height:12%;background:#6b4a2a;border-radius:3px;box-shadow:0 2px 0 #4a3420}
+.t .gb{position:absolute;left:16%;right:16%;top:20%;height:14%;background:#6a4a2a;border-radius:2px;box-shadow:inset 0 -3px 0 #4f8a34;opacity:.85}
+.t .gb.gk{background:#c9a24a;box-shadow:inset 0 -3px 0 #e2c470}.t .gb.gw{background:#6a4a2a;box-shadow:inset 0 -4px 0 #7fbf4a}
+.t .w{position:absolute;width:22%;height:12%;border-radius:50%;background:#bfe0ea;opacity:.8}
+.t .mk{position:absolute;left:6%;bottom:6%;display:flex;gap:2px;z-index:1}
+.t .mk i{width:7px;height:7px;border-radius:50%;border:1px solid rgba(0,0,0,.35)}
+.t .q{position:absolute;inset:8%;border:2.5px dashed #fff8d8;border-radius:50%;z-index:1;display:grid;place-items:center;color:#fff8d8;font-weight:800;font-size:15px;text-shadow:0 1px 2px #000;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(.86)}}
+@media (prefers-reduced-motion:reduce){.t .q{animation:none}}
+.gring{width:100%;height:auto;display:block;margin:4px 0 8px}.gring g[data-g]{cursor:pointer}.gring text{font:600 11px system-ui,sans-serif;fill:var(--ink)}
+.tv{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.tv b{display:block}.tv>div{flex:1 1 auto;min-width:0}.tv .btn{width:auto;margin:2px 0 0 auto;flex:none}
+.besuch{background:#efe6cf;border-radius:10px;padding:8px 10px;margin:0 0 8px;font-size:15px}
+.mitsp{margin:10px 0 4px;padding-top:6px;border-top:1px solid var(--line)}.mitsp summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.mitsp textarea,.mitsp input:not([type=file]),#gegendp textarea{display:block;width:100%;margin:4px 0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:16px}
+.brief{border-left:3px solid #c9a85e;padding:4px 0 4px 10px;font-style:italic}.filebtn{cursor:pointer;justify-content:center}.btn.ghost{color:var(--muted);justify-content:center}
+.map.s0{filter:saturate(1.05) brightness(1.04)}.map.s2{filter:sepia(.28) saturate(1.15)}.map.s3{filter:saturate(.35) brightness(1.12)}
+.heard li.ki{border-color:var(--sun);font-style:italic}
+.qbox{border-left:3px solid var(--sun);padding:6px 0 6px 12px;margin:10px 0;font-style:italic}
+.t .hr{position:absolute;inset:14%;border:2px dotted rgba(255,248,216,.85);border-radius:50%;z-index:1}
+.t .so{position:absolute;inset:0;opacity:.75;z-index:1}
+.t .nk{position:absolute;right:8%;top:8%;width:22%;height:26%;background:#a8784a;border-radius:2px 2px 3px 3px;box-shadow:inset 0 0 0 2px #6b4a2a;z-index:1}
+.arm{border-top:1px solid var(--line);padding:10px 0}.arm:first-of-type{border-top:0}
+.arm h4{margin:0 0 4px;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stp{font-size:15px;color:var(--muted);margin:2px 0}.stp.on{color:var(--ink)}.stp b{font-weight:700}
+.t .me{position:absolute;left:50%;top:50%;width:34%;height:34%;transform:translate(-50%,-50%);border-radius:50%;background:#fff8d8;border:3px solid #2a2a1f;z-index:2}
+.down{margin-top:6px;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.down b{flex:none;width:44px;height:10px;border-radius:6px}
+.season{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:800;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5);pointer-events:none;opacity:0;transition:opacity .25s,background .4s}
+.season.on{opacity:1}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}
+.panel h2{font-size:22px;margin:0;line-height:1.15}
+.sub{color:var(--muted);font-size:15px;margin:2px 0 8px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;margin-bottom:10px}
+.facts span b{font-weight:500}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;margin-top:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.btn small{color:var(--muted);font-size:14px;text-align:right;flex:none;max-width:45%}
+.btn.lis{background:#2d6f98;color:#fff;border-color:transparent;font-weight:700}
+.btn.lis small{color:#d8ecf6}
+.btn:disabled{opacity:.55;cursor:default}
+.btn .d{display:block;font-size:14px;color:var(--muted);font-weight:400}
+.heard{margin:12px 0 0;padding:0;list-style:none}
+.heard li{padding:8px 0 8px 14px;border-left:3px solid var(--line);margin-bottom:6px;font-size:16px}
+.heard li.sp{border-color:#3b8fc4}.heard li.new{border-color:var(--sun)}
+.heard li em{font-style:normal;font-weight:700;display:block}
+.hint{color:var(--muted);font-size:15px;margin:10px 0 0}
+.go{position:fixed;left:0;right:0;bottom:0;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+.go button{display:block;width:100%;max-width:496px;margin:0 auto;min-height:56px;border:0;border-radius:16px;background:var(--sun);color:#2a2108;font:inherit;font-size:19px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.2);cursor:pointer}
+.wstrip{display:flex;align-items:flex-end;gap:3px;height:44px;margin:6px 0 2px;padding:0 0 2px;border-bottom:1px solid var(--line)}.wstrip i{flex:1;max-width:16px;border-radius:3px 3px 0 0;min-height:4px}
+.bar{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:var(--sun)}
+.entry{padding:10px 0;border-top:1px solid var(--line)}.entry:first-of-type{border-top:0}
+.entry h3{margin:0;font-size:18px}.entry p{margin:2px 0 0;font-size:15px;color:var(--muted)}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.tool{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:15px}
+.tool.off{opacity:.5}.tool b{display:block;font-size:16px}
+.ev{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.ev:first-child{border-top:0}
+.ev i{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px;background:var(--moss)}
+.ev.loss i{background:var(--loss)}.ev.land i{background:#8a6b3a}
+.ev b{display:block}.ev span{font-size:15px;color:var(--muted)}
+.ach{background:color-mix(in srgb,var(--sun) 22%,transparent);border-radius:12px;padding:10px 12px;margin-top:10px}
+.ov{position:fixed;inset:0;background:rgba(10,16,12,.55);display:none;align-items:flex-end;justify-content:center;z-index:9;padding:12px}
+.ov.on{display:flex}
+.sheet{background:var(--panel);color:var(--ink);border-radius:20px;max-width:520px;width:100%;max-height:86vh;overflow:auto;padding:18px 18px 14px}
+.sheet h2{margin:0 0 4px;font-size:26px;line-height:1.1}
+.sheet .btn.pri{justify-content:center;font-weight:700;background:var(--mossbg);color:#fff;border:0}
+.fade{opacity:0;transform:translateY(6px);animation:in .5s forwards}
+@keyframes in{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none;opacity:1;transform:none}.season{transition:none}}
+.hidden{display:none}
+.bil{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.bil th,.bil td{padding:4px 6px;text-align:right;border-bottom:1px solid var(--line)}
+.bil th:first-child,.bil td:first-child{text-align:left}
+.bil tr.grp td{font-weight:700;padding-top:10px;border-bottom:0;color:var(--ink)}
+.bil tr.sum td{font-weight:700;border-top:2px solid var(--line)}
+.bil td{font-variant-numeric:tabular-nums;white-space:nowrap}.bil td:first-child{white-space:normal}
+details.zus{border-top:1px solid var(--line);padding:8px 0}details.zus summary{cursor:pointer;font-weight:700;min-height:32px}
+details.zus p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.zg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;background:#4a3b2a;padding:3px;border-radius:14px;margin:10px 0}
+.zc{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:6px;overflow:hidden;cursor:pointer;background:#8a6b4a}
+.zc.sel{box-shadow:inset 0 0 0 3px #fff8d8}
+.zc svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.25)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{min-height:40px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--mossbg);color:#fff;border-color:transparent}
+.mahd{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}.mahd .ml{font-size:14px;color:var(--muted);flex-basis:100%}.mahd .chip{min-height:36px;padding:4px 11px}
+.zmsg{border-left:3px solid var(--sun);padding:6px 0 6px 12px;margin:8px 0;font-size:16px}
+.row2{display:flex;gap:8px}.row2 .btn{flex:1}
+.danger{color:var(--loss)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1>Lauschendes Tal</h1><div class="yr" id="yr">Jahr 1</div></div>
+    <div class="bud">
+      <div>Kraft<span class="dots k" id="kraft"></span></div>
+      <div>Vorrat<span class="dots m" id="mom"></span></div>
+      <div>Holz <span id="holz" style="margin-left:4px"></span></div>
+    </div>
+  </header>
+  <nav role="tablist">
+    <button role="tab" data-tab="tal" aria-selected="true">Tal</button>
+    <button role="tab" data-tab="gegend" aria-selected="false">Gegend</button>
+    <button role="tab" data-tab="buch" aria-selected="false">Feldbuch</button>
+    <button role="tab" data-tab="chronik" aria-selected="false">Chronik</button>
+  </nav>
+
+  <section id="tal">
+    <div class="map" id="map" aria-label="Karte des Tals"><div class="season" id="season"></div></div>
+    <div class="down"><b id="downc"></b><span id="downt"></span></div>
+    <button class="chip" id="fussbtn" style="margin-top:8px">Zu Fuß ins Tal (3D, erste Stufe)</button>
+    <button class="chip hidden" id="soilbtn" aria-pressed="false" style="margin-top:8px">Boden einblenden (Bodensonde)</button>
+    <div class="panel" id="tile"></div>
+  </section>
+  <section id="gegend" class="hidden"><div class="panel" id="gegendp"></div></section>
+  <section id="buch" class="hidden"><div class="panel" id="bookp"></div></section>
+  <section id="chronik" class="hidden"><div class="panel" id="chronp"></div></section>
+</div>
+<div class="go"><button id="year">Weiter zum Sommer</button></div>
+
+<div class="ov" id="intro"><div class="sheet">
+  <h2>Ein ausgeräumtes Tal</h2>
+  <p>Ein Bach, Äcker bis an die Ufer, ein paar gedüngte Wiesen, ein kleines Wäldchen. Es lebt noch einiges hier, nur dünn.</p>
+  <p>Lauschen kannst du, so oft du willst. Für Eingriffe hast du in jedem Jahr etwas <b>Kraft</b>. Tippe eine Stelle an, lausche, entscheide, und lass die Jahreszeiten vergehen.</p>
+  <p>Ich bin dein Feldbuch. Ich messe, was du nicht messen kannst, und frage dich manchmal, was ich nicht verstehe. Ich irre mich auch.</p>
+  <p class="hint">Es gibt kein richtiges Tal. Nur Antworten.</p>
+  <button class="btn pri" id="start">Ins Tal gehen</button>
+</div></div>
+<div class="ov" id="zoom"><div class="sheet" id="zs"></div></div>
+<div class="ov" id="review"><div class="sheet" id="revs"></div></div>
+
+<script src="sim-0.71.js"></script>
+<script>
+{
+const S = window.TalSim, KEY = 'lauschendes-tal-v4', SIM_V = '0.71';
+// Wenn der Browser eine ältere Fassung des Talkerns aus dem Zwischenspeicher lädt, passt sie nicht zur Seite
+const problems = [];
+function problem(text) {
+  const ov = document.getElementById('review'), sh = document.getElementById('revs');
+  problems.push(String(text));
+  sh.innerHTML = '<h2>Hier hakt etwas</h2>' + problems.map(t => '<p>' + t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])) + '</p>').join('') + '<p class="hint">Dein Spielstand ist sicher. Neu laden hilft meistens. Falls nicht, schick mir die Zeile oben.</p><button class="btn pri" id="reload">Neu laden</button><button class="btn" id="revok">Schließen</button>';
+  ov.classList.add('on');
+  document.getElementById('reload').onclick = () => location.reload();
+  document.getElementById('revok').onclick = () => { ov.classList.remove('on'); problems.length = 0; };
+}
+window.addEventListener('error', e => problem('Fehler: ' + (e.message || e)));
+if (!S || S.VERSION !== SIM_V) problem('Die Seite hat eine ältere Fassung des Talkerns geladen (' + (S && S.VERSION || 'ohne Version') + ' statt ' + SIM_V + ').');
+let soilView = false; // false | 'n' | 'ph' | 'P'
+let w, sel = null, lastHeard = null, lastMsg = null, tab = 'tal';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify(w)); } catch (e) {} }
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if (d && d.v === 4 && d.tiles) { // dein Tal aus v0.4 wird übernommen
+      Object.assign(d, { v: 5, skills: {}, holz: 0, aussen: 0, aussenYear: 0, takeWood: false });
+      d.level = S.LEVELS.filter(x => d.xp >= x).length; d.points = d.level - 1;
+    }
+    if (d && d.v === 5 && d.tiles) return d;
+  } catch (e) {}
+  return null;
+}
+
+function hash(i, k) { let h = (i + 1) * 374761393 + k * 668265263; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+function mix(a, b, t) { const p = s => s.match(/\w\w/g).map(x => parseInt(x, 16)); const A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); }
+const waterCol = n => mix('3a8ec6', '6f8f3c', Math.max(0, Math.min(1, (n - 0.25) / 0.6)));
+const GCOL = { Vogel: '#e9643a', Insekt: '#f3d34a', Amphibie: '#3aa3c8', Reptil: '#7a8a3a', Fisch: '#5a8ab0', 'Säugetier': '#8a5a3a', Pflanze: '#ffffff', Spinnentier: '#5a3a5a', Pilz: '#c9a27a', Bodentier: '#c46a6a', Weichtier: '#b8a070' };
+const FCOL = ['#fff6e0', '#f3d34a', '#b58bd6', '#ffffff', '#e98aa7'];
+
+function tileHTML(t, i) {
+  let inner = '', cls = 't ' + t.t + (t.dung ? ' dung' : '') + (i === sel ? ' sel' : ''), style = '';
+  if (t.t === 'bach') style = `background:${waterCol(t.n)}`;
+  if (t.garten) { const G = t.garten, kb = G.beete.filter(k => S.GARTEN[k].korn).length, wi = G.herbst === w.year && w.season === 3 || (G.herbstK || []).length && G.herbst === w.year - 1 && w.season === 0;
+    const gk = j => j < kb ? (wi ? ' gw' : w.season === 0 ? '' : ' gk') : '';                          // Körner: golden, Wintergetreide grün über dem Winter
+    inner += `<span class="gb${gk(0)}"></span><span class="gb${gk(1)}" style="top:44%"></span><span class="gb${gk(2)}" style="top:68%"></span>`; }
+  else if (t.t === 'hof') inner += '<span class="r"></span>';
+  if ((t.weg || 0) >= 0.06 && t.t !== 'hof') {                  // der Weg läuft dorthin, wo nebenan auch Weg ist
+    const Wd = S.W, x = i % Wd, ist = j => j >= 0 && j < w.tiles.length && ((w.tiles[j].weg || 0) >= 0.06 || w.tiles[j].t === 'hof' || w.tiles[j].t === 'bach');
+    const dir = t.wegDir, h2 = dir ? dir !== 'v' : (x > 0 && ist(i - 1)) || (x < Wd - 1 && ist(i + 1)), v2 = dir ? dir !== 'h' : ist(i - Wd) || ist(i + Wd), op = Math.min(1, 0.55 + t.weg * 3).toFixed(2);
+    if (h2 || !v2) inner += `<span class="weg" style="opacity:${op}"></span>`;
+    if (v2) inner += `<span class="weg v" style="opacity:${op}"></span>`; }
+  if (t.damm) inner += '<span class="damm"></span>';
+  if (t.pond) { const q = t.teich ? t.teich.trueb : 0.2, tf = t.teich ? t.teich.tiefe : 1; inner += `<span class="tw" style="background:${q > 0.55 ? (t.teich && t.teich.blau > 0.5 ? '#3fae8e' : '#86a83a') : q > 0.35 ? '#5f9e8e' : '#3f8ed0'};inset:${Math.round(14 + (1 - tf) * 16)}% ${Math.round(10 + (1 - tf) * 16)}%"></span>`; }
+  if (t.lichtung && t.t === 'brache') inner += '<span class="log"></span>';
+  if (t.t === 'feucht') for (let k = 0; k < 3; k++) inner += `<span class="w" style="left:${10 + hash(i, k) * 60}%;top:${10 + hash(i, k + 9) * 70}%"></span>`;
+  const nf = Math.round(t.fl * 8);
+  for (let k = 0; k < nf; k++) inner += `<span class="f" style="left:${hash(i, k) * 80}%;top:${hash(i, k + 20) * 80}%;background:${FCOL[(hash(i, k + 40) * FCOL.length) | 0]}"></span>`;
+  const ns = t.t === 'wald' ? 4 : Math.round(t.wood * 5);
+  const nad = t.sh && (() => { let a = 0, b = 0; for (const k in t.sh) { const P = S.PLANTS[k]; if (P && P.form === 'baum') { b += t.sh[k]; if (P.nadel) a += t.sh[k]; } } return b > 0 && a / b > 0.5; })();
+  for (let k = 0; k < ns; k++) { const sz = 34 + hash(i, k + 60) * 26; inner += `<span class="s${nad ? ' n' : ''}" style="width:${sz}%;height:${sz}%;left:${hash(i, k + 70) * (100 - sz)}%;top:${hash(i, k + 80) * (100 - sz)}%"></span>`; }
+  if (t.seen && t.seen.length) inner += '<span class="mk">' + t.seen.slice(0, 3).map(id => `<i style="background:${GCOL[S.SP[id].group] || '#fff'}"></i>`).join('') + '</span>';
+  if (w.question && w.question.i === i) inner += '<span class="q">?</span>';
+  if (hints.includes(i)) inner += '<span class="hr"></span>';
+  if (soilView && t.t !== 'bach') {
+    const v = soilView === 'ph' ? (t.ph == null ? 0.5 : (t.ph - 4) / 4) : soilView === 'P' ? (t.P == null ? 0.5 : t.P) : (t.n - 0.2) / 0.7;
+    const col = soilView === 'ph' ? mix('e0a010', '1f5fd8', Math.max(0, Math.min(1, v))) : mix('f2e6a0', soilView === 'P' ? '1e6a5a' : '5a2a6e', Math.max(0, Math.min(1, v)));
+    inner += `<span class="so" style="background:${col}"></span>`;
+  }
+  if (t.nest) inner += '<span class="nk"></span>';
+  if (i === sel) inner += '<span class="me" aria-hidden="true"></span>';
+  return `<button class="${cls}" style="${style}" data-i="${i}" aria-label="${esc(S.tileName(t))}">${inner}</button>`;
+}
+
+let hints = [];
+function renderMap() {
+  hints = S.hintTiles(w);
+  const m = $('map'), season = $('season');
+  m.className = 'map s' + w.season;
+  m.innerHTML = w.tiles.map(tileHTML).join('');
+  m.appendChild(season);
+  $('downc').style.background = waterCol(w.downN);
+  $('soilbtn').classList.toggle('hidden', S.sk(w, 'beobachten') < 2);
+  $('soilbtn').setAttribute('aria-pressed', !!soilView);
+  $('soilbtn').textContent = { n: 'Boden: Stickstoff (gelb mager, violett reich)', ph: 'Boden: pH (gelb sauer, blau basisch)', P: 'Boden: Phosphor (gelb arm, grün reich)' }[soilView] || 'Boden einblenden';
+  $('downt').textContent = w.downN > 0.6 ? 'Flussabwärts: das Wasser ist trüb und nährstoffreich.' : w.downN > 0.42 ? 'Flussabwärts: das Wasser wird langsam klarer.' : 'Flussabwärts: das Wasser ist klar.';
+}
+
+const clampU = x => Math.max(0, Math.min(1, x));
+function dots(n, max) { return Array.from({ length: max }, (_, k) => `<i class="${k < n ? 'on' : ''}"></i>`).join(''); }
+function renderHead() {
+  const wk = S.wetterKurz(w.wetter);
+  $('yr').textContent = `Jahr ${w.year} · ${S.SEASONS[w.season]}${wk ? ' · ' + wk : ''} · Stufe ${w.level}`;
+  $('kraft').innerHTML = dots(w.kraft, Math.max(S.kraftMax(w), w.kraft));
+  $('mom').innerHTML = w.vorrat ? dots(Math.min(w.vorrat, 6), Math.min(w.vorrat, 6)) : '<span style="margin-left:4px">leer</span>';
+  $('holz').textContent = w.holz ? (Math.round(w.holz * 2) / 2).toString().replace('.', ',') + ' Bündel' : 'keins';
+  $('year').textContent = w.season < 3 ? `Weiter zum ${['Sommer', 'Herbst', 'Winter'][w.season]}` : 'Ins neue Jahr';
+}
+
+const soil = n => n > 0.75 ? 'sehr nährstoffreich' : n > 0.55 ? 'nährstoffreich' : n > 0.38 ? 'mittel' : 'mager';
+const wet = v => v > 0.85 ? 'nass' : v > 0.6 ? 'feucht' : v > 0.4 ? 'frisch' : 'trocken';
+
+function renderTile() {
+  const p = $('tile');
+  if (sel == null) { p.innerHTML = '<h2>Wo willst du hin?</h2><p class="sub">Tippe eine Stelle im Tal an. Du gehst dorthin, kannst lauschen und eingreifen.</p>'; return; }
+  const t = w.tiles[sel];
+  const knows = t.fam >= 0.3 || S.sk(w, 'beobachten') >= 2;
+  let h = `<h2>${esc(S.tileName(t))}</h2><p class="sub">${esc(S.sideOf(sel))}</p>`;
+  if (t.t !== 'bach') h += `<div class="facts"><span>Boden: <b>${knows ? soil(t.n) : '?'}</b></span><span>Wasser: <b>${knows ? wet(t.water) : '?'}</b></span>${knows && t.dead > 0.2 ? '<span><b>Totholz</b></span>' : ''}${t.t === 'hecke' && (w.pops.reh || 0) > 12 ? '<span><b>Triebe verbissen</b></span>' : ''}</div>`;
+  const f2 = v => (v || 0).toFixed(2).replace('.', ',');
+  if (S.sk(w, 'beobachten') >= 2 && t.t !== 'bach') h += `<p class="hint" style="margin:0 0 6px">Bodensonde: Stickstoff frei ${f2(t.n)} · Streu ${f2(t.org)} · Humus ${f2(t.st ? t.st.hum.N : 0)} · Wasser ${f2(t.water)}${t.w0 != null && Math.abs(t.water - t.w0) > 0.03 ? ` (gewöhnlich ${f2(t.w0)})` : ''}${t.tfrass > 1e-4 || t.tkot > 1e-4 ? ` · Tiere: gefressen ${f2(t.tfrass * 10)}, abgelegt ${f2(((t.tkot || 0) + (t.taas || 0)) * 10)}` : ''}${t.spray ? ` · Spritzmittel ${t.spray >= 1 ? 'ausgebracht' : 'durch Abdrift'}` : ''}</p>`;
+  if (t.t === 'hof' && w.herden) { const hs = Object.entries(w.herden).filter(([, x]) => x.n + x.jung > 0).map(([k, x]) => `${x.n + x.jung} ${x.n + x.jung === 1 ? S.HERDE[k].eins : S.HERDE[k].name}${x.jung ? ` (davon ${x.jung} ${S.HERDE[k].jung})` : ''}`);
+    const allein = Object.values(w.herden).reduce((a, x) => a + x.n + x.jung, 0) === 1;
+    const fr = Object.entries(w.herden).filter(([, x]) => x.frei && x.n + x.jung > 0).map(([k]) => S.HERDE[k].name);
+    if (hs.length) h += `<p class="hint" style="margin:0 0 6px">Herden: ${hs.join(', ')}. ${fr.length ? `Halbwild im Tal: ${fr.join(', ')}${w.freiHeu ? ', im Winter bringst du Heu' : ''}. ` : ''}${fr.length < hs.length ? (fr.length ? (w.freilauf ? 'Die anderen laufen frei um den Hof.' : 'Die anderen bleiben auf den Weiden.') : allein ? (w.freilauf ? 'Es läuft frei um den Hof.' : 'Es bleibt auf der Weide.') : (w.freilauf ? 'Sie laufen frei um den Hof.' : 'Sie bleiben auf den Weiden.')) : ''} ${w.zucht ? 'Die männlichen Tiere sind bei der Herde.' : ''}</p>`; }
+  if (t.t === 'hof' && w.anfrage && w.anfrage.jahr >= w.year) h += `<p class="hint" style="margin:0 0 6px">Offene Anfrage: ${w.anfrage.n} ${w.anfrage.art === 'huhn' ? 'Hennen' : S.HERDE[w.anfrage.art].name} von einem Hof hinterm Hügel. Sie gilt bis zum Ende von Jahr ${w.anfrage.jahr}.</p>`;
+  if (t.garten) { const G = t.garten, mode = G.pflege || 'mulchen';
+    const gruppe = (g, l) => `<div class="mahd"><span class="ml">${l}</span>${Object.keys(S.GARTEN).filter(k => (S.GARTEN[k].gruppe || 'garten') === g).map(k => `<button class="chip" data-beet="${k}" aria-pressed="${G.beete.includes(k)}">${esc(S.GARTEN[k].name)}</button>`).join('')}</div>`;
+    h += `<p class="sub" style="margin:4px 0 0">Was hier wächst: ${G.beete.length} von 5 Beeten</p>` + gruppe('garten', 'Gemüse, Kräuter, Begleiter') + gruppe('korn', 'Körner und Saaten') + gruppe('gemenge', 'Zusammen gesät');
+    { const einj = G.beete.some(k => !S.GARTEN[k].dauer); h += `<p class="hint" style="margin:0 0 6px">${einj && G.gepflanzt !== w.year ? (w.season === 0 ? 'Dieses Jahr noch nicht gesät. Einjährige Beete brauchen jedes Frühjahr „Säen und pflanzen“. ' : 'Dieses Jahr wurde nicht gesät, die einjährigen Beete bleiben leer. ') : ''}Geerntet wird am Jahresende von selbst, das kommt in den Vorrat. Korn schneidest du selbst.</p>`; }
+    const sto = G.beete.map(k => [k, S.standort(w, sel, k)]).filter(([, r]) => r);
+    if (sto.length && knows) h += `<p class="hint" style="margin:0 0 6px">${sto.map(([k, r]) => `${S.GARTEN[k].name} ${r.text}`).join('. ')}.</p>`;
+    const kz = []; const reif = S.kornReif(w, w.tiles[sel]);
+    if ((G.herbstK || []).length && (G.herbst === w.year || (G.herbst === w.year - 1 && w.season < 2))) kz.push(`Im Herbst gesät: ${G.herbstK.map(k => S.GARTEN[k].name).join(', ')}.`);
+    if (G.ernteJ === w.year && G.ernte && Object.keys(G.ernte).length) kz.push(`Geerntet: ${Object.keys(G.ernte).map(k => S.GARTEN[k].name).join(', ')}.`);
+    if (reif.length) kz.push(`Reif und noch nicht geerntet: ${reif.map(k => S.GARTEN[k].name).join(', ')}.`);
+    if (kz.length) h += `<p class="hint" style="margin:0 0 6px">${kz.join(' ')}</p>`;
+    h += `<div class="mahd"><span class="ml">Boden</span>${Object.entries(S.PFLEGE).map(([k, l]) => `<button class="chip" data-pflege="${k}" aria-pressed="${mode === k}">${l}</button>`).join('')}<button class="chip" data-eigen="1" aria-pressed="${!!G.eigen}">Eigenes Saatgut</button></div>`;
+    if (S.setAnordnung) h += `<div class="mahd"><span class="ml">Anordnung</span>${[['reihen', 'In Reihen'], ['gemenge', 'Durchmischt']].map(([k, l]) => `<button class="chip" data-anordnung="${k}" aria-pressed="${(G.anordnung || 'reihen') === k}">${l}</button>`).join('')}</div>`;
+    const L = G.letzte;
+    h += `<p class="hint" style="margin:0 0 6px">${G.gepflanzt === w.year ? 'Dieses Jahr gesät und gesetzt.' : G.mulchJahr === w.year ? 'Für den Winter gemulcht.' : G.mulchJahr === w.year - 1 ? 'Unter der Mulchdecke vom Herbst wartet der Boden.' : ''}${L ? ` Im Jahr ${L.jahr}: ${L.fert < 0.5 ? 'Der Boden gab wenig her.' : L.fert < 0.8 ? 'Der Boden hätte mehr vertragen.' : 'Der Boden war gut versorgt.'}${L.geteilt > 0.2 ? ` Etwa ${Math.round(L.geteilt * 100)} % haben andere mitgegessen.` : ''}` : ''}</p>`; }
+  if (t.t === 'hof' && w.klo) { const L = S.lager(w), K = w.klo, ruhend = K.kammer === 'A' ? 'kloB' : 'kloA';
+    h += `<p class="hint" style="margin:0 0 6px">Komposttoilette: etwa ${Math.round(L.urin.N / 0.002)} Kannen Urin gesammelt. ${L[ruhend].N > 1e-6 ? `Die andere Kammer ruht seit ${w.year - K.ruht === 0 ? 'diesem Jahr' : w.year - K.ruht === 1 ? 'einem Jahr' : (w.year - K.ruht) + ' Jahren'}${w.year - K.ruht >= 2 ? ', sie kann geleert werden' : ''}.` : 'Die andere Kammer ist leer.'}</p>`; }
+  if (t.t === 'wiese' && !t.weide) { const c = S.cutsOf(t), z = S.zeitOf(t);
+    { const mon = S.monateOf(t);
+      h += `<div class="mahd"><span class="ml">Gemäht wird im</span>${S.MONATE.map(v => `<button class="chip" data-mahd="monat:${v}" aria-pressed="${mon.includes(v)}">${{ maerz: 'März', mai: 'Mai', juni: 'Juni', juli: 'Juli', august: 'Aug.', september: 'Sept.', oktober: 'Okt.' }[v]}</button>`).join('')}</div>`;
+      h += `<p class="hint" style="margin:0 0 6px">Tippe die Monate an. März heißt: nur die alten Halme, danach bleibt die Wiese stehen. Bis zu viermal im Jahr.</p>`; }
+    if (S.setHeu) { const hv = t.heu || 'wie', HW = { wie: 'wie überall', abgeben: 'abgeben', kompost: 'Kompost', verfuettern: 'verfüttern', liegen: 'liegen lassen' };
+      h += `<div class="mahd"><span class="ml">Heu</span>${Object.entries(HW).map(([k, l]) => `<button class="chip" data-heuw="${k}" aria-pressed="${hv === k}">${l}</button>`).join('')}</div>`;
+      const gi = ['jakobskreuzkraut', 'herbstzeitlose'].filter(k => ((t.pl || {})[k] || 0) > 0.01 && (w.seenPlants || {})[k]);
+      if (gi.length) h += `<p class="hint" style="margin:0 0 6px">Hier wachsen ${gi.map(k => S.PLANTS[k].name).join(' und ')}. Frisch lassen die Tiere sie stehen, im Heu schmecken sie sie nicht mehr heraus.</p>`; } }
+  if ((t.wuehl || 0) > 0.25) h += `<p class="hint" style="margin:0 0 6px">${t.wuehlVon === 'maulwurf' ? 'Maulwurfshügel liegen in der Grasnarbe.' : t.wuehlVon === 'pferd' ? 'Hier haben sich Pferde gewälzt.' : t.wuehlVon === 'schwein' ? 'Die halbwilden Schweine haben hier gewühlt.' : 'Wildschweine haben hier die Grasnarbe aufgebrochen und nach Engerlingen gesucht.'} Im offenen Boden keimen Samen.</p>`;
+  if (t.lichtung && t.t === 'brache') h += `<p class="hint" style="margin:0 0 6px">${{ sturm: 'Ein Sturm hat hier', kaefer: 'Borkenkäfer haben hier', alter: 'Altersschwäche hat hier', ernte: 'Der Forst hat hier' }[t.lichtung.grund] || 'Etwas hat hier'} ${t.lichtung.vor || t.lichtung.jahr > w.year ? 'vor deiner Zeit' : `im Jahr ${t.lichtung.jahr}`} den Wald geöffnet. Das Totholz bleibt liegen, im Licht wächst ein neuer Wald heran.</p>`;
+  if (t.pond && t.teich) { const K = t.teich; h += `<p class="hint" style="margin:0 0 6px">${K.klar >= 0.5 ? 'Das Wasser ist klar bis zum Grund, Wasserpflanzen wiegen sich darin.' : 'Das Wasser ist grün und trüb, den Grund sieht man nicht.'}${K.blau > 0.4 ? ' Ein blaugrüner Film treibt auf dem Wasser: Blaualgen.' : ''}${K.o2 < 0.35 ? ' Aus dem Schlamm steigen Blasen, es riecht nach faulen Eiern.' : ''}${K.tiefe < 0.35 ? ' Der Teich ist flach geworden, Schlamm füllt ihn langsam auf.' : ''}${K.floh > 0.6 && K.klar >= 0.5 ? ' Im Licht tanzen Wasserflöhe.' : ''}</p>`;
+    const F = K.f || {}, fn = [(F.rotfeder || 0) >= 1 ? 'Rotfedern' : '', (F.barsch || 0) >= 0.5 ? 'Barsche' : '', (F.schleie || 0) >= 1 ? 'Schleien' : '', (F.hecht || 0) >= 0.3 ? 'ein Hecht' : ''].filter(Boolean);
+    h += `<p class="hint" style="margin:0 0 6px">${fn.length ? 'Im Teich leben ' + fn.join(', ').replace(/, ([^,]*)$/, ' und $1') + '.' : 'Keine Fische im Teich. Laich, Kaulquappen und Libellenlarven haben ihre Ruhe.'}</p>`; }
+  if ((t.weg || 0) >= 0.05) h += `<p class="hint" style="margin:0 0 6px">${t.forst ? 'Ein Forstweg und Rückegassen ziehen sich hindurch, der Boden ist dort fest gefahren.' : t.erbeWeg ? 'Ein Feldweg des Erbes führt hier entlang. Du kannst ihn zuwachsen lassen.' : t.hd ? 'Ein Pfad, von Tieren getreten.' : 'Ein Trampelpfad, den du selbst gegangen bist. Gehst du hier nicht mehr, wächst er zu.'} Am Rand wachsen Pflanzen, die Tritt vertragen, und in der festen Erde graben Sandbienen.</p>`;
+  if (t.forst) h += `<p class="hint" style="margin:0 0 6px">${t.forst.ernte ? 'Ein Forst des Erbes: alle acht Jahre wird durchforstet, mit etwa 85 Jahren geerntet.' : 'Hier wird nicht mehr geerntet.'}${t.t === 'wald' ? ` Die Bäume sind etwa ${t.age} Jahre alt.` : ''}${t.habitat ? ` ${t.habitat} Habitatbäume bleiben stehen.` : ''}</p>`;
+  if ((t.hoehlen || 0) > 0.3 || t.altbaum) h += `<p class="hint" style="margin:0 0 6px">${t.altbaum ? 'Eine alte Linde, über dreihundert Jahre alt und innen hohl. Im Mulm wurzelt sie in sich selbst.' : 'In alten Stämmen sind Spechthöhlen.'}</p>`;
+  if (t.hd && t.hd.length) h += `<p class="hint" style="margin:0 0 6px">Hier ziehen die halbwilden ${t.hd.map(a => S.HERDE[a].name).join(', ').replace(/, ([^,]*)$/, ' und $1')} durch.${(t.biss || 0) > 0.25 ? ' Junge Triebe sind abgebissen, nur in den Dornen wächst etwas hoch.' : ''}</p>`;
+  if (t.damm) h += `<p class="hint" style="margin:0 0 6px">Ein Biber hat den Bach gestaut${t.rohr ? ', ein Rohr hält den Wasserstand niedrig' : ''}.</p>`;
+  if ((t.nass || 0) > 0.05 && t.t !== 'bach') h += `<p class="hint" style="margin:0 0 6px">${t.nass >= 0.2 ? 'Der Boden ist nass vom Biberstau.' : 'Das Wasser steht höher als früher.'}</p>`;
+  if (t.weide) h += `<p class="hint" style="margin:0 0 6px">Weide${t.ruht ? ', sie ruht gerade' : ''}. Wurmlarven im Gras: ${(t.wurm || 0) < 0.4 ? 'wenige' : (t.wurm || 0) < 0.8 ? 'einige' : 'viele'}.</p>`;
+  if (t.t === 'hof' && w.hof) { const H = w.hof; h += `<p class="hint" style="margin:0 0 6px">Im Stall: ${H.hennen} Hennen${H.hahn ? ', ein Hahn' : ''}${H.jung ? `, ${H.jung} junge Hähne` : ''}. ${H.eier ? `Letztes Jahr etwa ${H.eier} Eier. ` : ''}${H.brut ? 'Die Eier bleiben liegen, eine Henne darf brüten.' : 'Du sammelst die Eier.'}</p>`; }
+  if (S.sk(w, 'jagen') >= 2 && t.t !== 'bach') { // Fährten lesen: wer ist hier unterwegs
+    const sm = S.suitMap(w), who = ['reh', 'wildschwein', 'rothirsch', 'fuchs', 'wolf', 'igel', 'feldmaus', 'eichhoernchen', 'steinmarder'].filter(id => (w.pops[id] || 0) >= 1 && sm.m[id] && sm.m[id][sel] > 0.25);
+    h += `<p class="hint" style="margin:0 0 6px">Fährten: ${who.length ? who.map(id => S.SP[id].name).join(', ') : 'keine frischen Spuren'}${w.angst > 0.2 ? '. Die Spuren sind hastig, das Wild ist unruhig.' : '.'}</p>`;
+  }
+  if (S.sk(w, 'beobachten') >= 2 && t.t === 'bach') h += `<p class="hint" style="margin:0 0 6px">Bodensonde: Nitrat im Wasser ${f2(t.n)}${S.sk(w, 'beobachten') >= 5 ? ` · Phosphat ${f2(t.P)}` : ''}</p>`;
+  if (S.sk(w, 'beobachten') >= 4 && t.t !== 'bach' && t.ph != null) {
+    const g = S.GEO[S.geoOf(sel)], ph = t.ph.toFixed(1).replace('.', ','), phw = t.ph < 5 ? 'sauer' : t.ph < 6.2 ? 'schwach sauer' : t.ph < 7.2 ? 'neutral' : 'basisch, kalkreich';
+    h += `<p class="hint" style="margin:0 0 6px">pH-Sonde: ${ph}, ${phw}.${S.sk(w, 'beobachten') >= 5 ? ` Bodenanalyse: Phosphor ${f2(t.P)} · Kalium ${f2(t.K)} · ${S.texName(g)} aus ${g.name} (Sand ${Math.round(g.sand * 100)} %, Schluff ${Math.round(g.schluff * 100)} %, Ton ${Math.round(g.ton * 100)} %) · Humus ${f2(t.st ? t.st.hum.N : 0)}${t.st && t.st.holz.N > 0.05 ? ` · Holz ${f2(t.st.holz.N)} · Totholz ${f2(t.st.tot.N)}` : ''}${t.Corg && t.org ? ` · C:N der Streu ${Math.round(t.Corg / t.org)}` : ''}${t.st && t.st.min ? ` · Im Gestein: Phosphor ${f2(t.st.min.P)}, Kalium ${f2(t.st.min.K)} · festgelegt: Phosphor ${f2(t.st.fest.P)}${(t.pArm || 0) > 0.5 ? ', phosphorarm: Der Wald hält den Kreislauf eng, die Streu bleibt lange liegen' : ''}` : ''}${(t.fungi || 0) > 0.05 ? ` · Pilze ${Math.round(t.fungi * 100)}\u00a0%${(t.pilzP || 0) + (t.pilzN || 0) > 1e-4 ? `, holten ${f2(((t.pilzP || 0) + (t.pilzN || 0)) * 100)} Nährstoff aus Humus` : ''}${t.netz >= 2 ? `, im Pilznetz mit ${t.netz - 1} anderen Flächen${Math.abs(t.netzP || 0) + Math.abs(t.netzN || 0) > 1e-5 ? ((t.netzP || 0) + (t.netzN || 0) > 0 ? ', hat darüber etwas bekommen' : ', hat darüber etwas abgegeben') : ''}` : ''}` : ''}${t.limit && t.growth != null ? ` · Wachstum begrenzt durch ${{ N: 'Stickstoff', P: 'Phosphor', K: 'Kalium' }[t.limit]}` : ''}` : ''}</p>`;
+  }
+  if (S.sk(w, 'beobachten') >= 3 && !['bach', 'hof'].includes(t.t)) {
+    const fu = t.fungi || 0, wo = t.t === 'acker' ? 0.15 : Math.min(1, (t.org || 0) * 0.45);
+    const life = t.t === 'acker' ? 'gestört, wenig Pilzfäden, der Pflug hat die Wurmgänge zerrissen' : `${fu > 0.6 ? 'dichte Pilzfäden' : fu > 0.3 ? 'Pilzfäden' : 'kaum Pilzfäden'}, ${wo > 0.6 ? 'viele Regenwürmer' : wo > 0.3 ? 'einige Regenwürmer' : 'wenige Regenwürmer'}, Springschwänze und Bakterien`;
+    const knoll = [((t.pl || {}).rotklee || 0) > 0.08 ? 'An den Kleewurzeln sitzen Knöllchen mit Bakterien, die Stickstoff aus der Luft binden.' : '', ((t.sh || {}).erle || 0) > 0.05 ? 'An den Erlenwurzeln sitzen Knöllchen mit Strahlenpilzen, die Stickstoff binden.' : ''].filter(Boolean).join(' ');
+    const bank = Object.entries(t.pseed || {}).filter(([k, v]) => v > 0.08 && S.PLANTS[k] && k !== 'gras').sort((a, b) => b[1] - a[1]).map(([k]) => S.PLANTS[k].name);
+    h += `<p class="hint" style="margin:0 0 6px">Mikroskop: ${life}.${knoll ? ' ' + knoll : ''}${bank.length ? ' Im Boden schlafen Samen von ' + bank.join(', ') + '.' : ''}</p>`;
+  }
+  const dt = S.deutung(w, sel);
+  if (dt) h += `<p class="hint" style="margin:0 0 6px">Deuten: ${dt.map(esc).join(' ')}</p>`;
+  if (t.insel) h += `<p class="hint" style="margin:0 0 6px">Zwei Stäbe markieren ein Kiebitzgelege. ${t.t === 'acker' ? 'Die Maschinen fahren einen Bogen darum.' : 'Beim Mähen bleibt hier eine Insel stehen.'}</p>`;
+  if (t.pferch) h += '<p class="hint" style="margin:0 0 6px">Hier steht der Pferch. Nachts sind die Tiere hier, und mit ihrem Kot wandern Nährstoffe von der Weide auf diese Fläche.</p>';
+  if (t.fence) h += `<p class="hint" style="margin:0 0 6px">${t.auslauf ? 'Ein Zaun hält die Hühner im Auslauf. Füchse und Marder kommen schwerer herein.' : t.weide ? (t.fern ? 'Eine Koppel weit draußen, mit Zaun, Tränke und Unterstand. Gemolken wird hier nicht.' : 'Ein Zaun hält die Tiere auf der Weide.') : t.t === 'hecke' ? 'Ein Zaun schützt diese Hecke vor Verbiss.' : 'Ein Zaun schützt die jungen Pflanzen hier vor Verbiss.'}</p>`;
+  if (t.nest) h += '<p class="hint" style="margin:0 0 6px">Hier hängt ein Nistkasten.</p>';
+  if (!knows) h += '<p class="hint" style="margin:0 0 4px">Was der Boden hier hält, zeigt sich erst, wenn du eine Weile lauschst.</p>';
+  h += `<button class="btn lis" data-act="listen">Lauschen<small>${t.fam >= 0.75 ? 'vertrauter Ort' : t.fam > 0 ? 'wird vertrauter' : 'noch fremd'}</small></button>`;
+  if (w.question && w.question.i === sel) h += `<div class="qbox">Feldbuch: ${esc(w.question.text)}</div>`;
+  if (lastMsg && lastMsg.i === sel) h += `<p class="hint">${esc(lastMsg.text)}</p>`;
+  h += `<button class="btn" data-act="zoom"><span>Nahansicht<span class="d">Genauer hinschauen, was hier wächst und lebt. Hier pflanzt, säst, erntest und schneidest du.</span></span><small>${w.work && w.work.i === sel && w.work.key === w.year * 4 + w.season ? 'Arbeit läuft' : 'frei'}</small></button>`;
+  for (const a of S.ACTIONS) {
+    if (!a.on.includes(t.t)) continue;
+    const st = S.actionState(w, sel, a);
+    if (st.hide) continue;
+    if (st.locked && a.req && a.req[1] > 10) continue;
+    const mat = a.holz ? ` · ${a.holz} Holz${w.holz < a.holz ? ' (Rest zukaufen)' : ''}` : '';
+    h += `<button class="btn" data-act="${a.id}" ${st.ok ? '' : 'disabled'}><span>${esc(a.label)}<span class="d">${esc(a.desc)}${a.wood ? (w.takeWood ? ' Das Holz nimmst du mit.' : ' Das Holz bleibt als Totholz liegen.') : ''}</span></span><small>${st.ok ? (a.lassen && S.kostenOf(w, a) === 0 ? `ohne Kraft · noch ${S.lassenFrei(w)}` : `${S.kostenOf(w, a)} Kraft${mat}`) : esc(st.why)}</small></button>`;
+  }
+  if (lastHeard && lastHeard.i === sel) {
+    h += '<ul class="heard">' + lastHeard.lines.map((l, k) => `<li class="${l.kind}${l.isNew ? ' new' : ''} fade" style="animation-delay:${k * 0.18}s">${l.name ? `<em>${esc(l.name)}${l.isNew ? ' · neu im Feldbuch' : ''}</em>` : ''}${esc(l.text)}</li>`).join('') + '</ul>';
+  }
+  p.innerHTML = h;
+}
+
+// Der Körper: was du gegessen hast, wie es dir geht, was von außen kommt
+// Wohin das Wasser im letzten Jahr ging
+function wasserHTML() {
+  const r = S.wasser ? S.wasser(w) : null; if (!r) return '';
+  const p = x => Math.round(x * 100), bach = r.bachPegel > 1.15 ? 'mehr Wasser als sonst' : r.bachPegel < 0.8 ? 'weniger Wasser als sonst' : 'so viel Wasser wie sonst';
+  return `<h3 style="margin:16px 0 0">Wasser im Tal</h3><p class="sub" style="margin:0">Im letzten Jahr fielen ${Math.round(r.regen)} mm Regen. ${p(r.blaetter + r.verdunstung)} % verdunsteten über Blätter und Pflanzen, ${p(r.bach)} % flossen im Bach ab${r.blaetter + r.verdunstung + r.bach > 1.02 ? ', mehr als es regnete: Boden und Grundwasser gaben von ihrem Vorrat her' : r.blaetter + r.verdunstung + r.bach < 0.98 ? ', der Rest blieb in Boden und Grundwasser' : ''}. Im Lebendigen stecken ${r.leben.toFixed(1).replace('.', ',')} mm, die Tiere tranken ${r.trinken.toFixed(1).replace('.', ',')} mm. Am Ende des Sommers war der Boden zu ${p(r.bodenFuelle)} % gefüllt, der Bach führt ${bach}.</p>`;
+}
+// Altersklassen und die Jahrgänge der Maikäfer, in Worten
+function alterText(id) {
+  if (id === 'maikaefer' && S.maikaefer) { const m = S.maikaefer(w); if (!m || m.c.every(v => v < 0.5)) return '';
+    const g = m.c.indexOf(Math.max(...m.c)), n = 4 - g, letzt = m.flugJahr;   // der stärkste Jahrgang schlüpft in 4 − g Jahren
+    return `<p class="sub">${letzt ? 'Dieses Jahr war ein Flugjahr. ' : ''}Unter den Wiesen leben Engerlinge in vier Jahrgängen. Das nächste Flugjahr kommt ${n === 1 ? 'im nächsten Mai' : `in etwa ${n} Jahren`}.</p>`; }
+  const a = S.alter ? S.alter(w, id) : null; if (!a) return '';
+  const sum = a.jung + a.erwachsen + a.alt; if (sum < 1) return '';
+  let j = Math.round(a.jung / sum * 10), al = Math.round(a.alt / sum * 10), e = 10 - j - al; if (e < 0) { e = 0; }
+  return `<p class="sub">Von zehn im Tal sind etwa ${j} jung, ${e} erwachsen und ${al} alt.</p>`;
+}
+function koerperHTML() {
+  const K = w.koerper, G = w.gewohnheit || { jodsalz: true, impfung: true }, pc = x => Math.round(x * 100) + ' %';
+  let h = `<h3 style="margin:16px 0 0">Dein Körper</h3>`;
+  const km = S.kraftMax(w);
+  if (w.malus) h += `<p class="hint" style="margin:4px 0">Kraft in diesem Jahr: ${w.kraft} von ${km}. Krankheit oder Mangel im letzten Jahr kosten dich ${w.malus}.</p>`;
+  if (!K) h += '<p class="hint" style="margin:4px 0">Nach dem ersten Jahr steht hier, was du gegessen hast und wie es deinem Körper geht.</p>';
+  else {
+    const d = Object.entries(K.diet || {}).sort((a, b) => b[1] - a[1]).filter(([, v]) => v > 0.005);
+    h += `<p class="sub" style="margin:4px 0 2px">Gegessen in Jahr ${K.jahr}</p><p class="hint" style="margin:0 0 6px">${d.map(([c, v]) => `${esc(S.KOST[c] ? S.KOST[c].name : c)} ${pc(v)}`).join(' · ')}</p>`;
+    const word = x => x >= 0.6 ? 'gut versorgt' : x >= 0.35 ? 'knapp' : 'Mangel';
+    h += S.NAEHR.map(([n, name, , quelle, zeichen]) => { const x = K.s[n] || 0, wd = word(x);
+      return `<details class="zus"><summary>${esc(name)} · ${wd === 'gut versorgt' ? wd : `<b>${wd}</b>`}</summary><p>${esc(quelle)}</p>${wd !== 'gut versorgt' ? `<p><b>Anzeichen:</b> ${esc(zeichen)}</p>` : ''}</details>`; }).join('');
+    const M = K.mikroTeile || {}, mw = K.mikro >= 0.65 ? 'vielfältig' : K.mikro >= 0.4 ? 'mittel' : 'einseitig';
+    h += `<details class="zus"><summary>Mikrobiom · ${mw}</summary><p>Die Mikroben in deinem Darm und auf deiner Haut hängen mit denen im Tal zusammen. Vielfältiger werden sie durch Erde an den Händen, durch Tiere und durch viele verschiedene Pflanzen und Tiere aus dem Tal auf dem Teller. Kinder auf traditionellen Höfen haben nachweislich seltener Allergien und Asthma. Wie genau das wirkt, ist noch nicht ganz verstanden.</p><p>Im letzten Jahr: ${M.vielfalt || 0} Arten von Nahrung aus dem Tal, ${M.boden || 0}-mal Arbeit mit Erde und Mist, ${M.tiere ? 'Tiere am Hof' : 'keine Tiere am Hof'}${M.ferment ? ', Gegorenes wie Sauerkraut' : ''}${M.abx ? ', Antibiotika haben im Darm aufgeräumt' : ''}.</p></details>`;
+    h += `<details class="zus"><summary>Nitrat im Brunnen · ${K.nitrat < 0.4 ? 'wenig' : K.nitrat < 0.7 ? 'erhöht' : 'hoch'}</summary><p>Was von gedüngten Äckern versickert, kommt ins Grundwasser. Für Säuglinge ist viel Nitrat gefährlich. Ob es Erwachsenen auf Dauer schadet, wird noch erforscht.</p></details>`;
+    if ((K.krank || []).length) h += `<p class="hint" style="margin:6px 0">Krank im Jahr ${K.jahr}: ${esc(K.krank.join(', '))}.</p>`;
+    if ((K.faeden || []).length) h += `<p class="hint" style="margin:6px 0">Fäden nach außen in Jahr ${K.jahr}: ${esc(K.faeden.join(', '))}.</p>`;
+  }
+  const chips = (keys, label) => `<div class="mahd"><span class="ml">${label}</span>${keys.map(k => `<button class="chip" data-gw="${k}" aria-pressed="${!!G[k]}">${esc(S.GEWOHNHEIT[k].name)}</button>`).join('')}</div>`;
+  const innen = Object.keys(S.GEWOHNHEIT).filter(k => !S.GEWOHNHEIT[k].aussen), aussen = Object.keys(S.GEWOHNHEIT).filter(k => S.GEWOHNHEIT[k].aussen);
+  h += chips(innen, 'Gewohnheiten') + chips(aussen, 'Von außen');
+  h += `<details class="zus"><summary>Was die Gewohnheiten bewirken</summary>${Object.keys(S.GEWOHNHEIT).map(k => `<p><b>${esc(S.GEWOHNHEIT[k].name)}:</b> ${esc(S.GEWOHNHEIT[k].d)}</p>`).join('')}<p>Was von außen kommt, zählt jedes Jahr zu den Fäden nach außen.</p></details>`;
+  return h;
+}
+function renderBook() {
+  const next = S.LEVELS[w.level] ?? null, prevL = S.LEVELS[w.level - 1] || 0;
+  const pct = next ? Math.round((w.xp - prevL) / (next - prevL) * 100) : 100;
+  const known = S.SPECIES.filter(s => w.book[s.id]);
+  const half = S.SPECIES.filter(s => !w.book[s.id] && w.heard[s.id]).length;
+  let h = '';
+  if (w.question) h += `<div class="qbox" style="margin-top:0">${esc(w.question.text)}<br><span style="font-style:normal;font-size:15px;color:var(--muted)">Die Stelle ist auf der Karte mit ? markiert.</span></div>`;
+  h += `<h2>Feldbuch</h2><p class="sub">Stufe ${w.level}${next ? ` · noch ${next - w.xp} Erfahrung bis Stufe ${w.level + 1}` : ''}</p><div class="bar"><i style="width:${pct}%"></i></div>`;
+  h += '<p class="hint">Ich bin das Feldbuch. Ich messe, was du nicht messen kannst, und du nimmst wahr, was ich nicht wahrnehme. Erfahrung wächst durch Lauschen, durch Antworten auf meine Fragen und dadurch, dass deine Eingriffe Wirkung zeigen.</p>';
+  h += `<h3 style="margin:16px 0 0">Werkzeugbaum</h3><p class="sub" style="margin:0 0 4px">${w.points ? `<b style="color:var(--ink)">${w.points} ${w.points === 1 ? 'Schritt' : 'Schritte'} zu wählen.</b> ` : ''}Mit jedem Aufstieg wählst du einen Schritt. Manche Schritte brauchen zuerst etwas, das du gesehen hast. Mit den Händen geht vieles von Anfang an.</p>`;
+  // Einmal neu ordnen: falls Schritte ungewollt vergeben wurden
+  if (!w.umgelernt && Object.values(w.skills || {}).some(v => v > 0)) h += `<button class="chip" id="umlernen" style="margin:2px 0 8px">Werkzeugbaum einmal neu ordnen</button>`;
+  h += S.ARMS.map(A => { const lv = S.sk(w, A.id), next = A.steps[lv];
+    const cl = S.canLearn(w, A.id);
+    return `<div class="arm"><h4>${esc(A.name)}${next && cl.ok ? `<button class="chip" data-learn="${A.id}">${esc(next[0])} lernen</button>` : ''}</h4>` + (next && cl.seen ? `<p class="stp" style="color:var(--ink);font-style:italic">Für ${esc(next[0])}: ${esc(cl.why)}</p>` : '') + A.steps.map((st, k) => `<p class="stp${k < lv ? ' on' : ''}">${k < lv ? '● ' : '○ '}<b>${esc(st[0])}</b>: ${esc(st[1])}</p>`).join('') + (A.far ? `<p class="stp">○ ${esc(A.far)}</p>` : '') + '</div>'; }).join('');
+  h += `<button class="btn" id="wood" style="margin-top:6px"><span>Schnittholz<span class="d">${w.takeWood ? 'Du nimmst es mit, als Material zum Bauen. Käfern und Pilzen fehlt es dann.' : 'Es bleibt als Totholz liegen, für Käfer, Pilze und Wildbienen. Zum Bauen musst du dann zukaufen.'}</span></span><small>${w.takeWood ? 'mitnehmen' : 'liegen lassen'}</small></button>`;
+  h += `<p class="hint">Kompost: ${(Math.round((w.kompost || 0) * 4) / 4).toString().replace('.', ',')} ${w.kompost >= 1 ? 'Ladungen' : 'Ladung'}. Er entsteht aus Mahd und Ausgerissenem und lässt sich auf Flächen ausbringen. Holzasche machst du aus einem Bündel Holz.</p>`;
+  const HEU = { verfuettern: ['verfüttern', 'Das Heu kommt ins Heulager und ist Winterfutter für die Herden. Altes Heu wird nach und nach zu Kompost.'], abgeben: ['abgeben', 'Das Heu verlässt das Tal. Die Wiesen werden mager und artenreich, die Nährstoffe landen woanders.'], kompost: ['auf den Kompost', 'Das Heu kommt auf den Kompost. Die Wiesen werden mager, und die Nährstoffe bleiben im Tal, für Flächen, auf die du Kompost bringst.'], liegen: ['liegen lassen', 'Das Heu bleibt als Mulch liegen. Die Wiesen bleiben offen, magern aber nicht ab.'] };
+  const hw = w.heu || 'abgeben';
+  const FUT = { selbst: ['nur was sie finden', 'Die Hühner leben von dem, was sie im Auslauf scharren. Viele Hühner auf wenig Platz werden hungrig.'], vorrat: ['aus dem Vorrat', 'Was im Auslauf fehlt, bekommen sie aus deinem Vorrat. Der Vorrat wird kleiner.'], zukauf: ['Körner von außen', 'Was fehlt, kommt als gekaufte Körner. Mit ihnen kommen Nährstoffe von außen ins Tal.'] };
+  const fu = (w.hof && w.hof.futter) || 'selbst';
+  const WF = { heu: ['nur Heu aus dem Tal', 'Im Winter fressen die Herden aus dem Heulager. Reicht es nicht, hungern sie.'], zukauf: ['Heu und Körner von außen', 'Was im Heulager fehlt, kommt von außen, mit Nährstoffen von anderswo.'] };
+  const wf = w.winterfutter === 'zukauf' ? 'zukauf' : 'heu';
+  if (w.herden && Object.values(w.herden).some(x => x.n + x.jung > 0)) h += `<button class="btn" id="winterfutter"><span>Winterfutter der Herden<span class="d">${WF[wf][1]} Im Heulager: etwa ${Math.round(w.heuVorrat || 0)} Bündel.</span></span><small>${WF[wf][0]}</small></button>`;
+  if (w.hof) h += `<button class="btn" id="futter"><span>Hühner füttern<span class="d">${FUT[fu][1]}</span></span><small>${FUT[fu][0]}</small></button>`;
+  h += `<button class="btn" id="heu"><span>Heu von gemähten Wiesen<span class="d">${HEU[hw][1]} Jede Wiese kann ihr Heu auch woanders hinschicken, das wählst du an der Wiese.</span></span><small>${HEU[hw][0]}</small></button>`;
+  const wh = (w.wetterHist || []).slice(0, 15).reverse();
+  if (wh.length) {
+    const col = x => x.licht > 1.07 ? 'var(--sun)' : x.licht < 0.93 ? 'var(--muted)' : 'var(--moss)';
+    h += `<h3 style="margin:16px 0 0">Wetter der letzten Jahre</h3><div class="wstrip" role="img" aria-label="${esc(wh.map(x => 'Jahr ' + x.year + ': ' + x.name).join('; '))}">${wh.map(x => `<i style="height:${Math.round(clampU(x.regen / 1.5) * 100)}%;background:${col(x)}" title="Jahr ${x.year}: ${esc(x.name)}"></i>`).join('')}</div>`;
+    h += `<p class="sub" style="margin:0">Höhe: Regen. Farbe: gelb sonnig, grün gewöhnlich, grau trüb. Zuletzt: ${esc(wh[wh.length - 1].name)}.</p>`;
+  }
+  h += wasserHTML();
+  h += koerperHTML();
+  if (w.aussen) h += `<p class="hint">Außerhalb des Tals hast du bisher ${w.aussen} ${w.aussen === 1 ? 'Einheit' : 'Einheiten'} Material und Nahrung beansprucht.</p>`;
+  h += `<h3 style="margin:16px 0 0">Arten und Zeichen</h3><p class="sub" style="margin:0">${known.length} von ${S.SPECIES.length} entdeckt</p><div class="bar"><i style="width:${Math.round(known.length / S.SPECIES.length * 100)}%"></i></div>`;
+  h += known.length ? known.map(s => `<div class="entry"><h3>${esc(s.name)}</h3><p>${esc(s.info)}</p>${alterText(s.id)}</div>`).join('') : '<p class="hint">Noch leer. Was du zweimal wahrgenommen hast, bekommt hier einen Namen.</p>';
+  const sp = S.SHRUBS.concat(S.HERBS).filter(k => (w.seenPlants || {})[k]);
+  h += `<h3 style="margin:16px 0 4px">Pflanzen (${sp.length} von ${S.SHRUBS.length + S.HERBS.length})</h3>`;
+  const FORM = { baum: 'Baum', strauch: 'Strauch', ranke: 'Kletterpflanze', zwerg: 'Zwergstrauch', mistel: 'Halbschmarotzer' };
+  h += sp.length ? sp.map(k => { const P = S.PLANTS[k]; return `<div class="entry"><h3>${esc(P.name)}${P.form ? ' · ' + FORM[P.form] : ''}${w.knownShrubs[k] && P.form !== 'mistel' ? ' · setzen möglich' : ''}</h3><p>${esc(P.info)}${P.herkunft ? ' <i>' + esc(P.herkunft) + '</i>' : ''}</p></div>`; }).join('') : '<p class="hint">Pflanzen lernst du in der Nahansicht kennen.</p>';
+  const pz = Object.keys(S.PILZE).filter(k => (w.pilze || {})[k]);
+  h += `<h3 style="margin:16px 0 4px">Pilze (${pz.length} von ${Object.keys(S.PILZE).length})</h3><p class="hint" style="margin:0 0 6px">Im Herbst stehen Pilze in der Nahansicht, mit ? solange du sie nicht kennst. Draußen gilt: Nur essen, was eine Fachkundige sicher bestimmt hat.</p>`;
+  h += pz.map(k => { const Q = S.PILZE[k]; return `<div class="entry"><h3>${esc(Q.name)} · ${esc(S.ESSBAR[Q.essbar])}</h3><p>${esc(Q.info)}</p><p><b>Merkmale:</b> ${esc(Q.merkmale)}</p><p><b>Verwechslung:</b> ${esc(Q.doppel)}</p></div>`; }).join('');
+  const seeds = Object.keys(w.seeds || {}).filter(k => w.seeds[k] > 0);
+  h += `<h3 style="margin:16px 0 4px">Samen</h3><p class="hint" style="margin:0">${seeds.length ? seeds.map(k => `${esc(S.PLANTS[k].name)}: ${w.seeds[k]}`).join(' · ') : 'Noch keine. Sammle sie im Sommer und Herbst in der Nahansicht.'}</p>`;
+  if (half) h += `<p class="hint">${half} ${half === 1 ? 'Stimme hast du' : 'Stimmen hast du'} erst einmal gehört.</p>`;
+  const zk = Object.keys(w.zus || {}).filter(k => S.ZUS[k]);
+  // Arten im Tal: eine Rolle je Art, aus dem Modell erzeugt, dazu was im Rückblick beobachtet wurde
+  const zeA = {}; for (const [k, z] of Object.entries(w.zusEv || {})) { const [id, kind] = k.split(':'); (zeA[id] = zeA[id] || []).push({ kind, ...z }); }
+  const ze = Object.keys(zeA).filter(id => S.SPECIES.some(s => s.id === id));
+  const rolle = id => { const sp = S.SPECIES.find(s => s.id === id), obs = zeA[id].sort((a, b) => a.y - b.y);
+    return `<details class="zus"><summary>${esc(sp.name)} im Tal</summary>${S.rolleText(id).map(([l, x]) => `<p style="margin:4px 0"><b>${esc(l)}:</b> ${esc(x)}</p>`).join('')}${obs.map(o => `<p class="hint" style="margin:4px 0">${o.kind === 'gain' ? 'Mehr geworden' : 'Weniger geworden'} in Jahr ${o.y}: ${esc(o.x)}</p>`).join('')}</details>`; };
+  h += `<h3 style="margin:16px 0 4px">Zusammenhänge (${zk.length + ze.length})</h3>`;
+  h += zk.length + ze.length ? zk.map(k => `<details class="zus"><summary>${esc(S.ZUS[k].t)}</summary><p>${esc(S.ZUS[k].x)}</p></details>`).join('') + ze.map(rolle).join('') : '<p class="hint" style="margin:0">Was du entdeckst und im Rückblick verstehst, sammelt sich hier.</p>';
+  if (zk.length < Object.keys(S.ZUS).length) h += '<p class="hint" style="margin:4px 0 0">Es gibt noch mehr zu entdecken.</p>';
+  const ach = Object.keys(w.ach);
+  const AN = S.WIRKUNGEN, achK = ach.filter(a => AN[a]);
+  h += `<h3 style="margin:16px 0 4px">Wirkungen</h3><p class="hint" style="margin:0">${achK.length} von ${Object.keys(AN).length} entdeckt${achK.length ? ': ' + achK.map(a => AN[a]).join(', ') : ''}</p>`;
+  { const offen = Object.keys(AN).filter(a => !w.ach[a]); if (offen.length) h += `<p class="hint" style="margin:4px 0 0">Noch zu entdecken: ${offen.map(a => AN[a]).join(', ')}.</p>`; }
+  h += `<button class="btn" id="reset" style="margin-top:20px"><span class="danger">Neu beginnen</span><small>löscht diesen Spielstand</small></button>`;
+  $('bookp').innerHTML = h;
+  if ($('umlernen')) $('umlernen').onclick = () => { w.points = (w.points || 0) + Object.values(w.skills).reduce((a, v) => a + v, 0); w.skills = {}; w.umgelernt = true; save(); renderAll(); renderBook(); };
+  for (const b of document.querySelectorAll('[data-learn]')) b.onclick = () => { S.learn(w, b.dataset.learn); save(); renderAll(); renderBook(); };
+  $('wood').onclick = () => { w.takeWood = !w.takeWood; save(); renderBook(); };
+  for (const b of document.querySelectorAll('[data-gw]')) b.onclick = () => { const G = w.gewohnheit || (w.gewohnheit = { jodsalz: true, impfung: true }); G[b.dataset.gw] = !G[b.dataset.gw]; save(); renderBook(); };
+  if ($('winterfutter')) $('winterfutter').onclick = () => { w.winterfutter = w.winterfutter === 'zukauf' ? 'heu' : 'zukauf'; save(); renderBook(); };
+  if ($('futter')) $('futter').onclick = () => { const o = ['selbst', 'vorrat', 'zukauf']; w.hof.futter = o[(o.indexOf(w.hof.futter || 'selbst') + 1) % 3]; save(); renderBook(); };
+  $('heu').onclick = () => { const o = ['abgeben', 'kompost', 'verfuettern', 'liegen']; w.heu = o[(o.indexOf(w.heu || 'abgeben') + 1) % 4]; save(); renderBook(); };
+  $('reset').onclick = e => {
+    const b = e.currentTarget;
+    if (b.dataset.sure) { try { localStorage.removeItem(KEY); localStorage.removeItem(GKEY); } catch (x) {} R = null; gBesuch = null; gSel = null; w = S.createWorld((Math.random() * 1e9) | 0); sel = null; lastHeard = null; showTab('tal'); renderAll(); save(); setTimeout(gegendAufbauen, 600); return; }
+    b.dataset.sure = 1; b.querySelector('small').textContent = 'Nochmal tippen zum Bestätigen';
+  };
+}
+
+const BILROWS = [
+  ['Hinein (von außerhalb)', 'zu', [['hochwasser', 'Schlamm vom Hochwasser'], ['nahrung-aussen', 'Gekaufte Nahrung, über die Toilette ins Tal'], ['duenger', 'Dünger'], ['luft', 'Aus der Luft'], ['fixierung', 'Knöllchen (Klee, Erle, Ginster)'], ['gestein', 'Aus dem Gestein'], ['staub', 'Staub, Sand und Pollen'], ['schlupf', 'Aus dem Bach geschlüpft (Mücken)'], ['zukauf', 'Zugekauft'], ['mitgabe', 'Heu, das ein Hof mitgab']]],
+  ['Hinaus (aus dem Tal)', 'ab', [['holzernte', 'Holz aus dem Forst abgefahren'], ['ernte', 'Ernte der Äcker'], ['heu', 'Heu abgegeben'], ['mensch', 'Gegessen'], ['atmung-mensch', 'Von dir ausgeatmet'], ['bach', 'In den Bach'], ['grundwasser', 'Ins tiefe Grundwasser'], ['gas', 'Als Gas in die Luft'], ['auswaschung', 'Ausgewaschen'], ['abgegeben', 'Tiere an andere Höfe gegeben']]],
+  ['Von dir umgelagert', 'intern', [['heu-kompost', 'Heu auf den Kompost'], ['schnittgut', 'Schnittgut auf den Kompost'], ['kompost', 'Kompost ausgebracht'], ['asche', 'Asche gestreut'], ['holz', 'Holz ins Lager'], ['schnitt', 'Schnittholz liegen gelassen'], ['verbaut', 'Holz verbaut'], ['sammeln', 'Gesammelt'], ['aushub', 'Aushub'], ['jagd', 'Gejagt, geangelt, geschlachtet'], ['zerfall', 'Bäume werden Totholz'], ['biber', 'Vom Biber gefällt'], ['biberteich', 'Im Biberteich abgesetzt'], ['entschlammen', 'Teichschlamm auf den Kompost'], ['wolle', 'Schafwolle auf den Kompost'], ['brennholz', 'Brennholz geholt'], ['reisig', 'Äste und Reisig bleiben im Wald'], ['garten', 'Im Garten geerntet'], ['klo', 'In die Komposttoilette'], ['urin', 'Urin ausgebracht'], ['mulch', 'Gemulcht, liegen gelassen'], ['klokompost', 'Toilettenkompost auf den Kompost'], ['eier', 'Eier gesammelt'], ['milch', 'Milch'], ['mist', 'Mist in den Kompost'], ['futter', 'Aus dem Vorrat verfüttert'], ['heu-lager', 'Heu ins Heulager'], ['heu-futter', 'Heu verfüttert']]],
+  ['Vom Tal selbst umgelagert', 'intern', [['gefressen', 'Von Tieren gefressen'], ['beute', 'Tiere von Tieren gefressen'], ['kot', 'Kot und Harn der Tiere'], ['aas', 'Tote Tiere, zu Streu geworden'], ['ammoniak', 'Ammoniak zu den Nachbarn'], ['puffer', 'Von Puffern aufgefangen'], ['teich-zulauf', 'Im Teich aufgefangen'], ['teich-rand', 'Vom Ufer in den Teich'], ['laub-teich', 'Laub in den Teich'], ['absinken', 'Algen und Pflanzen sinken in den Schlamm'], ['schlamm-abbau', 'Aus dem Schlamm gelöst'], ['rueckloesung', 'Phosphor aus sauerstoffarmem Schlamm'], ['verlandung', 'Verlandeter Teich wird Boden'], ['einlagerung', 'Tief im Teichschlamm eingelagert']]]
+];
+const BILBODEN = [['saatheu', 'Mit Saatheu auf eine andere Fläche gebracht'], ['beinwell', 'Beinwell holt Kalium herauf'], ['verwitterung', 'Aus Gestein verwittert'], ['verwitterung-pilze', 'Von Pilzen aus Gestein gelöst'], ['festlegung', 'Im Boden festgelegt'], ['freisetzung', 'Wieder frei geworden'], ['pilze-fest', 'Von Pilzen aus Festgelegtem gelöst'], ['pilze-streu', 'Von Pilzen direkt aus der Streu geholt'], ['pilzwachstum', 'In Pilzgeflecht eingebaut'], ['pilzstreu', 'Pilzgeflecht stirbt, wird Humus'], ['pilze-P', 'Von Pilzen aus Humus geholt, Phosphor'], ['pilze-N', 'Von Pilzen aus Humus geholt, Stickstoff'], ['pilzgabe', 'Von Pilzen an Pflanzen gegeben (für Zucker)'], ['pilznetz', 'Über das Pilznetz weitergegeben'], ['pilzmaut', 'Von den Pilzen behalten'], ['aufnahme', 'Von Pflanzen aufgenommen'], ['immobilisierung', 'Vom Bodenleben gebunden (für kohlenstoffreiche Streu)'], ['streufall', 'Als Streu zurück'], ['zersetzung', 'Aus Streu frei geworden'], ['humus', 'Zu Humus geworden'], ['mineralisierung', 'Aus Humus frei geworden'], ['holzwachstum', 'Ins Holz gewachsen'], ['absterben', 'Zu Totholz geworden'], ['totholz', 'Totholz zersetzt']];
+function nbHTML(b, delay) {
+  const fade = delay != null ? ` fade" style="animation-delay:${delay}s` : '';
+  if (!b) return '';
+  if (!b.detail) { // ältere Rückblicke ohne Tabelle
+    const u = v => Math.round(v * 10), parts = (arr) => arr.filter(([, v]) => u(v) > 0).map(([l, v]) => `${u(v)} ${l}`).join(', ');
+    return `<p class="hint${fade}"><b>Stickstoff im Tal:</b> Hinein kamen ${parts([['mit Dünger', b.duenger], ['aus der Luft', b.luft], ['durch Klee und Erle', b.fix]])}. Hinaus gingen ${parts([['mit Ernte und Heu', b.ernte], ['in den Bach', b.bach], ['als Gas in die Luft', b.gas]])}.</p>`;
+  }
+  // Was du siehst, hängt am Beobachten: Bodensonde zeigt Stickstoff, Bodenanalyse auch Phosphor und Kalium
+  const lv = S.sk(w, 'beobachten');
+  if (lv < 2) return `<p class="hint${fade}">Wie viel Stickstoff ins Tal kommt und es verlässt, misst du, sobald du die Bodensonde hast.</p>`;
+  const EL = lv >= 5 ? ['N', 'P', 'K'] : ['N'];
+  const D = b.detail, fmt = v => { const x = v * 10; return x === 0 ? '' : Math.abs(x) < 9.95 ? x.toFixed(1).replace('.', ',') : String(Math.round(x)); };
+  const row = (label, vals, cls) => `<tr${cls ? ` class="${cls}"` : ''}><td>${label}</td>${vals.map(v => `<td>${v}</td>`).join('')}</tr>`;
+  let h = `<table class="bil${fade}"><thead><tr><th>${EL.length > 1 ? 'Stoffe im Tal' : 'Stickstoff im Tal'}</th>${EL.map(e => `<th>${e}</th>`).join('')}</tr></thead><tbody>`;
+  for (const [g, side, rows] of BILROWS) {
+    const lines = rows.map(([k, l]) => [l, EL.map(e => (D[e][side][k] || 0))]).filter(([, v]) => v.some(x => Math.abs(x * 10) >= 0.05));
+    if (!lines.length) continue;
+    h += row(g, EL.map(() => ''), 'grp') + lines.map(([l, v]) => row(l, v.map(fmt))).join('');
+  }
+  if (b.delta) h += row('Vorrat im Tal hat sich verändert um', EL.map(e => { const x = b.delta[e] * 10; return (x >= 0 ? '+' : '−') + (Math.abs(x) < 9.95 ? Math.abs(x).toFixed(1).replace('.', ',') : Math.round(Math.abs(x))); }), 'sum');
+  h += '</tbody></table>';
+  const inner = BILBODEN.map(([k, l]) => [l, EL.map(e => D[e].intern[k] || 0)]).filter(([, v]) => v.some(x => x * 10 >= 0.05));
+  if (inner.length) h += `<details style="margin-top:6px"><summary class="hint">Im Boden umgesetzt</summary><table class="bil"><tbody>${inner.map(([l, v]) => row(l, v.map(fmt))).join('')}</tbody></table></details>`;
+  h += '<p class="hint" style="margin:6px 0 0">In Teilen. Hinein minus hinaus ergibt die Veränderung des Vorrats, der Kreislauf hat Lecks.</p>';
+  if (D.C && lv >= 3) {
+    const c = D.C, f1 = v => v ? String(Math.round(v)) : '';
+    const rowsC = [['Zucker aus Licht und CO₂', c.zu.photosynthese], ['Zugekauft', c.zu.zukauf], ['Aus dem Bach, mit Mücken', c.zu.schlupf], ['Von Pflanzen veratmet', -(c.ab['atmung-pflanzen'] || 0)], ['Von Tieren veratmet', -(c.ab['atmung-tiere'] || 0)], ['Als Lohn an Pilze, von ihnen veratmet', -(c.ab.pilzlohn || 0)], ['Von Bodenleben und Pilzen veratmet', -(c.ab['atmung-boden'] || 0)], ['Als Methan aus nassem Boden', -(c.ab.methan || 0)], ['Mit Ernte, Heu und Essen', -((c.ab.ernte || 0) + (c.ab.heu || 0) + (c.ab.mensch || 0))], ['Verbrannt', -(c.ab.feuer || 0)]].filter(([, v]) => Math.abs(v || 0) >= 0.5);
+    h += `<table class="bil${fade}"><thead><tr><th>Zucker (Kohlenstoff)</th><th>Teile</th></tr></thead><tbody>${rowsC.map(([l, v]) => `<tr><td>${l}</td><td>${v > 0 ? '+' : '−'}${f1(Math.abs(v))}</td></tr>`).join('')}<tr class="sum"><td>Gespeichert in Holz, Humus, Streu und Pilzgeflecht</td><td>${b.delta.C >= 0 ? '+' : '−'}${Math.round(Math.abs(b.delta.C))}</td></tr></tbody></table>`;
+    h += '<p class="hint" style="margin:6px 0 0">Was veratmet wird, geht als CO₂ in die Luft und als Wärme verloren. Nährstoffe kreisen, Energie fließt hindurch.</p>';
+  }
+  return h;
+}
+function evHTML(e, k) { return `<div class="ev ${e.kind} fade" style="animation-delay:${k * 0.35}s"><i></i><div><b>${esc(e.title)}</b><span>${esc(e.cause)}</span></div></div>`; }
+function renderChron() {
+  let h = '<h2>Chronik</h2><p class="sub">Was im Tal geschehen ist, neuestes zuerst.</p>';
+  if (!w.chronicle.length) h += '<p class="hint">Noch ist kein Jahr vergangen.</p>';
+  for (const r of w.chronicle) {
+    h += `<h3 style="margin:16px 0 4px">Jahr ${r.year}</h3>`;
+    h += r.events.length ? r.events.map(e => evHTML(e, 0).replace(' fade', '')).join('') : '<p class="hint" style="margin:0">Ein stilles Jahr. Nichts Großes hat sich verändert.</p>';
+    for (const a of r.ach) h += `<div class="ach"><b>${esc(a.title)}</b><br>${esc(a.text)}</div>`;
+    if (r.gegend && r.gegend.length) h += `<p class="hint" style="margin:6px 0 0"><b>In der Gegend:</b> ${r.gegend.map(esc).join(' ')}</p>`;
+    if (r.nb) h += nbHTML(r.nb);
+  }
+  $('chronp').innerHTML = h;
+}
+
+function renderAll() { renderHead(); renderMap(); renderTile(); if (tab === 'buch') renderBook(); if (tab === 'chronik') renderChron(); if (tab === 'gegend') renderGegend(); }
+
+function showTab(n) {
+  tab = n;
+  for (const b of document.querySelectorAll('nav button')) b.setAttribute('aria-selected', b.dataset.tab === n);
+  for (const s of ['tal', 'gegend', 'buch', 'chronik']) $(s).classList.toggle('hidden', s !== n);
+  if (n === 'buch') renderBook(); if (n === 'chronik') renderChron(); if (n === 'gegend') renderGegend();
+}
+
+
+function seasonSheet(res) {
+  let h = `<h2>${S.SEASONS[res.season]}</h2>`;
+  h += res.notes.map((n, k) => `<p class="fade" style="animation-delay:${k * 0.3}s;margin:8px 0">${esc(n)}</p>`).join('');
+  if (res.question) h += `<div class="qbox fade" style="animation-delay:${res.notes.length * 0.3}s">Feldbuch: ${esc(res.question.text)}</div>`;
+  h += '<button class="btn pri" id="revok">Weiter</button>';
+  $('revs').innerHTML = h; $('review').classList.add('on');
+  $('revok').onclick = () => $('review').classList.remove('on');
+}
+function wetterText(W) {
+  const pc = x => Math.round(x * 100) + '\u00a0%';
+  let s = `Wetter: ${W.name}. Regen ${pc(W.regen)} des Üblichen, Licht ${pc(W.licht)}.`;
+  if (W.wachs != null && W.wachs < 0.93) s += ` ${W.regen < 0.95 ? 'Trockenheit' : W.regen > 1.13 ? 'Nässe und wenig Licht' : 'Wenig Licht'} ${W.regen > 1.13 ? 'haben' : 'hat'} das Wachstum im Tal um ${pc(1 - W.wachs)} gebremst.`;
+  else if (W.wachs != null && W.wachs > 1.04) s += ` Das viele Licht ließ die Pflanzen um ${pc(W.wachs - 1)} mehr wachsen.`;
+  if (W.regen > 1.13) s += ' Mit dem vielen Regen wurde mehr Nitrat ausgewaschen.';
+  else if (W.regen < 0.87) s += ' Weil wenig Regen fiel, blieb mehr Nitrat im Boden.';
+  if (W.art === 'starkregen') s += ' Der Starkregen hat Erde von offenen Flächen abgeschwemmt.';
+  return s;
+}
+function tierHTML(G, delay) {
+  const rows = G.filter(g => g.eat > 5e-4);
+  if (!rows.length) return '';
+  const f = v => { const x = v * 10; return x < 0.05 ? (x > 0 ? '<0,1' : '') : x < 10 ? x.toFixed(1).replace('.', ',') : String(Math.round(x)); };
+  const k = G.reduce((a, g) => a + g.koerper, 0);
+  let h = `<table class="bil fade" style="animation-delay:${delay}s"><thead><tr><th>Tiere tragen Stoffe</th><th>gefressen</th><th>woanders abgelegt</th><th>Weg</th></tr></thead><tbody>`;
+  h += rows.map(g => `<tr><td>${esc(g.name)}${g.satt != null && g.satt < 0.8 ? ' <span class="sub">(nur zu ' + Math.round(g.satt * 100) + '\u00a0% satt)</span>' : ''}</td><td>${f(g.eat)}</td><td>${f(g.moved)}</td><td>${g.moved * 10 >= 0.05 ? (Math.round(g.weg * 2) / 2).toString().replace('.', ',') : ''}</td></tr>`).join('');
+  h += `<tr class="sum"><td>In allen Tieren gebunden</td><td colspan="3">${f(k)}</td></tr></tbody></table>`;
+  h += '<p class="hint" style="margin:6px 0 0">Stickstoff in Teilen, Weg in Flächen. Regenwürmer und Mäuse setzen um, wo sie leben. Rehe tragen wenige große Lasten von den Wiesen an die Gehölzränder, Insekten unzählige winzige von den Blüten zu ihren Nestern. Mücken bringen Stoffe aus dem Bach an Land.</p>';
+  return h;
+}
+function review(rec, res) {
+  let h = `<h2>Rückblick auf Jahr ${rec.year}</h2><p class="sub">Was sich verändert hat, und warum.</p>`;
+  if (rec.wetter) h += `<p class="hint" style="margin:0 0 6px">${esc(wetterText(rec.wetter))}</p>`;
+  if (rec.food) h += `<p class="hint" style="margin:0 0 6px">${esc(rec.food)}</p>`;
+  if ((rec.koerper || []).length) h += rec.koerper.map(x => `<p class="hint" style="margin:0 0 6px">${esc(x)}</p>`).join('');
+  h += rec.events.length ? rec.events.map(evHTML).join('') : '<p class="fade">Ein stilles Jahr. Das Tal hat sich kaum verändert. Manches braucht länger.</p>';
+  const d = rec.events.length * 0.35;
+  for (const a of rec.ach) h += `<div class="ach fade" style="animation-delay:${d}s"><b>${esc(a.title)}</b><br>${esc(a.text)}</div>`;
+  if (rec.levelUp) h += `<div class="ach fade" style="animation-delay:${d + 0.3}s"><b>Stufe ${rec.levelUp}</b><br>Du verstehst das Tal ein Stück besser. Im Feldbuch kannst du einen neuen Schritt im Werkzeugbaum wählen.</div>`;
+ if (rec.nb) h += nbHTML(rec.nb, d + 0.45);
+ if (rec.tiere && S.sk(w, 'beobachten') >= 3) h += tierHTML(rec.tiere, d + 0.5);
+ if (rec.zus && rec.zus.length) h += `<div class="ach fade" style="animation-delay:${d + 0.4}s"><b>Neu im Feldbuch:</b> ${rec.zus.map(esc).join(', ')}</div>`;
+  if (rec.aussen) h += `<p class="hint fade" style="animation-delay:${d + 0.5}s"><b>Außerhalb des Tals:</b> ${rec.aussen} ${rec.aussen === 1 ? 'Einheit' : 'Einheiten'} Material, Nahrung, Diesel und Dünger, gemacht, angebaut und transportiert anderswo. Dein Anteil ist klein, aber er ist da.</p>`;
+  if (rec.xp) h += `<p class="hint fade" style="animation-delay:${d + 0.4}s">+${rec.xp} Erfahrung durch Wirkung</p>`;
+  h += '<button class="btn pri" id="revok">Weiter</button>';
+  $('revs').innerHTML = h; $('review').classList.add('on');
+  $('revok').onclick = () => { $('review').classList.remove('on'); seasonSheet(res); };
+}
+
+async function passYear() {
+  if (w.gast && (w.year > w.gast.hostJahr || (w.year === w.gast.hostJahr && w.season >= (w.gast.hostJZ || 0)))) { gMsg = `Du bist bei deinem Nachbarn angekommen: ${S.SEASONS[w.season]} im Jahr ${w.year}. Schreib ihm eine Antwort und warte auf seinen nächsten Brief.`; showTab('gegend'); return; }
+  const btn = $('year'); btn.disabled = true;
+  try { while (gLauf) await tick(); await stepUI(); } catch (e) { problem('Fehler beim Weitergehen: ' + (e && e.message || e)); } finally { btn.disabled = false; }
+}
+async function stepUI() {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const se = $('season');
+  if (tab !== 'tal') showTab('tal');
+  const res = S.stepSeason(w);
+  lastHeard = null; lastMsg = null;
+  if (!reduce) {
+    const tint = ['rgba(255,240,200,.25)', 'rgba(255,220,120,.25)', 'rgba(190,110,40,.3)', 'rgba(220,235,255,.45)'];
+    se.textContent = S.SEASONS[res.season]; se.style.background = tint[res.season];
+    renderMap(); $('map').appendChild(se); se.classList.add('on');
+    await new Promise(r => setTimeout(r, 900));
+    se.classList.remove('on');
+  }
+  save(); renderAll();
+  if (res.rec) { review(res.rec, res); gegendNachziehen(); } else seasonSheet(res);
+}
+
+// ---------- Nahansicht ----------
+let zi = null, zmode = null, zsel = null, zart = null, zmsg = null, zask = null, zpick = { seed: null, shrub: null }, hedgePick = [];
+const FRUITC = { schlehe: '#2c3a6e', weissdorn: '#c0261e', hasel: '#8a5a2a', hundsrose: '#e0461e', holunder: '#2a1a2e' };
+function cellSVG(c, encs, k) {
+  let inner = cellG(c, encs, k);
+  if (c.u) inner += `<svg x="2" y="56" width="42" height="42" viewBox="0 0 100 100"><clipPath id="cu${k}"><rect width="100" height="100" rx="14"/></clipPath><g clip-path="url(#cu${k})">${cellG({ c: c.u, h: c.uh, sown: c.usown }, [], k + 40)}</g><rect x="3" y="3" width="94" height="94" rx="13" fill="none" stroke="#f4efe2" stroke-width="6"/></svg>`;
+  if (c.hb) inner += `<circle cx="86" cy="14" r="8" fill="#f4efe2" stroke="#5a4630" stroke-width="2"/><path d="M82 14 l3 3 l6 -6" stroke="#5a4630" stroke-width="2.5" fill="none"/>`;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${inner}</svg>`;
+}
+// Ein Beet in der Nahansicht: Korn wird golden und wird geschnitten, Wintergetreide steht grün über den Winter
+const BEETC = { kartoffel: '#4f7a32', bohne: '#4f8a3a', erbse: '#7aa84a', kohl: '#8ab0a8', moehre: '#5f9a3a', kuerbis: '#3f6e2a', lein: '#6f9a5a', leindotter: '#8aa848', mohn: '#7a9a8a', erdbeere: '#3f7a32', rhabarber: '#4f7a2a', topinambur: '#4f7a32', weissklee: '#5f9a4a', kapuzinerkresse: '#5a8a3a', ringelblume: '#5f8a3a', beinwell: '#3f6a32', erbse_leindotter: '#7aa84a', lein_leindotter: '#7a9a50' };
+const BEETB = { lein: '#6a8ae0', leindotter: '#e8d850', mohn: '#e8e0f0', erdbeere: '#f4f2ea', kapuzinerkresse: '#f08a20', ringelblume: '#f0a020', beinwell: '#8a5ab0', weissklee: '#f4f0e8', bohne: '#f4f2ea', erbse: '#f4f2ea', erbse_leindotter: '#e8d850', lein_leindotter: '#6a8ae0', topinambur: '#f2c418' };
+function beetG(key, s, r) {
+  const C = S.GARTEN[key], t = w.tiles[zi], G = t.garten; if (!C || !G) return '';
+  const da = S.saatDa(w, G, key) > 0, ernte = G.ernteJ === w.year && G.ernte && G.ernte[key] != null && s >= G.ernte[key];
+  const herbstNeu = C.winter && G.herbst === w.year && s >= 2, gruen = '#5f9a3a';
+  let g = '';
+  const reihen = (f) => { for (let n = 0; n < 5; n++) g += f(14 + n * 18, n); };
+  const stoppel = () => reihen(x => `<path d="M${x} 92 v-10 M${x + 5} 92 v-8" stroke="#d8c080" stroke-width="3"/>`);
+  const keim = (h) => reihen(x => `<path d="M${x} 92 q-3 -${h} -6 -${h + 4} M${x} 92 q3 -${h} 6 -${h + 4}" stroke="${gruen}" stroke-width="3" fill="none" stroke-linecap="round"/>`);
+  if (C.getreide) {
+    if (herbstNeu || (s === 3 && C.winter && G.herbst === w.year)) { keim(8); return g; }
+    if (!da) return g;
+    if (s === 0) { keim(C.winter && G.herbst === w.year - 1 ? 22 : 10); return g; }
+    const reifJetzt = (C.reif || 1) <= s, gold = reifJetzt ? (key === 'hirse' ? '#c89a3a' : '#e0be5a') : '#7aa84a';
+    if (ernte || s === 3) { stoppel(); return g; }
+    if (s === 2 && (C.reif || 1) === 1) { reihen((x, n) => `<path d="M${x} 92 l${18 + r(n) * 8} -${14 + r(n + 2) * 8}" stroke="#a89060" stroke-width="3"/>`); return g; }   // ungeerntet: umgefallen, ausgefallen
+    reihen((x, n) => { const top = 26 + r(n) * 10; let p = `<path d="M${x} 94 L${x + 2} ${top}" stroke="${gold}" stroke-width="3"/>`;
+      if (key === 'hirse') p += `<path d="M${x + 2} ${top} q10 4 10 18" stroke="${gold}" stroke-width="2" fill="none"/>` + [0, 1, 2, 3].map(j => `<circle cx="${x + 5 + j * 2.2}" cy="${top + 3 + j * 4}" r="2.2" fill="${gold}"/>`).join('');
+      else if (key === 'hafer' || key === 'hafer_erbse') p += [0, 1, 2].map(j => `<ellipse cx="${x + 6 - j}" cy="${top + 4 + j * 6}" rx="2.4" ry="4" fill="${gold}" transform="rotate(25 ${x + 6 - j} ${top + 4 + j * 6})"/>`).join('');
+      else p += `<ellipse cx="${x + 2}" cy="${top - 7}" rx="3.6" ry="10" fill="${gold}"/>` + (key === 'roggen' ? `<path d="M${x + 2} ${top - 16} v-10" stroke="${gold}" stroke-width="1.4"/>` : '');
+      return p; });
+    if (key === 'hafer_erbse' && !ernte) g += `<path d="M10 80 q20 -20 40 -6 t40 -10" stroke="#6a9a3a" stroke-width="3" fill="none"/>`;
+    return g;
+  }
+  if (key === 'sonnenblume') {
+    if (!da) return g; if (s === 0) { keim(10); return g; }
+    if (ernte || s === 3) { reihen((x, n) => n % 2 ? '' : `<path d="M${x + 4} 94 v-40" stroke="#8a7a50" stroke-width="4"/>`); return g; }
+    if (s === 1) return `<path d="M50 96 V30" stroke="#4f7a2a" stroke-width="6"/><ellipse cx="38" cy="58" rx="12" ry="6" fill="#4f7a2a"/><ellipse cx="62" cy="68" rx="12" ry="6" fill="#4f7a2a"/>` + Array.from({ length: 12 }, (_, j) => `<ellipse cx="50" cy="14" rx="5" ry="11" fill="#f2c418" transform="rotate(${j * 30} 50 26)"/>`).join('') + `<circle cx="50" cy="26" r="11" fill="#6a4a2a"/>`;
+    return `<path d="M50 96 V34 q0 -10 10 -8" stroke="#7a7040" stroke-width="6" fill="none"/><circle cx="64" cy="36" r="12" fill="#5a4028"/>`;   // im Herbst hängen die schweren Köpfe
+  }
+  if (key === 'hanf') {
+    if (!da) return g; if (s === 0) { keim(12); return g; }
+    if (ernte || s === 3) { stoppel(); return g; }
+    reihen((x, n) => n % 2 ? '' : `<path d="M${x + 4} 96 V12" stroke="#4f7a2a" stroke-width="4"/>` + [22, 44, 66].map(y => [-50, -25, 0, 25, 50].map(a => `<ellipse cx="${x + 4}" cy="${y - 9}" rx="2.4" ry="9" fill="#3f6e2a" transform="rotate(${a} ${x + 4} ${y})"/>`).join('')).join(''));
+    return g;
+  }
+  // übrige Beete: Blätter in Reihen, Blüten zur Blütezeit, Kürbisse im Herbst
+  if (s === 3) { if (C.dauer) reihen(x => `<ellipse cx="${x + 3}" cy="86" rx="7" ry="4" fill="#5d7448"/>`); return g; }
+  if (!da && !C.dauer) return g;
+  reihen((x, n) => `<circle cx="${x + 3}" cy="${70 + r(n) * 14}" r="${s === 0 ? 5 : 9}" fill="${BEETC[key] || '#5a8a3a'}"/><circle cx="${x - 2}" cy="${62 + r(n + 3) * 12}" r="${s === 0 ? 3 : 6}" fill="${BEETC[key] || '#5a8a3a'}" opacity=".8"/>`);
+  if (s === 1 && BEETB[key]) for (let n = 0; n < 6; n++) g += `<circle cx="${12 + r(n + 20) * 76}" cy="${44 + r(n + 30) * 30}" r="4" fill="${BEETB[key]}"/>`;
+  if (s === 2 && key === 'kuerbis') g += `<ellipse cx="44" cy="78" rx="14" ry="10" fill="#e07a20"/><ellipse cx="72" cy="66" rx="9" ry="7" fill="#e8962a"/>`;
+  if (s === 1 && key === 'erdbeere') for (let n = 0; n < 5; n++) g += `<circle cx="${14 + r(n + 40) * 72}" cy="${70 + r(n + 50) * 18}" r="3.5" fill="#d8282a"/>`;
+  return g;
+}
+function cellG(c, encs, k) {
+  const P = S.PLANTS[c.c], s = w.season, r = (n) => { const x = Math.sin((k + 1) * 12.9898 + n * 78.233 + zi * 3.1) * 43758.5453; return x - Math.floor(x); };
+  let bg = { boden: '#8a6b4a', laub: '#6e5a3c', nadeln: '#7a5a42', stamm: '#6e5a3c', wasser: '#4f8fb8', gumpe: '#2f5f80', acker: '#c9a85e', gebuesch: '#6f8a48', haus: '#d8cbb4', hofplatz: '#a8957a', beet: '#7d5d3c' }[c.c] || (c.c.startsWith('k_') ? '#7d5d3c' : c.u ? '#5d7446' : '#7aa04e');   // unter Kronen ist es dunkler
+  if (s === 3 && c.c !== 'wasser') bg = mix(bg.slice(1), 'e8eef0', 0.55);
+  let g = `<rect width="100" height="100" fill="${bg}"/>`;
+  if (c.pfad) { const E = [[50, 0], [100, 0], [100, 50], [100, 100], [50, 100], [0, 100], [0, 50], [0, 0]], wd = 10 + 14 * c.pfad.s, col = s === 3 ? '#c8bca8' : '#b49a72';   // getretener Boden, in die Richtungen, in die der Pfad führt
+    const zu = c.pfad.n.map((v, d) => v ? E[d] : null).filter(Boolean);
+    g += zu.length ? zu.map(([x, y]) => `<line x1="50" y1="50" x2="${x}" y2="${y}" stroke="${col}" stroke-width="${wd}" stroke-linecap="round" opacity="0.85"/>`).join('') : `<ellipse cx="50" cy="50" rx="${wd}" ry="${wd * 0.7}" fill="${col}" opacity="0.85"/>`; }
+  if (c.c === 'acker') g += [20, 45, 70].map(y => `<path d="M0 ${y} L100 ${y - 8}" stroke="#a88a44" stroke-width="5"/>`).join('');
+  if (c.c === 'wasser') g += `<path d="M10 40 q15 -8 30 0 t30 0" stroke="#bfe0ea" stroke-width="4" fill="none"/>`;
+  if (c.c === 'gumpe') g += `<ellipse cx="40" cy="40" rx="26" ry="18" fill="#1f4560"/><path d="M22 40 q9 -5 18 0 t18 0" stroke="#9cc8d8" stroke-width="3" fill="none"/>`;   // tiefes, ruhiges Wasser
+  if (c.c === 'haus') g += `<path d="M12 52 L50 18 L88 52 Z" fill="#b0483a"/><rect x="20" y="52" width="60" height="40" fill="#efe6d4"/><rect x="44" y="68" width="13" height="24" fill="#6a4a30"/>`; // Haus und Hofgebäude
+  if (c.c.startsWith('k_')) g += beetG(c.c.slice(2), s, r);
+  if (P && P.kind === 'herb') {
+    const hochK = { maedesuess: 1, brennnessel: 1, rainfarn: 1, blutweiderich: 1, schilf: 1, rohrkolben: 1 }, ros = c.c !== 'gras' && !hochK[c.c] && !P.forest && (s === 3 || (s !== 1 && !(P.bs || []).includes(s)));
+    if (ros) for (let n = 0; n < 3; n++) { const cx = 20 + n * 30 + r(n) * 8, cy = 72 + r(n + 4) * 16, lc = s === 3 ? '#5d7448' : '#4f7a32';  // Rosette: flach am Boden, überdauert so den Winter
+      for (let a = 0; a < 5; a++) g += `<ellipse cx="${cx}" cy="${cy - 7}" rx="3.5" ry="8" fill="${lc}" transform="rotate(${a * 72 + r(n + a) * 20} ${cx} ${cy})"/>`; }
+    else for (let n = 0; n < 6; n++) g += `<path d="M${15 + r(n) * 70} 95 l${r(n + 9) * 10 - 5} -${30 + r(n + 3) * 35}" stroke="${s === 3 ? (c.c === 'gras' ? '#7a9058' : '#9b8a66') : c.c === 'brennnessel' ? '#2f5a28' : '#4f7a32'}" stroke-width="4" stroke-linecap="round"/>`;
+    if (P.flower > 0.2 && (P.bs || []).includes(s) && !c.h) for (let n = 0; n < 5; n++) g += `<circle cx="${15 + r(n + 20) * 70}" cy="${15 + r(n + 30) * 45}" r="${7 + r(n) * 3}" fill="${P.col}" stroke="rgba(0,0,0,.25)"/>`;
+  }
+  if (P && P.kind === 'shrub') {
+    const ever = P.nadel || c.c === 'efeu' || c.c === 'mistel' || c.c === 'heidelbeere' && s !== 3;
+    const leaf = ever ? P.col : s === 3 ? '#6b5a44' : s === 2 ? '#a07a32' : '#3f6b34';
+    if (P.form === 'baum' && P.nadel) g += `<rect x="45" y="70" width="10" height="28" fill="#5a3e26"/><path d="M50 4 L86 76 L14 76 Z" fill="${leaf}"/><path d="M50 4 L72 48 L28 48 Z" fill="#ffffff" opacity=".08"/>`;
+    else if (P.form === 'baum') g += `<rect x="44" y="58" width="12" height="40" fill="${{ birke: '#ece8e0', kiefer: '#b0643a', pappel: '#c8c8b0', buche: '#8a8a80' }[c.c] || '#5a3e26'}"/>` + (s === 3 && !ever ? `<path d="M50 60 L28 22 M50 60 L72 20 M50 50 L50 10 M38 40 L24 36 M62 38 L78 34" stroke="#5a3e26" stroke-width="4" stroke-linecap="round"/>` : `<circle cx="50" cy="42" r="40" fill="${leaf}"/><circle cx="38" cy="32" r="20" fill="${P.col}" opacity=".55"/>`);
+    else if (P.form === 'ranke') { g += `<circle cx="50" cy="55" r="34" fill="#4c6e34" opacity=".5"/>`; for (let n = 0; n < 4; n++) g += `<path d="M${10 + n * 25} 100 q${r(n) * 30 - 15} -30 ${r(n + 3) * 20 - 10} -60 t${r(n + 6) * 20 - 10} -40" stroke="${leaf}" stroke-width="7" fill="none" stroke-linecap="round"/>`; }
+    else if (P.form === 'zwerg') for (let n = 0; n < 7; n++) g += `<circle cx="${12 + r(n) * 76}" cy="${55 + r(n + 4) * 35}" r="${10 + r(n + 8) * 6}" fill="${leaf}"/>`;
+    else if (P.form === 'mistel') g += `<path d="M10 90 L50 50 L90 10 M50 50 L20 30" stroke="#6b5a44" stroke-width="7"/><circle cx="58" cy="44" r="22" fill="${P.col}"/>`;
+    else g += `<circle cx="50" cy="52" r="40" fill="${leaf}"/><circle cx="38" cy="40" r="22" fill="${P.col}" opacity=".55"/>`;
+    const bloomS = P.spaet ? 2 : P.early ? 0 : 1;
+    if (s === bloomS && P.bloom) for (let n = 0; n < (P.early ? 9 : 7); n++) g += `<circle cx="${18 + r(n) * 64}" cy="${14 + r(n + 5) * 56}" r="${P.early ? 5 : 6}" fill="${P.bloom}"/>`;
+    if (c.cut) g += `<circle cx="50" cy="52" r="40" fill="${bg}"/><circle cx="50" cy="56" r="24" fill="${leaf}"/><path d="M30 30 l12 14 M70 28 l-10 16 M50 20 v18" stroke="#6b4f2e" stroke-width="4" stroke-linecap="round"/>`;
+    if (!c.h && !c.cut && (P.fruit.includes(s) || (s === 3 && (c.c === 'hundsrose' || c.c === 'weissdorn')))) for (let n = 0; n < 8; n++) g += `<circle cx="${20 + r(n + 2) * 60}" cy="${20 + r(n + 7) * 60}" r="5.5" fill="${P.fcol || FRUITC[c.c] || '#7a2a2a'}" stroke="rgba(255,255,255,.5)"/>`;
+  }
+  if (c.sown && s !== 3) for (let n = 0; n < 4; n++) { const x = 22 + n * 18, y = 70 + r(n) * 14; g += `<path d="M${x} ${y} q-6 -10 -10 -12 M${x} ${y} q6 -10 10 -12" stroke="#a5d66a" stroke-width="3.5" fill="none" stroke-linecap="round"/>`; }
+  if (c.sown && s === 3) g += `<text x="50" y="58" text-anchor="middle" font-size="20" fill="#5a4630">gesät</text>`;
+  if (c.c === 'totholz') g += [[10, 30, 90, 50], [5, 60, 80, 40], [20, 80, 95, 70], [15, 20, 70, 85]].map(([a, b, x, y]) => `<path d="M${a} ${b} L${x} ${y}" stroke="#6b4f2e" stroke-width="7" stroke-linecap="round"/>`).join('');
+  if (c.c === 'gebuesch') g += `<circle cx="50" cy="55" r="32" fill="#4c6e34"/>`;
+  for (const e of encs) {
+    if (!e.cells.includes(k)) continue;
+    if (e.kind === 'trail') { g += `<path d="M0 ${70 + Math.sin(k) * 4} Q50 ${64 + Math.sin(k + 3) * 4} 100 ${70 + Math.sin(k + 7) * 4}" stroke="#e8dcb8" stroke-width="9" fill="none" opacity=".45"/>`;   // ein heller Pfad, damit die Straße auch auf offenem Boden zu sehen ist
+      for (let n = 0; n < 7; n++) g += `<ellipse cx="${n * 15 + 6}" cy="${70 + Math.sin(n + k) * 4}" rx="4" ry="2.5" fill="#1d140c"/>`; }
+    if (e.kind === 'web') g += `<g stroke="#f4f4f4" stroke-width="1.4" fill="none" opacity=".9">${[0, 45, 90, 135].map(a => `<line x1="50" y1="50" x2="${50 + 38 * Math.cos(a * Math.PI / 180)}" y2="${50 + 38 * Math.sin(a * Math.PI / 180)}"/><line x1="50" y1="50" x2="${50 - 38 * Math.cos(a * Math.PI / 180)}" y2="${50 - 38 * Math.sin(a * Math.PI / 180)}"/>`).join('')}<circle cx="50" cy="50" r="14"/><circle cx="50" cy="50" r="26"/></g><circle cx="50" cy="50" r="6" fill="#7a4a1e"/>`;
+    if (e.kind === 'eat' && e.sp === 'rotkehlchen') g += `<ellipse cx="62" cy="40" rx="15" ry="12" fill="#7a5a3a"/><circle cx="70" cy="44" r="8" fill="#e8743a"/><circle cx="74" cy="34" r="2" fill="#111"/>`;
+    if (e.kind === 'eat' && e.sp === 'feldmaus') g += `<ellipse cx="55" cy="78" rx="14" ry="9" fill="#8b7355"/><circle cx="66" cy="74" r="6" fill="#8b7355"/><path d="M41 80 q-12 6 -20 0" stroke="#8b7355" stroke-width="2" fill="none"/>`;
+    if (e.kind === 'kiebitz') g += `<ellipse cx="50" cy="58" rx="20" ry="11" fill="#2f4a3a"/><ellipse cx="48" cy="64" rx="16" ry="7" fill="#f4f2ea"/><circle cx="68" cy="46" r="8" fill="#1e2a24"/><circle cx="69" cy="49" r="4" fill="#f4f2ea"/><path d="M66 39 q-6 -12 -16 -10" stroke="#1e2a24" stroke-width="2.5" fill="none"/><path d="M75 46 l7 1" stroke="#1e2a24" stroke-width="2.5"/><path d="M46 69 l-2 14 M54 69 l2 14" stroke="#c86a5a" stroke-width="2.5"/>`;
+    if (e.kind === 'korn') g += `<ellipse cx="58" cy="44" rx="12" ry="9" fill="${e.sp === 'stieglitz' ? '#c8b090' : '#8a6a48'}"/><circle cx="67" cy="38" r="6.5" fill="${e.sp === 'stieglitz' ? '#d8302a' : '#7a5a3a'}"/><path d="M73 38 l6 1 l-6 2z" fill="#e8d8b0"/><circle cx="68" cy="36" r="1.6" fill="#111"/>${e.sp === 'stieglitz' ? '<path d="M50 44 h14" stroke="#f2c418" stroke-width="3"/>' : '<path d="M64 43 q4 4 0 7" stroke="#222" stroke-width="2" fill="none"/>'}<path d="M46 46 l-8 4" stroke="#5a4630" stroke-width="3"/>`;
+    if (e.kind === 'visit') g += `<ellipse cx="62" cy="30" rx="11" ry="8" fill="#f0c23a"/><path d="M57 23 v14 M64 23 v14" stroke="#222" stroke-width="3"/><ellipse cx="60" cy="20" rx="7" ry="4" fill="#fff" opacity=".7"/>`;
+    if (e.kind === 'spawn') for (let n = 0; n < 12; n++) g += `<circle cx="${30 + r(n) * 40}" cy="${55 + r(n + 4) * 25}" r="5" fill="#dfe8e0" stroke="#223" stroke-width="1"/>`;
+  }
+  if (c.pilz && S.PILZE[c.pilz]) { const Q = S.PILZE[c.pilz]; // ein Pilz im Herbst, unten rechts
+    if (Q.konsole) g += `<path d="M60 70 q18 -16 34 0 q-17 8 -34 0z" fill="${Q.hut}" stroke="#5a5448" stroke-width="2"/>`;
+    else { g += `<rect x="70" y="72" width="9" height="22" rx="3" fill="${Q.stiel}"/><path d="M58 76 q16 -26 33 0z" fill="${Q.hut}"/>`;
+      if (Q.punkte) for (let n = 0; n < 5; n++) g += `<circle cx="${64 + r(n + 40) * 20}" cy="${66 + r(n + 50) * 8}" r="${Q.punkte === 2 ? 1.6 : 2.2}" fill="${Q.punkte === 2 ? '#7a6448' : '#ffffff'}"/>`; }
+    if (!(w.pilze || {})[c.pilz]) g += `<text x="74" y="62" font-size="16" fill="#fff" stroke="#3a3020" stroke-width=".6">?</text>`;
+  }
+  if (c.c === 'nadeln') for (let n = 0; n < 14; n++) g += `<path d="M${10 + r(n) * 80} ${10 + r(n + 3) * 80} l${r(n + 6) * 10 - 5} ${r(n + 9) * 10 - 5}" stroke="#a8825a" stroke-width="2"/>`;
+  if (c.c === 'stamm') g += `<rect x="8" y="52" width="84" height="22" rx="11" fill="#7a5a3a" transform="rotate(-12 50 63)"/><ellipse cx="90" cy="54" rx="6" ry="11" fill="#a8865a" transform="rotate(-12 50 63)"/><path d="M20 60 h50" stroke="#4f8a3a" stroke-width="4" opacity=".7" transform="rotate(-12 50 63)"/>`;
+  if (c.alt) g += `<ellipse cx="50" cy="80" rx="7" ry="11" fill="#2a1e14"/>`;
+  return g;
+}
+const cname = c => S.PLANTS[c] ? S.PLANTS[c].name : c.startsWith('k_') && S.GARTEN[c.slice(2)] ? 'Beet: ' + S.GARTEN[c.slice(2)].name : CNAME[c] || c;
+const CNAME = { gumpe: 'Gumpe: eine tiefe, ruhige Stelle im Bach, in der die Forellen stehen', haus: 'Haus und Hofgebäude', hofplatz: 'Hofplatz, festgetreten', beet: 'Beet', nadeln: 'Nadelstreu', stamm: 'Liegender Stamm, langsam vermodernd', totholz: 'Totholzwall', boden: 'Offener Boden', laub: 'Laub und Waldboden', wasser: 'Wasser', acker: 'Acker', gebuesch: 'Aufkommendes Gebüsch' };
+function openZoom(i, mode) { zi = i; zmode = mode; zsel = null; zart = null; zmsg = null; zask = null; hedgePick = []; S.seeZoom(w, i); save(); renderZoom(); $('zoom').classList.add('on'); }
+function closeZoom() { $('zoom').classList.remove('on'); zi = null; renderAll(); save(); }
+function renderZoom() {
+  const t = w.tiles[zi], cells = S.zoomCells(w, zi), encs = S.zoomEncounters(w, zi);
+  const working = w.work && w.work.i === zi && w.work.key === w.year * 4 + w.season;
+  let h = `<h2>${esc(S.tileName(t))}</h2><p class="sub">Nahansicht · ${S.SEASONS[w.season]}</p>`;
+  if (zmode === 'hedge' && t.t !== 'hecke') {
+    const known = S.SHRUBS.filter(k => w.knownShrubs[k] && S.PLANTS[k].form !== 'mistel');
+    h += '<p>Welche Sträucher setzt du? Eine Mischung blüht länger, trägt Verschiedenes und hält mit Dornen Rehe ab.</p>';
+    if (!known.length) h += '<p class="hint">Du kennst noch keine Sträucher. Schau dir das Wäldchen und den Hofrand in der Nahansicht an, dort kannst du Stecklinge nehmen.</p>';
+    else h += '<div class="chips">' + known.map(k => `<button class="chip" data-hp="${k}" aria-pressed="${hedgePick.includes(k)}">${esc(S.PLANTS[k].name)}</button>`).join('') + '</div>';
+    if (hedgePick.length) h += hedgePick.map(k => `<p class="hint" style="margin:4px 0"><b>${esc(S.PLANTS[k].name)}:</b> ${esc(S.PLANTS[k].info)}</p>`).join('');
+    const st = S.actionState(w, zi, S.ACTIONS.find(a => a.id === 'hecke'));
+    h += `<button class="btn lis" data-z="hedge" ${known.length && st.ok ? '' : 'disabled'}>Hecke anlegen<small>${st.ok ? '2 Kraft' : esc(st.why)}</small></button>`;
+    if (zmsg) h += `<div class="zmsg">${esc(zmsg)}</div>`;
+    h += '<button class="btn pri" data-z="close" style="margin-top:12px">Schließen</button>';
+    $('zs').innerHTML = h; return;
+  }
+  h += `<div class="zg">${cells.map((c, k) => `<button class="zc${k === zsel ? ' sel' : ''}" data-c="${k}" aria-label="${esc(cname(c.c))}">${cellSVG(c, encs, k)}</button>`).join('')}</div>`;
+  const present = [...new Set(cells.flatMap(c => c.u ? [c.c, c.u] : [c.c]))].filter(k => S.PLANTS[k]);
+  const lupe = S.sk(w, 'beobachten') >= 1;
+  const share = k => { const v = S.PLANTS[k].kind === 'shrub' ? (t.sh || {})[k] : (t.pl || {})[k]; return v ? ` ${Math.round(v * 100)} %` : ''; };
+  if (present.length) h += '<div class="legend">' + present.map(k => `<span><i style="background:${S.PLANTS[k].kind === 'shrub' ? S.PLANTS[k].col : S.PLANTS[k].flower > 0.2 ? S.PLANTS[k].col : '#4f7a32'}"></i>${esc(S.PLANTS[k].name)}${lupe ? share(k) : ''}</span>`).join('') + '</div>';
+  { const wer = [...new Set(cells.filter(c => c.pfad && c.pfad.s >= 0.3).map(c => c.pfad.wer))], NAM = { reh: 'Rehen', rothirsch: 'Hirschen', wildschwein: 'Wildschweinen', wisent: 'Wisenten', dachs: 'einem Dachs', fuchs: 'einem Fuchs', feldhase: 'Hasen' };
+    if (wer.length) { const tiere = wer.filter(x => !['du', 'herde', 'erbe', ''].includes(x)).map(x => NAM[x] || x), teile = [];
+      if (wer.includes('erbe')) teile.push('der feste Weg des Erbes'); if (wer.includes('du')) teile.push('ein von dir getretener Trampelpfad'); if (wer.includes('herde')) teile.push('der Weg deiner Herde zur Weide');
+      if (tiere.length) teile.push('ein Wildwechsel von ' + tiere.join(' und '));
+      h += `<p class="hint" style="margin:6px 0 0">${teile.length > 1 ? 'Hier führen ' + teile.slice(0, -1).join(', ') + ' und ' + teile[teile.length - 1] : 'Hier führt ' + teile[0]} entlang. Auf dem festgetretenen Boden wachsen Trittpflanzen, hohe Kräuter weichen.</p>`; } }
+  const seenE = encs.filter(e => e.kind !== 'trail' || true);
+  if (seenE.length) h += seenE.map(e => `<p class="hint" style="margin:6px 0 0">${esc(e.text)}</p>`).join('');
+  if (working) h += `<p class="sub" style="margin-top:10px">Handgriffe hier<span class="dots k">${dots(w.work.left, 5)}</span></p>`;
+  else h += `<p class="hint" style="margin-top:10px">Schauen ist frei. Der erste Handgriff hier kostet 1 Kraft, dann hast du 5 für diese Jahreszeit.</p>`;
+  if (zsel != null) {
+    const c = cells[zsel], P = S.PLANTS[c.c];
+    h += `<h3 style="margin:14px 0 2px">${esc(cname(c.c))}</h3>`;
+    if (P) h += `<p class="hint" style="margin:0">${esc(P.info)}</p>`;
+    if (c.c.startsWith('k_') && S.GARTEN[c.c.slice(2)]) { const key = c.c.slice(2), st = S.standort(w, zi, key); h += `<p class="hint" style="margin:0">${esc(S.GARTEN[key].info)}${st ? ` ${esc(S.GARTEN[key].name)} ${esc(st.text)}.` : ''}</p>`; }
+    if (c.alt) h += '<p class="hint" style="margin:6px 0 0">Eine alte, hohle Linde. Im Mulm innen wächst eine Wurzel von oben hinab: Der Baum holt sich die Nährstoffe aus seinem eigenen vermoderten Kern zurück.</p>';
+    if (c.hb) h += '<p class="hint" style="margin:6px 0 0">Ein Habitatbaum: Er bleibt stehen, bis er von selbst fällt.</p>';
+    if (c.u) { const U = S.PLANTS[c.u]; h += `<p class="hint" style="margin:6px 0 0"><b>Darunter:</b> ${esc(U ? U.name + '. ' + U.info : CNAME[c.u] || c.u)}</p>`; }
+    const auch = S.zellArten ? S.zellArten(w, zi, zsel).filter(a => a !== c.c && a !== c.u && S.PLANTS[a]) : [];
+    if (auch.length) { // was sonst noch in dieser Zelle wächst
+      h += `<p class="hint" style="margin:8px 0 2px"><b>Auch hier:</b></p><div class="chips">` + auch.map(a => `<button class="chip" data-za="${a}" aria-pressed="${a === zart}">${esc(S.PLANTS[a].name)}</button>`).join('') + '</div>';
+      if (zart && auch.includes(zart)) h += `<p class="hint" style="margin:4px 0 0">${esc(S.PLANTS[zart].info)}</p>`;
+    }
+    if (zart && !auch.includes(zart)) zart = null;
+    if (zask) {
+      h += `<div class="zmsg">${esc(zask.enc.text)}</div><div class="row2">${zask.options.map(([id, l]) => `<button class="btn" data-ch="${id}">${esc(l)}</button>`).join('')}</div>`;
+    } else if (!working || w.work.left > 0) {
+      const opts = S.cellOptions(w, zi, zsel, zart || undefined);
+      const cost = working ? '1 Handgriff' : '1 Kraft';
+      if (c.sown) h += `<p class="hint" style="margin:6px 0 0">Hier hast du ${esc(S.PLANTS[c.sown].name)} gesät. Ob es keimt, zeigt das nächste Jahr.</p>`;
+      if (c.h && !zart) h += '<p class="hint" style="margin:6px 0 0">Hier hast du dieses Jahr schon geerntet.</p>';
+      for (const o of opts) {
+        if (o.needs === 'seed') {
+          const woodOnly = ['hecke', 'wald'].includes(w.tiles[zi].t), herbOnly = ['wiese', 'feucht'].includes(w.tiles[zi].t);
+          const have = Object.keys(w.seeds).filter(k => w.seeds[k] > 0 && S.PLANTS[k] && !(woodOnly && S.PLANTS[k].kind !== 'shrub') && !(herbOnly && S.PLANTS[k].kind === 'shrub'));
+          h += `<p style="margin:10px 0 0">${esc(o.label)} (${cost}):</p>` + (have.length ? '<div class="chips">' + have.map(k => `<button class="chip" data-o="${o.id}" data-arg="${k}">${esc(S.PLANTS[k].name)} (${w.seeds[k]})</button>`).join('') + '</div>' : '<p class="hint" style="margin:2px 0">Noch keine Samen. Sammle sie im Sommer und Herbst von blühenden Pflanzen.</p>');
+        } else if (o.needs === 'shrub') {
+          const known = S.SHRUBS.filter(k => w.knownShrubs[k] && S.PLANTS[k].form !== 'mistel');
+          h += `<p style="margin:10px 0 0">${esc(o.label)} (${cost}):</p><div class="chips">` + known.map(k => `<button class="chip" data-o="${o.id}" data-arg="${k}">${esc(S.PLANTS[k].name)}</button>`).join('') + '</div>';
+        } else h += `<button class="btn" data-o="${o.id}">${esc(o.label)}<small>${cost}</small></button>`;
+      }
+      if (!opts.length) h += '<p class="hint">Hier gibt es gerade nichts zu tun.</p>';
+    } else h += '<p class="hint">Deine Handgriffe hier sind für diese Jahreszeit aufgebraucht.</p>';
+  } else h += '<p class="hint">Tippe ein Feld an, um es genauer anzusehen.</p>';
+  if (zmsg) h += `<div class="zmsg">${esc(zmsg)}</div>`;
+  h += '<button class="btn pri" data-z="close" style="margin-top:12px">Zurück zum Tal</button>';
+  $('zs').innerHTML = h;
+}
+let pendingOpt = null;
+
+// ---------- Die Gegend: Nachbartäler, Fluss, See, Luft ----------
+const GKEY = KEY + '-gegend';
+let R = null, gBesuch = null, gSel = null, gBau = false, gLauf = false, gMsg = null, wMsg = null;
+const tick = () => new Promise(r => setTimeout(r, 15));
+function loadGegend() { try { const d = JSON.parse(localStorage.getItem(GKEY)); if (d && d.v === 1 && Array.isArray(d.nachbarn)) return d; } catch (e) {} return null; }
+function saveGegend() { if (!R) return; try { localStorage.setItem(GKEY, S.gegendText(R)); } catch (e) { if (!R.voll) { R.voll = true; problem('Der Speicher im Browser ist voll. Die Nachbartäler werden nicht mehr gespeichert und beim nächsten Öffnen neu angelegt.'); } } }
+const gFertig = () => R && R.nachbarn.filter(Boolean).length === S.NACHBARN.length;
+async function gegendAufbauen() {
+  if (gBau) return; gBau = true;
+  try {
+    if (!R) R = S.gegendNeu(w);
+    for (let k = 0; k < S.NACHBARN.length; k++) if (!R.nachbarn[k]) { await tick(); S.nachbarNeu(R, k, w); S.mitTal(w); if (tab === 'gegend') renderGegend(); }
+    saveGegend(); save();
+    await gegendNachziehen();
+  } catch (e) { problem('Fehler beim Anlegen der Gegend: ' + (e && e.message || e)); }
+  finally { gBau = false; S.mitTal(w); if (tab === 'gegend') renderGegend(); }
+}
+async function gegendNachziehen() {   // die Nachbartäler leben die Jahre, die du gelebt hast
+  if (!gFertig() || gLauf) return;
+  gLauf = true;
+  try {
+    let neu = false;
+    for (let k = 0; k < S.NACHBARN.length; k++) while (!R.nachbarn[k].mit && R.nachbarn[k].year < w.year) { await tick(); S.nachbarJahr(R, k, w); neu = true; }
+    if (neu) { S.gegendAbschluss(R, w); save(); }
+    saveGegend();
+  } catch (e) { problem('Fehler in der Gegend: ' + (e && e.message || e)); }
+  finally { gLauf = false; S.mitTal(w); if (tab === 'gegend') renderGegend(); }
+}
+const GTC = { acker: '#c9a85e', wiese: '#8fbf5a', brache: '#b5bd6a', hecke: '#5f8a3a', wald: '#2f5a2a', feucht: '#5f9e8e', hof: '#a0705a' };
+function miniMap(V, x0, y0, c) {
+  return V.tiles.map((t, i) => { const x = i % S.W, y = (i / S.W) | 0;
+    const col = t.t === 'bach' ? waterCol(t.n) : t.garten ? '#d8b45a' : t.t === 'brache' && t.wood > 0.4 ? '#7f9a4a' : t.weide ? '#a8cf6a' : GTC[t.t] || '#888';
+    return `<rect x="${(x0 + x * c).toFixed(1)}" y="${(y0 + y * c).toFixed(1)}" width="${c - 0.3}" height="${c - 0.3}" fill="${col}"/>`; }).join('');
+}
+const seeCol = o2 => o2 >= 0.7 ? '#3f8ed0' : o2 >= 0.45 ? '#5f9e9a' : o2 >= 0.25 ? '#7fa04a' : '#6a7a3a';
+const nameOf = (V, j) => j === 0 ? 'Dein Tal' : V.mit ? V.mit.tal : V.name;
+function renderGegend() {
+  const p = $('gegendp');
+  if (w.gast) return renderGast();
+  if (!gFertig()) { p.innerHTML = `<h2>Die Gegend</h2><p class="sub">Die Nachbartäler entstehen: ${R ? R.nachbarn.filter(Boolean).length : 0} von ${S.NACHBARN.length}.</p><p class="hint">Jedes Tal wird so fein gerechnet wie deins, mit eigenem Gestein und eigenem Zufall. Das dauert einen Moment.</p>`; return; }
+  if (gBesuch != null) return renderBesuch();
+  const V = [w, ...R.nachbarn], n = V.length, cx = 180, cy = 192, rr = 136, c = 3.4;
+  let svg = `<svg class="gring" viewBox="0 0 360 390" role="img" aria-label="Sieben Täler um einen großen See">`;
+  const o2 = R.see ? R.see.o2 : 0.35;
+  V.forEach((v, j) => { const a = -Math.PI / 2 + j * 2 * Math.PI / n, x = cx + rr * Math.cos(a), y = cy + rr * Math.sin(a);
+    svg += `<path d="M${x.toFixed(0)} ${y.toFixed(0)} L${(cx + 62 * Math.cos(a)).toFixed(0)} ${(cy + 50 * Math.sin(a)).toFixed(0)}" stroke="${waterCol(v.downN || 0.5)}" stroke-width="4" stroke-linecap="round"/>`; });
+  svg += `<ellipse cx="${cx}" cy="${cy}" rx="64" ry="50" fill="${seeCol(o2)}" stroke="#2a5a7a" stroke-width="1.5"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" style="fill:#fff">Der große See</text>`;
+  V.forEach((v, j) => { const a = -Math.PI / 2 + j * 2 * Math.PI / n, x = cx + rr * Math.cos(a) - 5 * c, y = cy + rr * Math.sin(a) - 7 * c;
+    svg += `<g data-g="${j}"><rect x="${(x - 3).toFixed(1)}" y="${(y - 3).toFixed(1)}" width="${10 * c + 6}" height="${14 * c + 6}" rx="5" fill="${j === 0 ? '#f2d27a' : '#efe6cf'}" stroke="#5a4630" stroke-width="${j === 0 ? 2 : 1}"/>${miniMap(v, x, y, c)}<text x="${(x + 5 * c).toFixed(0)}" y="${(y + 14 * c + 15).toFixed(0)}" text-anchor="middle">${esc(nameOf(v, j))}</text></g>`; });
+  svg += '</svg>';
+  let h = `<h2>Die Gegend</h2><p class="sub">Sieben Täler um einen großen See. Ihre Bäche fließen in ihn hinein, die Luft und das Wetter teilen sie. Tiere und Samen wandern zwischen ihnen. Du kannst die anderen Täler besuchen, aber nicht in ihnen eingreifen.</p>${svg}`;
+  h += `<p class="hint">${esc(S.seeText(R))}</p>`;
+  if (R.luft && R.luft.depo) { const f = (0.012 + R.luft.depo) / 0.012; h += `<p class="hint">Aus der Luft fällt auf jede Fläche etwa ${f.toFixed(1).replace('.', ',')}-mal so viel Stickstoff, wie von weit her allein käme. Der Rest ist Ammoniak aus den Tälern selbst: aus Ställen, Dung und dem Dünger der Äcker.</p>`; }
+  if (R.kohle && R.kohle.length) h += `<p class="hint">Im letzten Jahr haben die sieben Täler zusammen ${R.kohle[0].C >= 0 ? 'mehr Kohlenstoff in Holz und Boden gebunden, als sie abgegeben haben' : 'mehr Kohlenstoff abgegeben, als sie in Holz und Boden gebunden haben'}. Für das Klima ist die Gegend zu klein: Das Wetter kommt weiter von weit her, für alle Täler dasselbe.</p>`;
+  // Wer nur noch in wenigen Tälern lebt
+  const selten = S.SPECIES.map(sp => [sp, V.map((v, j) => (v.pops[sp.id] || 0) >= 1 ? j : -1).filter(j => j >= 0)]).filter(([, js]) => js.length >= 1 && js.length <= 3).slice(0, 10);
+  if (selten.length) h += `<h3 style="margin:12px 0 4px">Nur in wenigen Tälern</h3><p class="hint" style="margin:0">${selten.map(([sp, js]) => `<b>${esc(sp.name)}</b>: ${js.map(j => esc(nameOf(V[j], j))).join(', ')}`).join(' · ')}</p>`;
+  const pfl = ['kornrade', 'kornblume', 'rittersporn'].map(k => [k, V.map((v, j) => v.tiles.some(t => (t.pl || {})[k] > 0.02) ? j : -1).filter(j => j >= 0)]);
+  h += `<p class="hint" style="margin:6px 0 0">${pfl.map(([k, js]) => `<b>${esc(S.PLANTS[k].name)}</b>: ${js.length ? js.map(j => esc(nameOf(V[j], j))).join(', ') : 'nirgends mehr'}`).join(' · ')}</p>`;
+  if (R.log && R.log.length) h += `<h3 style="margin:12px 0 4px">Was sich in der Gegend tut</h3><p class="hint" style="margin:0">${R.log.slice(0, 6).map(e => `Jahr ${e.jahr}: ${esc(e.text)}`).join('<br>')}</p>`;
+  { const st = S.wisentStatus(R, w);   // Wisente: wilde Gäste der ganzen Gegend
+    h += `<h3 style="margin:12px 0 4px">Wisente</h3>`;
+    if (wMsg) { h += `<div class="zmsg">${esc(wMsg)}</div>`; wMsg = null; }
+    if (st.herde) { const wege = (st.herde.hist || []).filter((x, i, a) => i === a.length - 1 || x.wo !== a[i + 1].wo).length;
+      h += `<p class="hint" style="margin:0">Eine Herde von ${st.n} Wisenten lebt ${esc(st.wo)}. Sie ist seit Jahr ${st.herde.seit} in der Gegend${wege > 1 ? ` und ist seitdem ${wege - 1}-mal weitergezogen` : ''}. Niemand besitzt oder füttert sie: Sie ziehen dorthin, wo Wald und offene Flächen nebeneinander liegen.</p>`; }
+    else {
+      h += `<p class="hint" style="margin:0">${st.ende != null ? `Seit Jahr ${st.ende} leben keine Wisente mehr in der Gegend. ` : ''}Wisente gehören keinem Tal, eine Herde zieht durch die ganze Gegend. Zurückkehren können sie erst, wenn du in den letzten drei Jahren mit allen Tälern gesprochen hast. Mit Tälern, die jemand spielt, sprichst du in Briefen.</p>`;
+      h += `<p class="hint" style="margin:4px 0 0">${st.g.map(x => `${x.ok ? '✓' : '○'} ${esc(x.name)}`).join(' · ')}</p>`;
+      if (st.frei) h += `<button class="btn" data-gwisent="1" style="margin:6px 0 4px">Wisente heimkehren lassen · 2 Kraft</button>`; } }
+  const HR = S.hochrechnung(R, w);
+  if (HR && HR.wenig) h += `<h3 style="margin:12px 0 4px">Was wäre, wenn alle so handelten wie du?</h3><p class="hint" style="margin:0">Für eine Hochrechnung braucht es noch ein paar Jahre Beobachtung.</p>`;
+  else if (HR) { const zahl = x => x.toFixed(1).replace('.', ',');
+    h += `<h3 style="margin:12px 0 4px">Was wäre, wenn alle so handelten wie du?</h3><p class="hint" style="margin:0">Eine Hochrechnung: alle sieben Täler wie deins, so wie es in den letzten Jahren war. Sie verändert nichts, sie zeigt nur, wohin es ginge.</p>`;
+    h += `<p class="hint" style="margin:6px 0 0"><b>Der See</b> würde auf Dauer ${S.seeZustand(HR.alle.o2)}. So, wie die Täler heute wirtschaften, ginge er auf Dauer dahin: ${S.seeZustand(HR.heute.o2)}.</p>`;
+    h += `<p class="hint" style="margin:4px 0 0"><b>Aus der Luft</b> käme ${zahl(HR.depoAlle)}-mal so viel Stickstoff wie von weit her allein, heute ${zahl(HR.depoHeute)}-mal.</p>`;
+    h += `<p class="hint" style="margin:4px 0 0"><b>Kohlenstoff:</b> Die Täler würden ${HR.kohle >= 0 ? 'mehr binden als abgeben' : 'mehr abgeben als binden'}${(HR.kohle >= 0) === (HR.kohleHeute >= 0) ? `, ${Math.abs(HR.kohle) > Math.abs(HR.kohleHeute) ? 'stärker' : 'schwächer'} als heute` : ', anders als heute'}.</p>`;
+    if (HR.fehlen.length) h += `<p class="hint" style="margin:4px 0 0"><b>Keinen Platz mehr</b> fänden, weil sie in deinem Tal nicht leben: ${esc(HR.fehlen.slice(0, 12).join(', '))}.</p>`;
+    if (HR.ueberall.length) h += `<p class="hint" style="margin:4px 0 0"><b>Überall leben</b> würden, was heute nur in wenigen Tälern lebt: ${esc(HR.ueberall.join(', '))}.</p>`; }
+  h += `<h3 style="margin:12px 0 0">Die Täler</h3>`;
+  const wertTxt = v => { if (!v.werte) return ''; const top = Object.entries(v.werte).filter(([x]) => S.WERTE[x]).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([x]) => S.WERTE[x]); return ` Wichtig sind ihnen ${top.join(' und ')}. Das Tal ${S.MUT[v.mut] ? S.MUT[v.mut][1] : ''}.`; };
+  V.forEach((v, j) => { if (j === 0) return; const D = S.NACHBARN[j - 1], arten = Object.values(v.pops).filter(x => x >= 1).length;
+    if (v.mit) { h += `<div class="tv"><div><b>${esc(v.mit.tal)}</b><span class="hint">Gespielt von ${esc(v.mit.name)}, seit Jahr ${v.mit.seit}. ${arten} Arten leben dort. ${v.year < w.year ? `Das Tal wartet im Jahr ${v.year} auf einen Brief von dir.` : `Es ist wie du im Jahr ${v.year}.`}</span></div><button class="btn" data-gb="${j}">Besuchen</button></div>`; return; }
+    h += `<div class="tv"><div><b>${esc(v.name)}</b><span class="hint">${esc(D.info)} ${arten} Arten leben dort. Der Bach ist ${(v.downN || 0.5) > 0.6 ? 'trüb und nährstoffreich' : (v.downN || 0.5) > 0.42 ? 'mäßig klar' : 'klar'}.${esc(wertTxt(v))}</span></div><button class="btn" data-gb="${j}">Besuchen</button></div>`; });
+  p.innerHTML = h;
+}
+function mitspielerHTML(nb) {
+  const m = nb.mit;
+  let h = `<div class="mitsp"><h3 style="margin:10px 0 2px">Briefe mit ${esc(m.name)}</h3><p class="hint" style="margin:0">${esc(m.name)} spielt dieses Tal seit Jahr ${m.seit}. ${nb.year < w.year ? `Das Tal steht im Jahr ${nb.year} und wartet auf ${esc(m.name)}. Schreib einen Brief, wenn du so weit bist.` : `Das Tal ist wie du im Jahr ${nb.year}. Nach deinem nächsten Jahr ist wieder ein Brief dran.`}${m.briefe ? ` Briefe bisher: ${m.briefe}, Antworten: ${m.antworten || 0}.` : ''}</p>`;
+  if (m.notiz) h += `<p class="hint brief"><b>${esc(m.name)} schreibt:</b> ${esc(m.notiz)}</p>`;
+  h += `<label class="hint" for="gnotiz">Ein paar Zeilen für deinen Brief (freiwillig)</label><textarea id="gnotiz" rows="3" maxlength="4000"></textarea>`;
+  h += `<button class="btn" data-gbrief="${gBesuch}" style="margin:6px 0 4px">Brief schreiben</button>`;
+  h += `<p class="hint" style="margin:2px 0 6px">Der Brief ist eine Datei. Schick sie ${esc(m.name)}${m.name === 'Claude' ? ' im Chat' : ''}. Die Antwort ist wieder eine Datei, die du hier öffnest:</p>`;
+  h += `<label class="btn filebtn">Antwort öffnen<input type="file" id="gantwort" accept=".json,application/json" hidden></label>`;
+  h += `<button class="btn ghost" data-gzurueck="${gBesuch}" style="margin:10px 0 4px">Das Tal wieder sich selbst überlassen</button></div>`;
+  return h;
+}
+let dlNS = null;
+async function dlHol() {   // die Freigabe für Dateien, wenn die Seite im Artefakt läuft
+  if (dlNS) return dlNS;
+  if (!(window.claude && window.claude.use)) return null;
+  try { dlNS = await window.claude.use('downloads'); } catch (e) { dlNS = null; }
+  return dlNS;
+}
+setTimeout(() => { dlHol(); }, 1500);
+async function dateiAnbieten(name, text) {   // im Artefakt über die Freigabe, sonst ein gewöhnlicher Download
+  await dlHol();
+  if (dlNS) { try { await dlNS.save({ filename: name, data: new Blob([text], { type: 'application/json' }) }); return 'gespeichert'; } catch (e) { return e && e.code === 'declined' ? 'abgelehnt' : 'fehler:' + (e && e.code || e); } }
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); return 'gespeichert'; } catch (e) { return 'fehler'; }
+}
+const dateiName = (art, m, jahr) => `lauschendes-tal-${art}-${String(m).toLowerCase().replace(/[^a-z0-9äöüß]+/g, '-')}-jahr-${jahr}.json`;
+function renderGast() {   // du spielst ein Nachbartal in der Gegend von jemand anderem
+  const p = $('gegendp'), G = w.gast, B = G.blick || {};
+  let h = `<h2>Die Gegend</h2><p class="sub">Du spielst ${esc(G.tal)} in der Gegend deines Nachbarn. Die Gegend selbst rechnet dort, Briefe tragen dein Tal hin und her.</p>`;
+  if (G.notiz) h += `<p class="hint brief"><b>Aus dem Brief:</b> ${esc(G.notiz)}</p>`;
+  if (B.see) h += `<p class="hint">${esc(B.see)}</p>`;
+  if (B.taeler) h += `<p class="hint">Die Täler: ${esc(['das Tal deines Nachbarn (' + B.du.arten + ' Arten)', ...B.taeler.filter(t => !t.du).map(t => t.name + ' (' + t.arten + ' Arten)')].join(', '))}.</p>`;
+  if (B.log && B.log.length) h += `<p class="hint">${B.log.slice(0, 5).map(esc).join('<br>')}</p>`;
+  if (w.wisent) h += `<p class="hint"><b>Wisente:</b> Die Herde der Gegend lebt gerade in deinem Tal, ${w.wisent} Tiere. Sie bleibt, solange es ihr hier gefällt.</p>`;
+  const da = w.year > G.hostJahr || (w.year === G.hostJahr && w.season >= (G.hostJZ || 0));
+  h += `<p class="hint">Dein Nachbar ist im ${S.SEASONS[G.hostJZ || 0]} des Jahres ${G.hostJahr}. ${da ? 'Du bist bei ihm angekommen. Schreib eine Antwort.' : `Bis dorthin kannst du spielen.`}</p>`;
+  h += `<label class="hint" for="gnotiz">Ein paar Zeilen für deine Antwort (freiwillig)</label><textarea id="gnotiz" rows="3" maxlength="4000"></textarea><button class="btn" data-gantw="1" style="margin:6px 0">Antwort schreiben</button>`;
+  if (gMsg) h += `<div class="zmsg">${esc(gMsg)}</div>`;
+  p.innerHTML = h;
+}
+function renderBesuch() {
+  const p = $('gegendp'), nb = R.nachbarn[gBesuch - 1], D = S.NACHBARN[gBesuch - 1];
+  S.mitTal(nb);
+  const keep = { w, sel, hints, soilView }; w = nb; sel = gSel; hints = []; soilView = false;
+  let mapH = '';
+  try { mapH = nb.tiles.map(tileHTML).join(''); } finally { ({ w, sel, hints, soilView } = keep); }
+  let h = `<div class="besuch">Zu Besuch ${esc(S.nbOrt(R, gBesuch - 1, 'im'))}. Du schaust nur, eingreifen kannst du hier nicht.</div><h2>${esc(nameOf(nb, gBesuch))}</h2><p class="sub">${esc(nb.mit ? `Früher ${D.name}. ${D.info}` : D.info)}</p>`;
+  h += `<div class="map s${nb.season}" id="gmap">${mapH}</div>`;
+  if (gSel != null) { const t = nb.tiles[gSel], pl = Object.entries(t.pl || {}).filter(([k, v]) => v > 0.03 && S.PLANTS[k]).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k]) => S.PLANTS[k].name);
+    const sh = Object.entries(t.sh || {}).filter(([k, v]) => v > 0.04 && S.PLANTS[k]).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => S.PLANTS[k].name);
+    h += `<h3 style="margin:10px 0 2px">${esc(S.tileName(t))}</h3><p class="sub">${esc(S.sideOf(gSel))}</p>`;
+    h += `<p class="hint" style="margin:0">${t.garten ? `Hier wächst: ${esc(t.garten.beete.map(k => S.GARTEN[k].name).join(', '))}. ` : ''}${sh.length ? `Gehölze: ${esc(sh.join(', '))}. ` : ''}${pl.length ? `Kräuter: ${esc(pl.join(', '))}.` : ''}</p>`; }
+  else h += `<p class="hint">Tippe eine Stelle an, um zu sehen, was dort wächst.</p>`;
+  const H = nb.herden ? Object.entries(nb.herden).filter(([, x]) => x.n + x.jung > 0).map(([k, x]) => `${x.n + x.jung} ${S.HERDE[k].name}`) : [];
+  if (H.length) h += `<p class="hint">Im Tal leben ${esc(H.join(', '))}${nb.freilauf ? ', halbwild' : ''}.</p>`;
+  if (nb.werte && !nb.mit) { const top = Object.entries(nb.werte).filter(([x]) => S.WERTE[x]).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([x]) => S.WERTE[x]);
+    h += `<p class="hint">Wichtig sind ihnen ${esc(top.join(' und '))}. Das Tal ${esc(S.MUT[nb.mut] ? S.MUT[nb.mut][1] : '')}.</p>`; }
+  const pr = Object.entries(S.PRAXIS).map(([k, P]) => [P.name, P.grad(nb)]).filter(([, g]) => g > 0.05).map(([n, g]) => `${n} (${Math.round(g * 100)} %)`);
+  if (pr.length) h += `<p class="hint">Was man hier sieht: ${esc(pr.join(', '))}.</p>`;
+  if (gMsg) h += `<div class="zmsg">${esc(gMsg)}</div>`;
+  if (nb.mit) h += mitspielerHTML(nb);
+  else {
+    if (!gMsg) h += `<button class="btn" data-grede="${gBesuch}" style="margin:4px 0 8px">Mit ihnen reden · 1 Kraft</button>`;
+    if (D.art !== 'still') h += `<details class="mitsp"><summary>Dieses Tal mit jemandem zusammen spielen</summary><p class="hint">Dann spielt nicht mehr das Tal sich selbst, sondern ein Mitspieler, zum Beispiel Claude oder eine Freundin. Ihr schreibt euch Briefe: Nach deinem Jahr schickst du den Stand dieses Tals, der Mitspieler spielt hier ein Jahr und schickt eine Antwort. Solange die Antwort unterwegs ist, wartet das Tal. Du kannst es jederzeit wieder sich selbst überlassen.</p><label class="hint" for="gmitname">Name des Mitspielers</label><input id="gmitname" maxlength="30" value="Claude" autocomplete="off"><button class="btn" data-gmit="${gBesuch}" style="margin:6px 0 4px">Tal übergeben</button></details>`;
+  }
+  const ev = (nb.chronicle && nb.chronicle[0] && nb.chronicle[0].events || []).slice(0, 5).map(e => e.title);
+  if (ev.length) h += `<p class="hint">Im letzten Jahr: ${esc(ev.join(' · '))}</p>`;
+  h += `<button class="btn" data-gz="1" style="margin-top:8px">Zurück zur Gegend</button>`;
+  p.innerHTML = h;
+  S.mitTal(w);
+}
+$('gegendp').addEventListener('click', e => {
+  const g = e.target.closest('[data-g]'); if (g) { const j = +g.dataset.g; if (j === 0) { showTab('tal'); return; } gBesuch = j; gSel = null; gMsg = null; renderGegend(); window.scrollTo(0, 0); return; }
+  const b = e.target.closest('[data-gb]'); if (b) { gBesuch = +b.dataset.gb; gSel = null; gMsg = null; renderGegend(); window.scrollTo(0, 0); return; }
+  if (e.target.closest('[data-gz]')) { gBesuch = null; gSel = null; gMsg = null; renderGegend(); return; }
+  const mg = e.target.closest('[data-gmit]'); if (mg) { const r = S.mitspielerGeben(R, +mg.dataset.gmit - 1, w, ($('gmitname') || {}).value); gMsg = r.ok ? r.msg : r.why; if (r.ok) saveGegend(); renderGegend(); return; }
+  const gz = e.target.closest('[data-gzurueck]'); if (gz) { const r = S.mitspielerZurueck(R, +gz.dataset.gzurueck - 1, w); gMsg = r.ok ? r.msg : r.why; if (r.ok) saveGegend(); renderGegend(); return; }
+  const gb2 = e.target.closest('[data-gbrief]'); if (gb2) { const k = +gb2.dataset.gbrief - 1, nb = R.nachbarn[k], B = S.briefSchreiben(R, k, w, ($('gnotiz') || {}).value);
+    if (B) dateiAnbieten(dateiName('brief-an', nb.mit.name, w.year), JSON.stringify(B)).then(st => { gMsg = st === 'gespeichert' ? `Der Brief ist gespeichert. Schick die Datei ${nb.mit.name}.` : st === 'abgelehnt' ? 'Der Brief wurde nicht gespeichert.' : 'Der Brief ließ sich hier nicht speichern.'; saveGegend(); renderGegend(); });
+    return; }
+  const ga = e.target.closest('[data-gantw]'); if (ga) { const A = S.antwortSchreiben(w, ($('gnotiz') || {}).value);
+    if (A) dateiAnbieten(dateiName('antwort-von', w.gast.tal, w.year), JSON.stringify(A)).then(st => { gMsg = st === 'gespeichert' ? 'Die Antwort ist gespeichert. Schick die Datei zurück.' : 'Die Antwort ließ sich hier nicht speichern.'; renderGegend(); });
+    return; }
+  if (e.target.closest('[data-gwisent]')) { const r = S.wisentHeim(R, w); wMsg = r.ok ? r.msg : r.why; if (r.ok) { save(); saveGegend(); renderHead(); } renderGegend(); return; }
+  const rb = e.target.closest('[data-grede]'); if (rb) { const r = S.besuchen(R, +rb.dataset.grede - 1, w); gMsg = r.ok ? r.msg : r.why; if (r.ok) { save(); saveGegend(); renderHead(); } renderGegend(); return; }
+  const t = e.target.closest('#gmap .t'); if (t) { gSel = +t.dataset.i; renderGegend(); }
+});
+$('gegendp').addEventListener('change', e => {
+  if (e.target.id !== 'gantwort' || !e.target.files || !e.target.files[0]) return;
+  const f = e.target.files[0];
+  f.text().then(txt => { let A = null; try { A = JSON.parse(txt); } catch (x) {}
+    const r = A ? S.antwortLesen(R, w, A) : { ok: false, why: 'Die Datei lässt sich nicht lesen.' };
+    gMsg = r.ok ? r.msg : r.why; if (r.ok) { saveGegend(); S.mitTal(w); } renderGegend(); });
+});
+$('zs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  if (b.dataset.z === 'close') return closeZoom();
+  if (b.dataset.z === 'hedge') { const r = S.plantHedge(w, zi, hedgePick); zmsg = r.ok ? r.msg : r.why; if (r.ok) { zmode = null; renderHead(); renderMap(); save(); } return renderZoom(); }
+  if (b.dataset.hp) { const k = b.dataset.hp; hedgePick = hedgePick.includes(k) ? hedgePick.filter(x => x !== k) : [...hedgePick, k]; return renderZoom(); }
+  if (b.dataset.c != null) { zsel = +b.dataset.c; zart = null; zask = null; zmsg = null; return renderZoom(); }
+  if (b.dataset.za) { zart = zart === b.dataset.za ? null : b.dataset.za; zask = null; zmsg = null; return renderZoom(); }
+  const run = (opt, arg, choice) => {
+    const r = S.cellAction(w, zi, zsel, opt, arg, choice, zart ? { art: zart } : undefined);
+    if (r.ask) { zask = r; pendingOpt = { opt, arg }; zmsg = null; }
+    else { zask = null; zmsg = r.ok ? r.msg : r.why; if (r.ok) { renderHead(); save(); } }
+    renderZoom();
+  };
+  if (b.dataset.o) return run(b.dataset.o, b.dataset.arg || null, null);
+  if (b.dataset.ch && pendingOpt) return run(pendingOpt.opt, pendingOpt.arg, b.dataset.ch);
+});
+$('map').addEventListener('click', e => {
+  const b = e.target.closest('.t'); if (!b) return;
+  sel = +b.dataset.i; renderMap(); renderTile();
+});
+$('tile').addEventListener('click', e => {
+  const gb = e.target.closest('[data-beet],[data-eigen],[data-pflege],[data-anordnung]');
+  if (gb) { const r = gb.dataset.beet ? S.setBeet(w, sel, gb.dataset.beet) : gb.dataset.pflege ? S.setPflege(w, sel, gb.dataset.pflege) : gb.dataset.anordnung ? S.setAnordnung(w, sel, gb.dataset.anordnung) : S.setEigenSaat(w, sel); lastMsg = r.msg ? { i: sel, text: r.msg } : null; renderTile(); save(); return; }
+  const hb = e.target.closest('[data-heuw]');
+  if (hb) { const r = S.setHeu(w, sel, hb.dataset.heuw); lastMsg = r.msg ? { i: sel, text: r.msg } : null; renderTile(); save(); return; }
+  const mb = e.target.closest('[data-mahd]');
+  if (mb) { const [was, v] = mb.dataset.mahd.split(':'); const r = S.setMahd(w, sel, was, was === 'schnitt' ? +v : v); lastMsg = r.msg ? { i: sel, text: r.msg } : null; renderTile(); save(); return; }
+  const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+  const act = b.dataset.act;
+  if (act === 'zoom') { openZoom(sel, null); return; }
+  if (act === 'hecke') { openZoom(sel, 'hedge'); return; }
+  if (act === 'listen') { const r = S.listen(w, sel); if (r.ok) { lastHeard = { i: sel, lines: r.lines }; lastMsg = null; renderMap(); } }
+  else { const r = S.applyAction(w, sel, act); lastHeard = null; lastMsg = r.ok && r.msg ? { i: sel, text: r.msg } : null; renderMap(); }
+  renderHead(); renderTile(); save();
+});
+document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showTab(b.dataset.tab); });
+$('year').onclick = passYear;
+$('soilbtn').onclick = () => {
+  const modes = ['n'].concat(S.sk(w, 'beobachten') >= 4 ? ['ph'] : [], S.sk(w, 'beobachten') >= 5 ? ['P'] : []);
+  const k = modes.indexOf(soilView); soilView = k < 0 ? modes[0] : modes[k + 1] || false; renderMap();
+};
+$('fussbtn').onclick = () => { save(); try { if (sel != null && !w.gast) localStorage.setItem('lauschendes-tal-3d-ziel', JSON.stringify({ i: sel, seed: w.seed, t: Date.now() })); else localStorage.removeItem('lauschendes-tal-3d-ziel'); } catch (e) {} location.href = 'zu-fuss.html'; }; // zu Fuß dort, wo du auf der Karte bist
+$('start').onclick = () => { $('intro').classList.remove('on'); try { localStorage.setItem(KEY + '-seen', '1'); } catch (e) {} };
+
+try {
+  w = load() || S.createWorld((Math.random() * 1e9) | 0);
+  save();
+  let seen = false; try { seen = !!localStorage.getItem(KEY + '-seen'); } catch (e) {}
+  if (!seen) $('intro').classList.add('on');
+  try { const z = JSON.parse(localStorage.getItem('lauschendes-tal-2d-sel')); localStorage.removeItem('lauschendes-tal-2d-sel'); if (z && z.seed === w.seed && Date.now() - z.t < 6e5 && w.tiles[z.i]) sel = z.i; } catch (e) {} // zurück von zu Fuß: dort, wo du standest
+  R = loadGegend();
+  if (R && w.gegendId != null && R.seed !== w.gegendId) R = null;      // die Gegend gehört zu diesem Tal
+  if (R && w.gegendId == null) { w.gegendId = R.seed; save(); }         // Spielstände bis v0.42: die gespeicherte Gegend gehört dazu
+  renderAll();
+  if (!w.gast) setTimeout(() => { if (!gFertig()) gegendAufbauen(); else gegendNachziehen(); }, 600);
+} catch (e) { problem('Fehler beim Laden: ' + (e && e.message || e)); }
+}
+</script>
+</body>
+</html>

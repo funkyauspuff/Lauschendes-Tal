@@ -1,0 +1,101 @@
+// Die Pilze des Kerns im Tal.
+// Im Kern wachsen sie im Herbst in einzelnen Zellen einer Fläche (S.zoomCells, cell.pilz). Hier stehen sie dort,
+// wo die Zelle in der Fläche liegt: Mykorrhizapilze am Fuß eines passenden Baums, der Hallimasch büschelweise am Holz,
+// der Zunderschwamm am Stamm. Wer sie genau ansieht, kann sie bestimmen und sammeln (über die Nahansicht des Kerns).
+import * as THREE from 'three';
+import { werkzeug, farbwort } from './kraeuter.js';
+const { Bau, C, rng, hash } = werkzeug;
+
+// Hut als Kuppel über Ringen, mit Unterseite (Lamellen oder Röhren)
+function hut(b, y, r, h, col, unten, o = {}) {
+  const n = 12, R = 4, P = [];
+  for (let i = 0; i <= R; i++) {
+    const t = i / R, rr = o.trichter ? r * (1 - t * 0.75) : r * Math.cos(t * Math.PI / 2) * (o.walze ? 0.85 + 0.15 * (1 - t) : 1);
+    const yy = o.trichter ? y + h * (1 - t * 0.45) : y + h * Math.sin(t * Math.PI / 2) * (o.flach ? 0.55 + 0.45 * t * t : 1);
+    P.push([]); for (let j = 0; j < n; j++) { const a = j / n * 6.283 + (o.wellig ? Math.sin(j * 2.1) * 0.05 : 0); P[i].push([Math.cos(a) * rr, yy, Math.sin(a) * rr]); }
+  }
+  for (let i = 0; i < R; i++) for (let j = 0; j < n; j++) { const a = P[i][j], bb = P[i + 1][j], c = P[i + 1][(j + 1) % n], d = P[i][(j + 1) % n], aus = [a[0], 0.6, a[2]];
+    b.tri(a, bb, c, col, aus); b.tri(a, c, d, col, aus); }
+  // Unterseite: vom Rand zum Stiel
+  const rs = o.stiel || r * 0.25, yu = o.trichter ? y : y + 0.002;
+  for (let j = 0; j < n; j++) { const a = P[0][j], d = P[0][(j + 1) % n], a0 = j / n * 6.283, a1 = (j + 1) / n * 6.283;
+    b.tri(a, [Math.cos(a1) * rs, yu - 0.004, Math.sin(a1) * rs], d, unten, [0, -1, 0]); b.tri(a, [Math.cos(a0) * rs, yu - 0.004, Math.sin(a0) * rs], [Math.cos(a1) * rs, yu - 0.004, Math.sin(a1) * rs], unten, [0, -1, 0]); }
+  return P;
+}
+function punkte(b, P, n, col, r, gr) { for (let k = 0; k < n; k++) { const i = 1 + Math.floor(r() * 3), j = Math.floor(r() * 12), p = P[i][j]; b.ball([p[0] * 1.02, p[1] + 0.002, p[2] * 1.02], gr * (0.7 + r() * 0.6), col, 0.6, 2, 4); } }
+function stiel(b, h, r0, r1, col, krumm = 0) { const pts = []; for (let k = 0; k <= 4; k++) { const t = k / 4; pts.push([Math.sin(t * 2) * krumm, t * h, 0]); } b.roehre(pts, r0, r1, col, 6); }
+
+function baue(art, P) {
+  const b = new Bau(), r = rng(hash(art.length * 13, art.charCodeAt(0), 7)), H = C(P.hut), Sti = C(P.stiel), weiss = C('#f2eee4');
+  switch (art) {
+    case 'steinpilz': stiel(b, 0.07, 0.027, 0.018, Sti); hut(b, 0.07, 0.062, 0.034, H, C('#d8cc78'), { stiel: 0.018 }); break;
+    case 'birkenpilz': stiel(b, 0.1, 0.012, 0.009, Sti); hut(b, 0.1, 0.044, 0.026, H, C('#ddd6c6'), { stiel: 0.009 }); break;
+    case 'satansroehrling': stiel(b, 0.06, 0.03, 0.02, Sti); hut(b, 0.06, 0.062, 0.034, H, C('#c03a2a'), { stiel: 0.02 }); break;
+    case 'fliegenpilz': { stiel(b, 0.12, 0.016, 0.011, Sti); b.ball([0, 0.012, 0], 0.02, Sti, 0.7, 3, 6); const Q = hut(b, 0.12, 0.066, 0.028, H, weiss, { stiel: 0.011, flach: 1 }); punkte(b, Q, 14, weiss, r, 0.006); break; }
+    case 'knollenblaetterpilz': b.ball([0, 0.012, 0], 0.017, Sti, 0.8, 3, 6); stiel(b, 0.09, 0.011, 0.009, Sti); b.scheibe([0, 0.07, 0], 0.016, Sti, 8, -0.004); hut(b, 0.09, 0.046, 0.024, H, weiss, { stiel: 0.009 }); break;
+    case 'pfifferling': stiel(b, 0.035, 0.008, 0.012, Sti); hut(b, 0.035, 0.034, 0.02, H, C('#e2a024'), { trichter: 1, wellig: 1, stiel: 0.012 }); break;
+    case 'parasol': { stiel(b, 0.22, 0.01, 0.007, Sti); b.scheibe([0, 0.16, 0], 0.016, C('#ece4d4'), 8, -0.004); const Q = hut(b, 0.22, 0.1, 0.024, H, C('#efe6d4'), { stiel: 0.008, flach: 1 }); punkte(b, Q, 18, C('#7a5c3a'), r, 0.007); b.ball([0, 0.243, 0], 0.012, C('#6a4c2e'), 0.6, 2, 6); break; }
+    case 'wiesenchampignon': stiel(b, 0.035, 0.013, 0.012, Sti); hut(b, 0.035, 0.042, 0.03, H, C('#b47a70'), { stiel: 0.012 }); break;
+    case 'schopftintling': stiel(b, 0.04, 0.009, 0.008, Sti); { const Q = hut(b, 0.035, 0.024, 0.1, H, C('#3a3430'), { walze: 1, stiel: 0.008 }); punkte(b, Q, 10, C('#d8cfbe'), r, 0.005); } break;
+    case 'hallimasch': for (let k = 0; k < 6; k++) { const a = k * 2.4, d = 0.02 + (k % 3) * 0.025, x = Math.cos(a) * d, z = Math.sin(a) * d, h = 0.05 + r() * 0.04, c0 = b.p.length;
+        stiel(b, h, 0.006, 0.005, Sti, 0.01); hut(b, h, 0.022 + r() * 0.01, 0.012, H, C('#ead8a8'), { stiel: 0.005 });
+        for (let q = c0; q < b.p.length; q += 3) { b.p[q] += x; b.p[q + 2] += z; } } break;
+    case 'zunderschwamm': { // ein harter Huf am Stamm, nach außen (+x) gewandt
+      for (let k = 0; k < 3; k++) { const c = C(P.hut).offsetHSL(0, 0, (k - 1) * 0.05); b.ball([0.035 - k * 0.006, -k * 0.018, 0], 0.075 - k * 0.012, c, 0.38, 3, 10); }
+      b.ball([0.03, -0.045, 0], 0.05, C('#b8ae98'), 0.15, 2, 8); break; }
+    default: stiel(b, 0.06, 0.012, 0.01, Sti); hut(b, 0.06, 0.045, 0.025, H, weiss);
+  }
+  const g = b.geometrie(); g.computeBoundingBox(); return g;
+}
+
+export function pilzAussehen(art, P) {
+  if (!P) return 'ein Pilz';
+  if (P.konsole) return 'ein harter, grauer Pilz, der wie ein Huf am Stamm sitzt';
+  if (art === 'hallimasch') return 'Pilze in einem Büschel am Holz, mit honiggelben Hüten';
+  if (art === 'pfifferling') return 'ein dottergelber Pilz, wie ein kleiner Trichter';
+  if (art === 'parasol') return 'ein großer Schirm auf einem hohen Stiel, braun geschuppt';
+  if (art === 'schopftintling') return 'ein weißer Pilz wie eine schuppige Walze';
+  const f = farbwort(P.hut), fm = f.endsWith('en') ? f.slice(0, -2) + 'em' : f; // mit rotem Hut
+  return `ein Pilz mit ${fm} Hut${P.punkte === 1 ? ' voller weißer Flocken' : ''}`;
+}
+
+export function machPilze(env) {
+  const gruppe = new THREE.Group(), mat = new THREE.MeshLambertMaterial({ vertexColors: true });
+  const geos = new Map(), netze = new Map(), _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new THREE.Vector3(), _s = new THREE.Vector3();
+  let liste = [], mitte = null, schl = '';
+  const geo = art => { let g = geos.get(art); if (!g) { g = baue(art, env.S.PILZE[art]); geos.set(art, g); } return g; };
+  function netz(art) { let m = netze.get(art); if (!m) { m = new THREE.InstancedMesh(geo(art), mat, 48); m.count = 0; m.frustumCulled = false; m.receiveShadow = true; gruppe.add(m); netze.set(art, m); } return m; }
+  function setzen(hier) {
+    const w = env.w(), S = env.S, T = env.T, W = env.W, L = [];
+    for (const m of netze.values()) m.count = 0;
+    if (w.season === 2) for (let i = 0; i < w.tiles.length; i++) {
+      const tx = (i % W) * T, tz = Math.floor(i / W) * T; if (Math.hypot(tx + T / 2 - hier.x, tz + T / 2 - hier.z) > 40) continue;
+      let cells; try { cells = S.zoomCells(w, i); } catch (e) { continue; }
+      const seite = Math.round(Math.sqrt(cells.length)) || 4, cs = T / seite, baeume = env.baeume().filter(b => b.x > tx - 4 && b.x < tx + T + 4 && b.z > tz - 4 && b.z < tz + T + 4);
+      cells.forEach((c, k) => {
+        if (!c.pilz || c.pilzH || !S.PILZE[c.pilz]) return;
+        const P = S.PILZE[c.pilz], r = rng(hash(i * 31 + k, w.year * 7, 913)), cx = tx + (k % seite + 0.5) * cs + (r() - 0.5) * cs * 0.6, cz = tz + (Math.floor(k / seite) + 0.5) * cs + (r() - 0.5) * cs * 0.6;
+        const wirt = (P.wirte ? baeume.filter(b => P.wirte.includes(b.id)) : baeume).sort((a, b) => Math.hypot(a.x - cx, a.z - cz) - Math.hypot(b.x - cx, b.z - cz))[0];
+        const nahWirt = wirt && Math.hypot(wirt.x - cx, wirt.z - cz) < 12 ? wirt : null;
+        if (P.konsole) { // am Stamm
+          if (!nahWirt) return; const a = r() * 6.283, dick = 0.07 + nahWirt.hoch * 0.012, y = nahWirt.y + 0.6 + r() * 0.9;
+          L.push({ art: c.pilz, i, k, x: nahWirt.x + Math.cos(a) * dick, y, z: nahWirt.z + Math.sin(a) * dick, yaw: -a, gr: 0.9 + r() * 0.4, h: 0.1 }); return;
+        }
+        let bx = cx, bz = cz;
+        if (nahWirt && (P.rolle === 'Mykorrhiza' || P.rolle === 'Parasit')) { const a = r() * 6.283, d = P.rolle === 'Parasit' ? 0.35 + r() * 0.2 : 1 + r() * 1.6; bx = nahWirt.x + Math.cos(a) * d; bz = nahWirt.z + Math.sin(a) * d; }
+        const n = P.rolle === 'Parasit' ? 1 : 1 + Math.floor(r() * 3);
+        for (let j = 0; j < n; j++) { const x = bx + (r() - 0.5) * 0.5 * (j > 0), z = bz + (r() - 0.5) * 0.5 * (j > 0); if (env.frei && !env.frei(x, z)) continue;
+          L.push({ art: c.pilz, i, k, x, y: env.hoehe(x, z) - 0.005, z, yaw: r() * 6.283, gr: (0.75 + r() * 0.5) * (j ? 0.8 : 1), h: geo(c.pilz).boundingBox.max.y }); }
+      });
+    }
+    for (const p of L) { const m = netz(p.art); if (m.count >= 48) continue; _e.set(0, p.yaw, 0); _q.setFromEuler(_e); _v.set(p.x, p.y, p.z); _s.setScalar(p.gr); _m.compose(_v, _q, _s); m.setMatrixAt(m.count++, _m); }
+    for (const m of netze.values()) m.instanceMatrix.needsUpdate = true;
+    liste = L;
+  }
+  function update(z) {
+    const w = env.w(), k = w.year + ':' + w.season + ':' + (w.seed || 1);
+    if (k !== schl) { schl = k; mitte = null; }
+    if (!mitte || Math.hypot(z.hier.x - mitte.x, z.hier.z - mitte.z) > 8) { mitte = { x: z.hier.x, z: z.hier.z }; setzen(mitte); }
+  }
+  return { gruppe, update, neu: () => { mitte = null; }, liste: () => liste };
+}
