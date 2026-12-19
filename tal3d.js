@@ -1380,6 +1380,7 @@ function griffTun(o, arg, choice) {
     const b = o.basis, holzBleibt = !w.takeWood, eintrag = (g.art === 'strauch' ? straeucher : g.art === 'baum' ? baeume : []).find(e => posKey(e.x, e.z) === posKey(g.x, g.z));
     const zuMir = (abst, gr) => { const dx = ich.x - g.x, dz = ich.z - g.z, dd = Math.hypot(dx, dz) || 1, a = Math.atan2(dz, dx) + (Math.random() - 0.5) * 1.2; return { x: g.x + Math.cos(a) * abst, z: g.z + Math.sin(a) * abst, rot: Math.random() * 6.283, gr }; };
     if ((b === 'ernten' || b === 'samen') && (g.art === 'strauch' || g.art === 'baum')) { spurSetzen(g.x, g.z, 'geerntet'); (g.art === 'strauch' ? strauchwelt : baumwelt).neu(); } // Früchte und Samen sind weg
+    else if (b === 'ernten' && g.art === 'kraut' && ((S.PLANTS[g.pid] || {}).teile || {})[w.season] && S.PLANTS[g.pid].teile[w.season].graben) { spurSetzen(g.x, g.z, 'weg'); ortSetzen('erde', g.x, g.z, { gr: 0.4, rot: Math.random() * 6.283 }); kraeuter.neu(); pflMitte = null; bauSpuren(); }   // ausgegraben: frische Erde bleibt
     else if (b === 'ernten' && g.art === 'kraut' && S.PLANTS[g.pid] && S.PLANTS[g.pid].bluete) { spurSetzen(g.x, g.z, 'gepflueckt'); kraeuter.neu(); }
     else if (b === 'samen' && g.art === 'kraut') { spurSetzen(g.x, g.z, 'gesammelt'); kraeuter.neu(); }
     else if (b === 'ausreissen') { spurSetzen(g.x, g.z, 'weg'); ortSetzen('erde', g.x, g.z, { gr: 0.35, rot: Math.random() * 6.283 }); kraeuter.neu(); pflMitte = null; bauSpuren(); }
