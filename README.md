@@ -1,6 +1,6 @@
 # Lauschendes Tal
 
-*Ein Ökosystem-Spiel im Browser: Du lebst in einem Tal, bewirtschaftest es, und siehst, was daraus wird.*
+*Ein Ökosystem-Spiel im Browser: Du lebst in einem Tal und siehst, was daraus wird.*
 
 > **English summary.** *Lauschendes Tal* ("Listening Valley") is a browser game about living inside an ecosystem rather than ruling it. A deterministic simulation core models a Central European valley of 140 tiles (2,240 cells of 6 m): soils on limestone, sandstone and floodplain loam, closed mass balances for nitrogen, phosphorus, potassium and carbon, a water cycle through soil, plants, animals, ponds, groundwater and the brook, forests grown from tree cohorts, 99 plant species, 88 animal species with a food web, age classes, predators, beavers and wisent, and paths worn by people and animals. You play in a 2D map view or walk through the valley in 3D. There is no win condition and no opponent: the game shows consequences, gains and losses alike, without judging. The code is in German; the model is documented in plain language. MIT licensed, made to be read, learned from and built upon.
 
