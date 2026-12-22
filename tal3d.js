@@ -1267,6 +1267,22 @@ function bodenImBlick() {
   for (let s = 0.3; s < 3.2; s += 0.08) { _bp.copy(_f3).multiplyScalar(s).add(O); if (_bp.y <= hoehe(_bp.x, _bp.z) + 0.02) { if (Math.hypot(_bp.x - ich.x, _bp.z - ich.z) > 2.6) return null; if (tileAt(_bp.x, _bp.z) < 0) return null; const bb = beetAt(_bp.x, _bp.z); return { boden: true, x: _bp.x, z: _bp.z, key: bb ? `beet${bb.g.i}:${bb.b.n}` : 'b' + Math.round(_bp.x * 2) + ',' + Math.round(_bp.z * 2) }; } }
   return null;
 }
+// ---------- Die Fläche, auf der du gerade arbeitest: ein heller Rand am Boden ----------
+const werkMat = new THREE.MeshBasicMaterial({ color: 0xfff0b8, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
+let werkRand = null, werkRandI = -1;
+function werkRandZeigen() {
+  const W0 = w && w.work, an = W0 && W0.key === w.year * 4 + w.season && W0.left > 0 ? W0.i : -1;
+  if (an === werkRandI) return; werkRandI = an;
+  if (werkRand) { scene.remove(werkRand); werkRand.geometry.dispose(); werkRand = null; }
+  if (an < 0) return;
+  const x0 = (an % W) * T, z0 = Math.floor(an / W) * T, ecken = [[x0, z0], [x0 + T, z0], [x0 + T, z0 + T], [x0, z0 + T], [x0, z0]], pos = [], idx = [], hb = 0.1;
+  for (let e = 0; e < 4; e++) { const [ax, az] = ecken[e], [bx, bz] = ecken[e + 1], n = Math.ceil(T / 1.5), lx = (bx - ax) / T, lz = (bz - az) / T, nx = -lz * hb, nz = lx * hb;   // ein schmales Band, dem Gelände folgend
+    for (let k = 0; k <= n; k++) { const px = ax + (bx - ax) * k / n, pz = az + (bz - az) * k / n, b0 = pos.length / 3;
+      for (const sd of [-1, 1]) { const qx = px + nx * sd, qz = pz + nz * sd; pos.push(qx, hoehe(qx, qz) + 0.06, qz); }
+      if (k < n) idx.push(b0, b0 + 1, b0 + 2, b0 + 1, b0 + 3, b0 + 2); } }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx);
+  werkRand = new THREE.Mesh(geo, werkMat); werkRand.renderOrder = 3; scene.add(werkRand);
+}
 function griffWerk(i) { const W0 = w.work, jz = w.year * 4 + w.season; return W0 && W0.i === i && W0.key === jz ? W0.left : -1; }
 // Die Nahansicht des Kerns zeigt eine Fläche in wenigen Zellen, als Stichprobe. Seltene Arten fehlen dort oft,
 // obwohl sie im Tal stehen. Schaust du eine solche Pflanze an, legt das 3D sie in eine freie Zelle (Gebüsch, Boden, Gras
@@ -1386,7 +1402,9 @@ function griffZeigen() {
     h += `<p class="sub">${esc(o.label)}:</p>` + (liste.length ? `<div>${liste.map(([k, l]) => `<button class="chip" data-arg="${k}">${esc(l)}</button>`).join('')}</div>` : `<p class="sub">${o.needs === 'seed' ? 'Noch keine passenden Samen. Sammle sie im Sommer und Herbst an den Pflanzen.' : 'Du kennst noch keine Gehölze. Schau dir Sträucher genau an.'}</p>`) + '<button class="chip" data-zurueck="1">Zurück</button>';
   }
   else h += `<div>${g.opts.map((o, n) => `<button class="chip" data-o="${n}">${esc(o.label)}</button>`).join('')}</div>`;
-  h += `<small>${left > 0 ? `Handgriffe hier: ${'●'.repeat(left)}${'○'.repeat(Math.max(0, 5 - left))}` : left < 0 ? 'Der erste Handgriff hier kostet 1 Kraft, dann hast du 5 für diese Jahreszeit.' : ''}</small>`;
+  const W0 = w.work, woanders = left < 0 && W0 && W0.key === w.year * 4 + w.season && W0.i !== g.i && W0.left > 0;   // die Pflanze steht schon auf der nächsten Fläche
+  if (woanders) h += `<p class="sub">Das hier gehört schon zur nächsten Fläche. Ein Handgriff hier kostet eine neue Kraft. Auf deiner Fläche, hell umrandet, hast du noch ${W0.left}.</p>`;
+  else h += `<small>${left > 0 ? `Handgriffe hier: ${'●'.repeat(left)}${'○'.repeat(Math.max(0, 5 - left))}` : left < 0 ? 'Der erste Handgriff hier kostet 1 Kraft, dann hast du 5 für diese Jahreszeit. Die Fläche wird dann hell umrandet.' : ''}</small>`;
   el.innerHTML = h; el.style.display = 'block';
 }
 function griffTun(o, arg, choice) {
@@ -1563,7 +1581,7 @@ function bild(dt) {
       fluss, tagF: smooth(-4, 8, el), daemm: smooth(-12, -3, el) * (1 - smooth(3, 10, el)), talBoden: hoehe(bp.x, bp.z), ruhe, hockt, glas: fernglas };
     kraeuter.update(zst); NAH.pos.value.set(ich.x, 0, ich.z); NAH.r.value = kraeuter.radius() - 0.5;
     strauchwelt.update(zst); { const m = strauchwelt.mitte(); if (m) { NAHS.pos.value.set(m.x, 0, m.z); NAHS.r.value = strauchwelt.radius(); } else NAHS.r.value = 0; }
-    pilzwelt.update(zst); baumwelt.update(zst); { const m = baumwelt.mitte(); if (m) { NAHB.pos.value.set(m.x, 0, m.z); NAHB.r.value = baumwelt.radius(); NAHJ.r.value = baumwelt.jungRadius(); const k = m.kegel; NAHB.kegel.cos.value = k ? k.cos : 2; NAHB.kegel.max.value = k ? k.max : 0; if (k) NAHB.kegel.dir.value.set(k.dx, k.dz); } else { NAHB.r.value = 0; NAHJ.r.value = 0; NAHB.kegel.cos.value = 2; } }
+    werkRandZeigen(); pilzwelt.update(zst); baumwelt.update(zst); { const m = baumwelt.mitte(); if (m) { NAHB.pos.value.set(m.x, 0, m.z); NAHB.r.value = baumwelt.radius(); NAHJ.r.value = baumwelt.jungRadius(); const k = m.kegel; NAHB.kegel.cos.value = k ? k.cos : 2; NAHB.kegel.max.value = k ? k.max : 0; if (k) NAHB.kegel.dir.value.set(k.dx, k.dz); } else { NAHB.r.value = 0; NAHJ.r.value = 0; NAHB.kegel.cos.value = 2; } }
     tierwelt.update(dt, zst);
     try { beobachten(dt); } catch (e) { blickRef = null; blickT = 0; console.error(e); if (!fehlerGezeigt) { fehlerGezeigt = true; toast('Beim Beobachten ging etwas schief: ' + (e && e.message || e), 9000); } }
     if (klang.laeuft()) klang.update(dt, zst);
