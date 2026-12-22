@@ -115,6 +115,61 @@ export function baueLaubzweig(o) {
   return b.geometrie();
 }
 
+// ---------- Ein junger Baum aus der Nähe: Haupttrieb, Seitentriebe, einzelne Blätter oder Nadelquirle ----------
+const JUNG_H = [0.3, 0.6, 1.0, 1.5, 2.1];
+export const jungHoehe = h => JUNG_H.reduce((a, b) => Math.abs(b - h) < Math.abs(a - h) ? b : a);
+const TROCKEN_LAUB = new Set(['buche', 'eiche', 'hainbuche']);   // junge Buchen und Eichen behalten ihr trockenes Laub über den Winter
+function baueJungbaum(id, s, v, H) {
+  const A = ARTEN[id], b = new Bau(), r = rng(hash(id.charCodeAt(0) * 31 + id.length * 7, v * 17 + 3, Math.round(H * 100) + s * 7)); b.zufall = r; b.unruhe = 1;
+  const holz = C(A.birke ? '#8a6a58' : A.rinde).lerp(C('#6a7a4a'), H < 0.7 ? 0.35 : 0.15);   // junge Rinde ist glatt und oft noch grünlich
+  const n = 6, pts = [[0, 0, 0]]; let dx = 0, dz = 0;
+  for (let i = 1; i <= n; i++) { dx += (r() - 0.5) * 0.05 * H; dz += (r() - 0.5) * 0.05 * H; pts.push([dx, H * i / n, dz]); }
+  const r0 = 0.003 + H * 0.007; b.roehre(pts, r0, 0.0012, holz, 4);
+  const an = u => { const f = Math.min(0.999, u) * n, i = Math.floor(f), t = f - i; return add(mul(pts[i], 1 - t), mul(pts[i + 1], t)); };
+  if (A.nadel) {                                                                            // Quirle mit Nadelpolstern, oben ein Leittrieb
+    const nadel = C(A.laub).lerp(C(s === 0 ? '#6a9a40' : '#2e4a2a'), s === 0 ? 0.25 : 0), nq = Math.max(2, Math.round(H * 3.2)), q = A.quirl || 5;
+    const NL = id === 'kiefer' ? 0.06 : id === 'douglasie' ? 0.03 : 0.024, nw = id === 'kiefer' ? 0.0022 : 0.0028;   // Nadellänge und -breite
+    const nadeln = (p0, p1, dicht, spitzeNur) => {                                          // einzelne Nadeln rund um einen Trieb, schräg nach vorn: wie eine Flaschenbürste
+      const ax = norm(add(p1, mul(p0, -1))), lang = Math.hypot(p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]), q1 = norm(cross(ax, Math.abs(ax[1]) > 0.9 ? [1, 0, 0] : OBEN)), q2 = cross(ax, q1);
+      const anz = Math.max(4, Math.round(lang / NL * dicht * (id === 'kiefer' ? 3 : 6.5)));
+      for (let i = 0; i < anz; i++) { const t = spitzeNur ? 0.55 + 0.45 * r() : 0.12 + 0.88 * (i + r()) / anz, m = add(mul(p0, 1 - t), mul(p1, t)), a = r() * 6.283, vor = id === 'kiefer' ? 0.7 : 0.45;
+        const d = norm(add(mul(ax, vor), add(mul(q1, Math.cos(a)), mul(q2, Math.sin(a))))), e = add(m, mul(d, NL * (0.8 + r() * 0.4))), sb = mul(norm(cross(d, ax)), nw);
+        b.tri(add(m, sb), e, add(m, mul(sb, -1)), nadel.clone().offsetHSL(0, 0, (r() - 0.5) * 0.1), norm(add(d, [0, 0.6, 0])), 0.5); } };
+    for (let k = 0; k < nq; k++) { const u = 0.18 + 0.72 * k / nq, p = an(u), len = H * (0.06 + 0.26 * (1 - u)) * (0.85 + r() * 0.3);
+      for (let j = 0; j < q; j++) { const a = j / q * 6.283 + k * 0.7 + r() * 0.4, d = norm([Math.cos(a), id === 'kiefer' ? 0.25 : -0.05, Math.sin(a)]), e = add(p, mul(d, len));
+        b.roehre([p, e], r0 * 0.35, 0.0008, holz, 3); nadeln(p, e, 1, id === 'kiefer'); } }
+    nadeln(an(0.15), an(1), 0.8, false);                                                       // auch am Haupttrieb
+    return b.geometrie();
+  }
+  if (!A.blatt) return b.geometrie();
+  const [form, L0, B0] = A.blatt, gross = H < 0.5 ? 0.85 : 1.05, L = L0 * gross, B = B0 * gross, gruen = C(A.laub);
+  const kahl = s === 3, trocken = kahl && TROCKEN_LAUB.has(id);
+  if (kahl && !trocken) {                                                                   // im Winter: Knospen an kahlen Trieben
+    for (let k = 0; k < 6; k++) b.ball(an(0.4 + k * 0.1), r0 * 0.9, C('#7a5a3a'), 1.4, 2, 4);
+  }
+  const farbe = () => { let c = gruen.clone();
+    if (trocken) c = C('#a8784a').lerp(C('#7a5a3a'), r() * 0.5);
+    else if (s === 0) c.lerp(C('#a8d060'), 0.3 + r() * 0.15);
+    else if (s === 2 && HERBST[id] && r() < 0.6) c = C(HERBST[id]).lerp(gruen, r() * 0.4);
+    return c.offsetHSL((r() - 0.5) * 0.03, (r() - 0.5) * 0.08, (r() - 0.5) * 0.12); };
+  const blatt = (p, a, steil) => {                                                          // ein Blatt mit kurzem Stiel, nach außen und etwas nach oben
+    const ri = norm([Math.cos(a), steil + (r() - 0.5) * 0.3, Math.sin(a)]), st = add(p, mul(ri, L * 0.15)), gr = 0.8 + r() * 0.4;
+    b.roehre([p, st], 0.0012, 0.0008, gruen.clone().lerp(holz, 0.4), 3);
+    blattForm(b, form, st, ri, norm(cross(OBEN, ri)), L * gr, B * gr, farbe());
+  };
+  const laub = !kahl || trocken, dichte = trocken ? 0.6 : 1;
+  if (laub) for (let u = H < 0.5 ? 0.45 : 0.3, k = 0; u < 0.98; u += (L * 0.62) / H * (0.8 + r() * 0.4), k++) if (r() < dichte) blatt(an(u), k * 2.4 + r() * 0.5, 0.35);   // am Haupttrieb, wechselständig
+  const nT = H < 0.5 ? 0 : Math.round((2 + H * 3) * (A.typ === 'leit' ? 1.4 : 1));
+  for (let t = 0; t < nT; t++) {                                                            // Seitentriebe, unten länger
+    const u = 0.28 + 0.62 * (t + r() * 0.6) / nT, p = an(u), a = t * 2.4 + r() * 0.5, len = H * (0.1 + 0.24 * (1 - u)) * (0.8 + r() * 0.4) * clamp(A.breit * 2.4, 0.5, 1.3);
+    const d = norm([Math.cos(a), 0.45 + (A.winkel < 0.6 ? 0.3 : 0), Math.sin(a)]), m = add(p, mul(d, len * 0.5)), e = add(add(p, mul(d, len)), [0, -len * 0.1, 0]);
+    b.roehre([p, m, e], r0 * 0.45, 0.0008, holz, 3);
+    if (laub) for (let x = 0.25; x < 1; x += (L * 0.6) / len * (0.8 + r() * 0.4)) if (r() < dichte) { const q = x < 0.5 ? add(mul(p, 1 - x * 2), mul(m, x * 2)) : add(mul(m, 2 - x * 2), mul(e, x * 2 - 1)); blatt(q, a + (r() - 0.5) * 1.6, 0.25); }
+    else if (kahl) b.ball(e, r0 * 0.7, C('#7a5a3a'), 1.4, 2, 4);
+  }
+  return b.geometrie();
+}
+
 // ---------- Einen Baum bauen ----------
 // s: Jahreszeit, v: Spielart, q: Feinheit (1 nah, 0.5 weiter weg), jung: schlanker junger Baum
 function baueBaum(id, s, v, q, jung, geerntet, schnitt = 0, dicht = false) {
@@ -416,7 +471,7 @@ export function machBaeume(env) {
     matrixVon: ([x, y, z, rot, k]) => { _en.set(0, rot, 0, 'XYZ'); _qn.setFromEuler(_en); _vn.set(x, y, z); _sn.set(k, k, k); return _mn.compose(_vn, _qn, _sn); },
     zweigParam: (id, s) => { const A = ARTEN[id]; if (!A || A.nadel || !A.blatt || s === 3) return null; const bl = A.bluete && A.bluete[0] === s && A.bluete[2] !== 'kahl' ? { art: A.bluete[2], farbe: A.bluete[1] } : null;
       return { seed: id.charCodeAt(0) * 7 + id.length * 13 + id.charCodeAt(1), R: A.kl * A.Href, L: A.blatt[1] * 1.15, B: A.blatt[2] * 1.15, form: A.blatt[0], laub: A.laub, herbst: HERBST[id], holz: A.birke ? '#5a4038' : A.rinde, bluete: bl }; } });
-  let aktiv = null, aktivStand = 0;
+  let aktiv = null, aktivStand = 0, jungR = 0;
   let mitte = null, angewandt = null, warte = null, schl = '', R = 24, festgehalten = false;
   const streuMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), streuNetze = new Map(), streuGeo = new Map();
   streuMat.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n  normal = normalize(vNormal);'); };
@@ -451,7 +506,7 @@ export function machBaeume(env) {
     }
   }
   const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _v = new THREE.Vector3(), _s = new THREE.Vector3(), _e = new THREE.Euler();
-  function geo(k) { let g = cache.get(k); if (!g) { const [id, s, v, q, j, f = ''] = k.split(':'); g = baueBaum(id, +s, +v, q === 'f' ? 0.5 : 1, j === 'j', f.includes('e'), +(f.match(/\d/) || [0])[0], f.includes('d')); cache.set(k, g); } return g; }
+  function geo(k) { let g = cache.get(k); if (!g) { const [id, s, v, q, j, f = ''] = k.split(':'); g = j && j[0] === 's' ? baueJungbaum(id, +s, +v, +j.slice(1)) : baueBaum(id, +s, +v, q === 'f' ? 0.5 : 1, j === 'j', f.includes('e'), +(f.match(/\d/) || [0])[0], f.includes('d')); cache.set(k, g); } return g; }
   function setzen(liste) {
     aktiv = liste; aktivStand++;
     for (const [key, m] of netze) if (!liste.has(key)) m.count = 0;
@@ -475,6 +530,12 @@ export function machBaeume(env) {
       const key = `${bm.id}:${s}:${bm.v % 3}:${d < fein || imKegel ? 'n' : 'f'}:${jung ? 'j' : 'a'}${fl ? ':' + fl : ''}`;
       if (!liste.has(key)) liste.set(key, []); liste.get(key).push([bm.x, bm.y - 0.1, bm.z, bm.rot, k]);
     }
+    // junge Bäume in der Nähe: Haupttrieb, Seitentriebe und einzelne Blätter (höchstens 60, die nächsten zuerst)
+    const RJ = Math.min(R, 9), JL = (env.jung ? env.jung() : []).map(j => [j, Math.hypot(j.x - hier.x, j.z - hier.z)]).filter(([j, d]) => d < RJ && ARTEN[j.id]).sort((a, c) => a[1] - c[1]);
+    jungR = JL.length > 60 ? JL[59][1] + 0.01 : RJ;
+    for (const [j, d] of JL) { if (d > jungR) break;
+      const hb = jungHoehe(j.hoch), v = Math.abs(Math.floor(j.x * 3.7 + j.z * 1.9)) % 2, key = `${j.id}:${s}:${v}:n:s${hb}`;
+      if (!liste.has(key)) liste.set(key, []); liste.get(key).push([j.x, j.y - 0.02, j.z, (j.x * 7.3 + j.z * 3.1) % 6.283, j.hoch / hb]); }
     // Fehlende Formen werden über mehrere Bilder verteilt gebaut; bis dahin bleiben die einfachen Kronen stehen
     const fehlend = [...liste.keys()].filter(k => !cache.has(k));
     if (fehlend.length) { warte = { mitte: hier, liste, fehlend }; return; }
@@ -514,7 +575,7 @@ export function machBaeume(env) {
   }
   function dreiecke() { let n = 0; for (const [k, m] of netze) n += m.count * geo(k).attributes.position.count / 3; return n; }
   function neu() { schl = ''; mitte = null; angewandt = null; warte = null; }
-  return { gruppe, update, neu, schaustueck, nahlaub: () => nahlaub.info(), mitte: () => angewandt, radius: () => R, ARTEN, info: () => ({ dreiecke: dreiecke(), arten: [...netze.entries()].filter(([, m]) => m.count).map(([k, m]) => k + '×' + m.count) }) };
+  return { gruppe, update, neu, schaustueck, jungRadius: () => jungR, nahlaub: () => nahlaub.info(), mitte: () => angewandt, radius: () => R, ARTEN, info: () => ({ dreiecke: dreiecke(), arten: [...netze.entries()].filter(([, m]) => m.count).map(([k, m]) => k + '×' + m.count) }) };
 }
 const RINDENWORT = { 1: 'glatter, grauer Rinde', 2: 'fein längsrissiger Rinde', 3: 'weißer Rinde mit dunklen Rissen', 4: 'glänzender Rinde mit Querbändern', 5: 'Rinde, die in Platten abblättert',
   6: 'schuppiger, rötlicher Rinde', 7: 'glatter, silbergrauer Rinde', 8: 'gedreht gefurchter Rinde', 9: 'rautenförmig gefurchter Rinde', 10: 'tief gefurchter Rinde' };

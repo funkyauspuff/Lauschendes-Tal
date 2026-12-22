@@ -377,6 +377,11 @@ const bKroneMat2 = nahFrei(new THREE.MeshLambertMaterial({ flatShading: true }),
 const bStammMat = nahFrei(new THREE.MeshLambertMaterial({ flatShading: true }), NAHB);
 const bKahlMat = nahFrei(new THREE.MeshLambertMaterial({ flatShading: true, transparent: true, opacity: 0.3, depthWrite: false }), NAHB);
 const bFleckMat = nahFrei(wind(new THREE.MeshLambertMaterial({ emissive: 0x111111, side: THREE.DoubleSide }), 0.1), NAHB);
+const NAHJ = { pos: NAHB.pos, r: { value: 0 } };   // junge Bäume: in der Nähe stehen sie mit Trieben und einzelnen Blättern
+const jKroneMat = nahFrei(new THREE.MeshLambertMaterial({ flatShading: true }), NAHJ);
+const jKroneMat2 = nahFrei(new THREE.MeshLambertMaterial({ flatShading: true }), NAHJ);
+const jStammMat = nahFrei(new THREE.MeshLambertMaterial({ flatShading: true }), NAHJ);
+const jKahlMat = nahFrei(new THREE.MeshLambertMaterial({ flatShading: true, transparent: true, opacity: 0.3, depthWrite: false }), NAHJ);
 function nahWeich(mat) { // grobe Grasbüschel werden zur Mitte hin kleiner; dort steht feines Gras
   const vor = mat.onBeforeCompile;
   mat.onBeforeCompile = sh => { vor(sh); sh.uniforms.uNah = NAH.pos; sh.uniforms.uNahR = NAH.r;
@@ -448,16 +453,17 @@ function gehoelz(L, id, x, z, hoch, r, s, kern) {
     }
     // ein junger Baum: ein dünner Haupttrieb, oben eine schmale Krone; Nadelbäume als schlanker Kegel; Sämlinge klein zwischen den Kräutern
     const nadel = KEGEL.has(id), dk = 0.006 + hoch * 0.009, rj = C(RINDE[id] || '#6a5444');
+    const J = baumwelt.ARTEN && baumwelt.ARTEN[id] ? { stamm: L.jstamm, krone: L.jkrone, kegel: L.jkegel, kahl: L.jkahl } : L;   // mit genauer Form: in der Nähe ersetzt
     if (hoch < 0.45) {
-      L.stamm.push({ x, y, z, r: rot, sx: 0.005, sy: hoch * 0.75, sz: 0.005, c: rj });
-      if (nadel) L.kegel.push(Object.assign(krone, { y: y + hoch * 0.2, sx: hoch * 0.28, sy: hoch * 0.82, sz: hoch * 0.28 }));
-      else (kahl ? L.kahl : L.krone).push(Object.assign(krone, { y: y + hoch * 0.78, sx: hoch * 0.32, sy: hoch * 0.22, sz: hoch * 0.28 }));
+      J.stamm.push({ x, y, z, r: rot, sx: 0.005, sy: hoch * 0.75, sz: 0.005, c: rj });
+      if (nadel) J.kegel.push(Object.assign(krone, { y: y + hoch * 0.2, sx: hoch * 0.28, sy: hoch * 0.82, sz: hoch * 0.28 }));
+      else (kahl ? J.kahl : J.krone).push(Object.assign(krone, { y: y + hoch * 0.78, sx: hoch * 0.32, sy: hoch * 0.22, sz: hoch * 0.28 }));
     } else if (nadel) {
-      L.stamm.push({ x, y, z, r: rot, sx: dk, sy: hoch * 0.3, sz: dk, c: rj });
-      L.kegel.push(Object.assign(krone, { y: y + hoch * 0.08, sx: hoch * (id === 'eibe' ? 0.3 : 0.2), sy: hoch * 0.92, sz: hoch * (id === 'eibe' ? 0.3 : 0.2) }));
+      J.stamm.push({ x, y, z, r: rot, sx: dk, sy: hoch * 0.3, sz: dk, c: rj });
+      J.kegel.push(Object.assign(krone, { y: y + hoch * 0.08, sx: hoch * (id === 'eibe' ? 0.3 : 0.2), sy: hoch * 0.92, sz: hoch * (id === 'eibe' ? 0.3 : 0.2) }));
     } else {
-      L.stamm.push({ x, y, z, r: rot, sx: dk, sy: hoch * 0.92, sz: dk, c: rj });
-      (kahl ? L.kahl : L.krone).push(Object.assign(krone, { y: y + hoch * 0.6, sx: hoch * (0.12 + r() * 0.05), sy: hoch * 0.37, sz: hoch * (0.11 + r() * 0.05) }));   // belaubt am Trieb entlang, unten frei
+      J.stamm.push({ x, y, z, r: rot, sx: dk, sy: hoch * 0.92, sz: dk, c: rj });
+      (kahl ? J.kahl : J.krone).push(Object.assign(krone, { y: y + hoch * 0.6, sx: hoch * (0.12 + r() * 0.05), sy: hoch * 0.37, sz: hoch * (0.11 + r() * 0.05) }));   // belaubt am Trieb entlang, unten frei
       if (!kahl && hoch > 1) flecken(krone);
     }
     jungBaeume.push({ id, x, y, z, hoch, kern }); // man kann ihn ansehen wie einen Strauch
@@ -592,7 +598,7 @@ function grasHier(t, s) {
   return { d, h: (GRASH[art] || GRASH.wiese)[s], c };
 }
 function bauPflanzen(g) {
-  const s = w.season, L = { flecken: [], sflecken: [], skrone: [], skahl: [], sstamm: [], bflecken: [], bkrone: [], bkahl: [], bstamm: [], bkegel: [], feld: [], gartenFern: [], gras: [], bluete: [], stamm: [], krone: [], kahl: [], kegel: [], pfosten: [], latte: [], fernKrone: [], fernKegel: [], fernKahl: [], bluehend: [] };
+  const s = w.season, L = { flecken: [], sflecken: [], skrone: [], skahl: [], sstamm: [], bflecken: [], bkrone: [], bkahl: [], bstamm: [], bkegel: [], jkrone: [], jkahl: [], jstamm: [], jkegel: [], feld: [], gartenFern: [], gras: [], bluete: [], stamm: [], krone: [], kahl: [], kegel: [], pfosten: [], latte: [], fernKrone: [], fernKegel: [], fernKahl: [], bluehend: [] };
   const gebaeude = [];
   const hofI = w.tiles.map((t, i) => t.t === 'hof' ? i : -1).filter(i => i >= 0);
   (S.hofGebaeude ? S.hofGebaeude(w) : hofI.slice(0, 2)).forEach((i, k) => gebaeude.push({ x: (i % W + 0.5) * T, z: (Math.floor(i / W) + 0.5) * T, r: 11, haus: k === 0 }));
@@ -741,6 +747,10 @@ function bauPflanzen(g) {
   inst(kegelGeo, bKroneMat2, L.bkegel, true);
   inst(kroneGeo, bKahlMat, L.bkahl, false);
   inst(blueteGeo, bFleckMat, L.bflecken, false, 48);
+  inst(stammGeo, jStammMat, L.jstamm, true, 96);
+  inst(kroneGeo, jKroneMat, L.jkrone, true, 96);
+  inst(kegelGeo, jKroneMat2, L.jkegel, true);
+  inst(kroneGeo, jKahlMat, L.jkahl, false);
   inst(new THREE.BoxGeometry(0.13, 1.25, 0.13).translate(0, 0.62, 0), holzMat, L.pfosten, true);
   inst(new THREE.BoxGeometry(1, 0.07, 0.05), holzMat, L.latte, false);
   inst(fernKroneGeo, kroneMat, L.fernKrone, false, 120);
@@ -782,7 +792,7 @@ function bauTal(o = {}) {
   bauBach(); bauHoehen();
   if (talGruppe) { scene.remove(talGruppe); talGruppe.traverse(o => { if (o.geometry && ![grasGeo, blueteGeo, stammGeo, kroneGeo, kegelGeo, fernKroneGeo, fernKegelGeo].includes(o.geometry)) o.geometry.dispose(); }); }
   haeuser = []; straeucher = []; baeume = []; jungBaeume = []; talGruppe = new THREE.Group(); bauGelaende(talGruppe); bauWasser(talGruppe); const L = bauPflanzen(talGruppe); laubAufBoden(); scene.add(talGruppe);
-  kronen = [...L.krone, ...L.kahl, ...L.skrone, ...L.skahl, ...L.bkrone, ...L.bkahl].map(k => ({ x: k.x, z: k.z, top: k.y + k.sy * 1.06 })).concat([...L.kegel, ...L.bkegel].map(k => ({ x: k.x, z: k.z, top: k.y + k.sy * 0.97 })));
+  kronen = [...L.krone, ...L.kahl, ...L.skrone, ...L.skahl, ...L.bkrone, ...L.bkahl, ...L.jkrone, ...L.jkahl].map(k => ({ x: k.x, z: k.z, top: k.y + k.sy * 1.06 })).concat([...L.kegel, ...L.bkegel, ...L.jkegel].map(k => ({ x: k.x, z: k.z, top: k.y + k.sy * 0.97 })));
   for (const k of kronen) k.h = k.top - hoehe(k.x, k.z);
   bluehend = L.bluehend; eignungCache = null; heute = wetterFuer(tagNr);
   if (o.tiere !== false) { klang.neuVerteilen(); tierwelt.neu(); } else tierwelt.statischNeu(); // nach einer kleinen Tat bleiben die Tiere, wo sie sind
@@ -1553,7 +1563,7 @@ function bild(dt) {
       fluss, tagF: smooth(-4, 8, el), daemm: smooth(-12, -3, el) * (1 - smooth(3, 10, el)), talBoden: hoehe(bp.x, bp.z), ruhe, hockt, glas: fernglas };
     kraeuter.update(zst); NAH.pos.value.set(ich.x, 0, ich.z); NAH.r.value = kraeuter.radius() - 0.5;
     strauchwelt.update(zst); { const m = strauchwelt.mitte(); if (m) { NAHS.pos.value.set(m.x, 0, m.z); NAHS.r.value = strauchwelt.radius(); } else NAHS.r.value = 0; }
-    pilzwelt.update(zst); baumwelt.update(zst); { const m = baumwelt.mitte(); if (m) { NAHB.pos.value.set(m.x, 0, m.z); NAHB.r.value = baumwelt.radius(); const k = m.kegel; NAHB.kegel.cos.value = k ? k.cos : 2; NAHB.kegel.max.value = k ? k.max : 0; if (k) NAHB.kegel.dir.value.set(k.dx, k.dz); } else { NAHB.r.value = 0; NAHB.kegel.cos.value = 2; } }
+    pilzwelt.update(zst); baumwelt.update(zst); { const m = baumwelt.mitte(); if (m) { NAHB.pos.value.set(m.x, 0, m.z); NAHB.r.value = baumwelt.radius(); NAHJ.r.value = baumwelt.jungRadius(); const k = m.kegel; NAHB.kegel.cos.value = k ? k.cos : 2; NAHB.kegel.max.value = k ? k.max : 0; if (k) NAHB.kegel.dir.value.set(k.dx, k.dz); } else { NAHB.r.value = 0; NAHJ.r.value = 0; NAHB.kegel.cos.value = 2; } }
     tierwelt.update(dt, zst);
     try { beobachten(dt); } catch (e) { blickRef = null; blickT = 0; console.error(e); if (!fehlerGezeigt) { fehlerGezeigt = true; toast('Beim Beobachten ging etwas schief: ' + (e && e.message || e), 9000); } }
     if (klang.laeuft()) klang.update(dt, zst);
@@ -1627,7 +1637,7 @@ const kraeuter = machKraeuter({ S, T, W, w: () => w, hoehe, tileAt, windZeit: U,
 scene.add(kraeuter.gruppe);
 const strauchwelt = machStraeucher({ w: () => w, windZeit: U, liste: () => straeucher, hoehe, spur: (x, z) => spurAt(x, z), radius: () => kraeuter.radius() });
 scene.add(strauchwelt.gruppe);
-const baumwelt = machBaeume({ w: () => w, windZeit: U, liste: () => baeume, hoehe, spur: (x, z) => spurAt(x, z), schnitt: (x, z) => schnittStufe(x, z), radius: () => kraeuter.radius(), schnee: (x, z) => schneeAt(x, z),
+const baumwelt = machBaeume({ w: () => w, windZeit: U, liste: () => baeume, jung: () => jungBaeume, hoehe, spur: (x, z) => spurAt(x, z), schnitt: (x, z) => schnittStufe(x, z), radius: () => kraeuter.radius(), schnee: (x, z) => schneeAt(x, z),
   frei: (x, z) => distBach(x, z) > 2.2 && !ponds.some(p => Math.hypot(x - p.x, z - p.z) < 8.2) && !haeuser.some(h => Math.abs(x - h.x) < h.bw / 2 + 0.3 && Math.abs(z - h.z) < h.bw * 0.45 + 0.3) && !imGarten(x, z) });
 scene.add(baumwelt.gruppe);
 const pilzwelt = machPilze({ S, T, W, w: () => w, hoehe, baeume: () => baeume, straeucher: () => straeucher,
@@ -1711,6 +1721,6 @@ function startWahl() {
     catch (er) { $('laden').textContent = 'Die Datei ging nicht: ' + (er.message || er); }
   };
 }
-window.__tal3d = { listen: () => ({ baeume, straeucher, haeuser, hindernis, pilze: pilzwelt.liste() }), pflListe: () => pflListe, pilzwelt: () => pilzwelt, griff: () => griff, spurAt: (x, z) => spurAt(x, z), bauTal: () => bauTal(), pflBlick: () => { camera.getWorldDirection(_f3); const b = pflanzeImBlick(0); return b && { ...b, cam: camera.position.toArray(), f: _f3.toArray() }; }, S, scene, camera, renderer, ich, bild, betreten, hud: () => w && hud(), klang, tierwelt: () => tierwelt, kraeuter: () => kraeuter, strauchwelt: () => strauchwelt, baumwelt: () => baumwelt, baeume: () => baeume, straeucher: () => straeucher, hoeheAt: hoehe, gaerten: () => gaerten, glas: () => $('bGlas').click(), setRuhe: v => { ruhe = v; }, setHeute: t => { heute = Object.assign(wetterFuer(tagNr), t); }, wetter: () => wj, get w() { return w; }, setStunde: h => { stunde = h; }, startWahl, bauTal };
+window.__tal3d = { listen: () => ({ baeume, straeucher, haeuser, hindernis, pilze: pilzwelt.liste(), jung: jungBaeume, baumInfo: baumwelt.info ? baumwelt.info() : null, jungR: baumwelt.jungRadius() }), pflListe: () => pflListe, pilzwelt: () => pilzwelt, griff: () => griff, spurAt: (x, z) => spurAt(x, z), bauTal: () => bauTal(), pflBlick: () => { camera.getWorldDirection(_f3); const b = pflanzeImBlick(0); return b && { ...b, cam: camera.position.toArray(), f: _f3.toArray() }; }, S, scene, camera, renderer, ich, bild, betreten, hud: () => w && hud(), klang, tierwelt: () => tierwelt, kraeuter: () => kraeuter, strauchwelt: () => strauchwelt, baumwelt: () => baumwelt, baeume: () => baeume, straeucher: () => straeucher, hoeheAt: hoehe, gaerten: () => gaerten, glas: () => $('bGlas').click(), setRuhe: v => { ruhe = v; }, setHeute: t => { heute = Object.assign(wetterFuer(tagNr), t); }, wetter: () => wj, get w() { return w; }, setStunde: h => { stunde = h; }, startWahl, bauTal };
 startWahl();
 if (!window.__test3d) requestAnimationFrame(schleife);
