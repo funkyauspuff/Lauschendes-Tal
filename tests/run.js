@@ -1,7 +1,7 @@
 // Alle Kern-Tests nacheinander: node tests/run.js
 // Jeder Test meldet am Ende „alles gut“ oder die Zahl seiner Fehler. Der Bilanztest meldet den größten Bilanzfehler.
 const { spawnSync } = require('child_process'), path = require('path');
-const TESTS = ['k1_zellen', 'k2_bewuchs', 'k3_kohorten', 'k4_ufer', 'k5_altersklassen', 'k5b_raeuber', 'k6_wasser', 'k7_wege', 'essbar', 'winterpilze', 'lassen', 'langzeit', 'bilanz'];
+const TESTS = ['k1_zellen', 'k2_bewuchs', 'k3_kohorten', 'k4_ufer', 'k5_altersklassen', 'k5b_raeuber', 'k6_wasser', 'k7_wege', 'essbar', 'winterpilze', 'lassen', 'rothirsch', 'langzeit', 'bilanz'];
 let schlecht = 0; const t0 = Date.now();
 for (const t of TESTS) {
   const s = Date.now(), r = spawnSync(process.execPath, [path.join(__dirname, t + '.js')], { encoding: 'utf8', maxBuffer: 64 << 20 });

@@ -1,5 +1,5 @@
 // K6a: Wasserkreislauf mit Bilanz
-require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.74.js')); const S = globalThis.TalSim; const fs = require('fs');
+require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.75.js')); const S = globalThis.TalSim; const fs = require('fs');
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const tal = JSON.parse(fs.readFileSync(require('path').join(__dirname, 'fixtures', 'tal_beispiel.json'))).tal, f0 = x => (+x).toFixed(0), f2 = x => (+x).toFixed(2), pz = x => (100 * x).toFixed(0) + ' %';
 const w = JSON.parse(JSON.stringify(tal));

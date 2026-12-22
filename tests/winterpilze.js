@@ -1,5 +1,5 @@
 // Winterpilze (v0.73): Pilze in ihren Jahreszeiten, bestimmen, sammeln, Tee, Doppelgänger
-require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.74.js')); const S = globalThis.TalSim; const fs = require('fs');
+require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.75.js')); const S = globalThis.TalSim; const fs = require('fs');
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const beispiel = JSON.parse(fs.readFileSync(require('path').join(__dirname, 'fixtures', 'tal_beispiel.json'))).tal;
 const WINTER = ['austernseitling', 'judasohr', 'samtfussruebling', 'zitterzahn'];

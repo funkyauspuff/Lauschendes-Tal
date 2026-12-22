@@ -1,5 +1,5 @@
 // K1: Bewuchs mit Schichten je Zelle. Prüft Bilanz mit vielen Handgriffen, seltene Arten, Stabilität, Eingriffe, alte Spielstände.
-const pfad = process.argv[2] || require('path').join(__dirname, '..', 'sim-0.74.js');
+const pfad = process.argv[2] || require('path').join(__dirname, '..', 'sim-0.75.js');
 require(pfad); const S = globalThis.TalSim; const fs = require('fs');
 const NEU = t => !t.garten && ['wiese', 'brache', 'hecke', 'wald', 'feucht'].includes(t.t);
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
