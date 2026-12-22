@@ -85,7 +85,7 @@ Mit Node 18 oder neuer:
 node tests/run.js
 ```
 
-Das läuft alle Kern-Tests nacheinander (einige Minuten): Bewuchs je Zelle, Waldkohorten, Ufer und Wasserpflanzen, Altersklassen, Räuber, Wasserkreislauf, Wege, essbare Kräuter, Winterpilze, Langzeitprüfungen und die Stoffbilanz mit vielen zufälligen Handgriffen. Grundlage ist ein gespieltes Beispieltal in `tests/fixtures/`.
+Das läuft alle Kern-Tests nacheinander (einige Minuten): Bewuchs je Zelle, Waldkohorten, Ufer und Wasserpflanzen, Altersklassen, Räuber, Wasserkreislauf, Wege, essbare Kräuter, Winterpilze, „Lassen ist leichter als Tun“, Langzeitprüfungen und die Stoffbilanz mit vielen zufälligen Handgriffen. Grundlage ist ein gespieltes Beispieltal in `tests/fixtures/`.
 
 **Mosaik-Test über Jahrhunderte:** `node tests/mosaik_alle.js` rechnet vier Szenarien mit je vier Startwelten über 400 Jahre: verwildert, geerbt, halb aufgegeben, und verwildert mit einer Wisentherde. Die Ergebnisse des letzten Laufs liegen in `tests/ergebnisse/`. Kurz gesagt: Ein aufgegebenes Tal wächst erst gleichförmig zu, dann reißen Stürme es zu einem Mosaik aller Altersklassen auf, das sich hält. Mit Wisenten bleibt rund ein Sechstel offen, und dort leben die meisten Arten.
 
