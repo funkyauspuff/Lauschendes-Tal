@@ -1,4 +1,4 @@
-/* Lauschendes Tal – Simulationskern v0.72 (essbare Kräuter: Rohrkolben, Schilf, Wiesenknopf, Sauerampfer, Wilde Möhre und andere; davor v0.71 Fuchs und Mäusebussard leben auch ohne Feldmäuse, der Fuchs auch im geschlossenen Wald; davor v0.70 Wege: Trampelpfade und Wildwechsel aus dem Gehen von Mensch und Tier; davor v0.69 Erlen und Weiden am Bach fällen, sie schlagen wieder aus; davor v0.68 Bach mit Zellen, Ufern und Gumpen, Angeln in der Gumpe, Insekten trinken vom Blattwasser; davor v0.67 Wasserkreislauf mit Bilanz: Regen, Blätter, Boden, Pflanzen, Grundwasser, Quellen, Bach, Teichpegel, Tiere; davor v0.66 der Fuchs wird häufiger; davor v0.65 weitere Räuber: Luchs, Baummarder, Wildkatze, Dachs, Habicht, Sperber, Rotmilan, Waldkauz; davor v0.64 Flugjahr der Maikäfer ausdrücklich; davor v0.63 Altersklassen der Wirbeltiere; Maikäfer mit Engerling-Jahrgängen und Flugjahren, Feldgrille, Grünes Heupferd; davor v0.62 Ufer- und Wasserpflanzen: Röhricht, Seerose, Wasserlinse, Laichkraut, Hornblatt, Bachbunge, Brunnenkresse; davor v0.61 Schatten am Waldrand, Licht für Hecke und Hof, Hirschkäfer an warmen Rändern mit alten Eichen) – davor v0.60 (Artgruppen in den Kohorten, Licht für Kräuter und Sträucher, Ränder) – davor v0.59 (Kohorten: alte und junge Bäume, Licht durch die Schichten, Ausdünnung, Verbiss der Jungen) – davor v0.58 (Nester statt Sperre: Schneiden, Fällen und Ausgraben in jeder Jahreszeit, im Frühling und Sommer fragt ein Nest) – davor v0.57 (einzelne Gehölze fällen und ausgraben, Heu je Wiese) – davor v0.56 (Acker mit Rand, Hof mit Haus, Pflanzung in Reihen oder durchmischt, alles im Bewuchs) – davor v0.55 (Bewuchs: was wo steht, in Schichten je Zelle, gemeinsam für Nahansicht und 3D; Feldbuch zu Fuß) – davor v0.54 (Kanten aus dem Spielen: Mahdkalender, ferne Weiden, Heu vom abgebenden Hof, Rollen der Arten, mehr Wirkungen, Hinweise; Dünger: was sofort verfügbar ist und was über das Bodenleben geht; Fegen; Streifgebiet der Wisente; Wisente als Gäste der Gegend; Pferch und Lägerfluren; Wald lichtet sich unter Verbiss; Giftpflanzen; Wildkräuter übers Jahr; Lassen ist leichter als Tun; der zweite Schnitt; Mitspieler per Brief)
+/* Lauschendes Tal – Simulationskern v0.73 (Winterpilze: Austernseitling, Judasohr, Samtfußrübling, Zitterzahn, Schmetterlingstramete und Porlinge, Pilze in jeder Jahreszeit; davor v0.72 essbare Kräuter: Rohrkolben, Schilf, Wiesenknopf, Sauerampfer, Wilde Möhre und andere; davor v0.71 Fuchs und Mäusebussard leben auch ohne Feldmäuse, der Fuchs auch im geschlossenen Wald; davor v0.70 Wege: Trampelpfade und Wildwechsel aus dem Gehen von Mensch und Tier; davor v0.69 Erlen und Weiden am Bach fällen, sie schlagen wieder aus; davor v0.68 Bach mit Zellen, Ufern und Gumpen, Angeln in der Gumpe, Insekten trinken vom Blattwasser; davor v0.67 Wasserkreislauf mit Bilanz: Regen, Blätter, Boden, Pflanzen, Grundwasser, Quellen, Bach, Teichpegel, Tiere; davor v0.66 der Fuchs wird häufiger; davor v0.65 weitere Räuber: Luchs, Baummarder, Wildkatze, Dachs, Habicht, Sperber, Rotmilan, Waldkauz; davor v0.64 Flugjahr der Maikäfer ausdrücklich; davor v0.63 Altersklassen der Wirbeltiere; Maikäfer mit Engerling-Jahrgängen und Flugjahren, Feldgrille, Grünes Heupferd; davor v0.62 Ufer- und Wasserpflanzen: Röhricht, Seerose, Wasserlinse, Laichkraut, Hornblatt, Bachbunge, Brunnenkresse; davor v0.61 Schatten am Waldrand, Licht für Hecke und Hof, Hirschkäfer an warmen Rändern mit alten Eichen) – davor v0.60 (Artgruppen in den Kohorten, Licht für Kräuter und Sträucher, Ränder) – davor v0.59 (Kohorten: alte und junge Bäume, Licht durch die Schichten, Ausdünnung, Verbiss der Jungen) – davor v0.58 (Nester statt Sperre: Schneiden, Fällen und Ausgraben in jeder Jahreszeit, im Frühling und Sommer fragt ein Nest) – davor v0.57 (einzelne Gehölze fällen und ausgraben, Heu je Wiese) – davor v0.56 (Acker mit Rand, Hof mit Haus, Pflanzung in Reihen oder durchmischt, alles im Bewuchs) – davor v0.55 (Bewuchs: was wo steht, in Schichten je Zelle, gemeinsam für Nahansicht und 3D; Feldbuch zu Fuß) – davor v0.54 (Kanten aus dem Spielen: Mahdkalender, ferne Weiden, Heu vom abgebenden Hof, Rollen der Arten, mehr Wirkungen, Hinweise; Dünger: was sofort verfügbar ist und was über das Bodenleben geht; Fegen; Streifgebiet der Wisente; Wisente als Gäste der Gegend; Pferch und Lägerfluren; Wald lichtet sich unter Verbiss; Giftpflanzen; Wildkräuter übers Jahr; Lassen ist leichter als Tun; der zweite Schnitt; Mitspieler per Brief)
  * Reine Logik, keine Darstellung. Alles hier ließe sich 1:1 nach Python übertragen.
  * Ein Jahr = ein Schritt. Populationen sind statistisch (Bestandsindex), nicht einzelne Tiere.
  */
@@ -239,7 +239,7 @@
   }
   // ---------- Mitspieler: ein Nachbartal spielt jemand anderes, Briefe tragen es hin und her ----------
   // Die Gegend rechnet weiter bei dir. Das Tal des Mitspielers wartet, bis seine Antwort kommt; bis dahin zählt es so, wie es zuletzt war.
-  const KERN = '0.72';                                                     // wie VERSION unten
+  const KERN = '0.73';                                                     // wie VERSION unten
   const fuerBrief = (w, kurz) => { const c = JSON.parse(JSON.stringify(w)); delete c.zoomCache; c.chronicle = (c.chronicle || []).slice(0, kurz ? 1 : 3); delete c.gast; return c; };
   function mitspielerGeben(R, k, player, name) {
     const nb = R.nachbarn[k], D = NACHBARN[k]; name = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 30) || 'Claude';
@@ -3007,8 +3007,8 @@
       ['Fährten lesen', 'Du erkennst Spuren, Losung und Wechsel und siehst an jeder Stelle, wer dort unterwegs ist.'],
       ['Pirsch', 'Rehe und Wildschweine jagen: langsam, gegen den Wind, mit Geduld.']] },
     { id: 'pilze', name: 'Pilze', steps: [
-      ['Pilzkorb und Lupe', 'Pilze mit klaren Merkmalen bestimmen: Steinpilz, Birkenpilz, Fliegenpilz, Zunderschwamm.'],
-      ['Sporenabdruck', 'Den Hut über Nacht auf Papier legen: Die Farbe der Sporen trennt Ähnliche. Pfifferling, Parasol, Tintling, Hallimasch, Satans-Röhrling.'],
+      ['Pilzkorb und Lupe', 'Pilze mit klaren Merkmalen bestimmen: Steinpilz, Birkenpilz, Fliegenpilz, Zunderschwamm, Austernseitling, Judasohr, Zitterzahn und die Porlinge am Holz.'],
+      ['Sporenabdruck', 'Den Hut über Nacht auf Papier legen: Die Farbe der Sporen trennt Ähnliche. Pfifferling, Parasol, Tintling, Hallimasch, Samtfußrübling, Satans-Röhrling.'],
       ['Doppelgänger', 'Die gefährlichsten Verwechslungen kennen: Champignon und Knollenblätterpilz.']] },
     { id: 'bauen', name: 'Bauen', steps: [
       ['Benjeshecke', 'Schnittholz zu einem Wall schichten. Vögel bringen Samen, eine Hecke wächst von selbst.'],
@@ -3699,9 +3699,30 @@
     hallimasch: { name: 'Hallimasch', essbar: 'gegart', rolle: 'Parasit', hut: '#c89848', stiel: '#d8c090',
       stufe: 2, merkmale: 'Büschelweise an Holz, honiggelber Hut mit dunklen Schüppchen, Ring am Stiel, weißer Sporenabdruck.', doppel: 'Gifthäubling: ebenfalls büschelig an Holz, aber brauner Sporenabdruck. Tödlich giftig, wie der Knollenblätterpilz.', info: 'Wächst büschelweise an Stümpfen und geschwächten Bäumen und kann sie töten. Seine Fäden durchziehen den Waldboden, manche gehören zu den größten Lebewesen der Erde. Nur gut gegart essbar.' },
     zunderschwamm: { name: 'Zunderschwamm', essbar: 'nein', rolle: 'Zersetzer', hut: '#8a8478', stiel: '#8a8478', konsole: 1,
-      stufe: 1, merkmale: 'Hart, grau, hufförmig, wächst Jahr für Jahr in Schichten am Stamm toter Buchen und Birken.', doppel: 'Der Rotrandige Baumschwamm hat einen rötlichen Rand. Beide sind holzig und nicht essbar.', info: 'Wie ein Pferdehuf am Stamm toter Buchen und Birken. Zersetzt das Holz. Ötzi trug ihn bei sich, um Feuer zu machen.' }
+      stufe: 1, merkmale: 'Hart, grau, hufförmig, wächst Jahr für Jahr in Schichten am Stamm toter Buchen und Birken.', doppel: 'Der Rotrandige Baumschwamm hat einen rötlichen Rand. Beide sind holzig und nicht essbar.', info: 'Wie ein Pferdehuf am Stamm toter Buchen und Birken. Zersetzt das Holz. Ötzi trug ihn bei sich, um Feuer zu machen.' },
+    // Winterpilze und Pilze, die das ganze Jahr am Holz sitzen (zeit: in welchen Jahreszeiten sie stehen; ohne zeit nur im Herbst)
+    austernseitling: { name: 'Austernseitling', essbar: 'ja', rolle: 'Zersetzer', wirte: ['buche', 'pappel', 'weide', 'salweide', 'esche', 'bergahorn', 'spitzahorn', 'linde'], konsole: 1, zeit: [2, 3], hut: '#8e8a82', stiel: '#e8e4da',
+      stufe: 1, merkmale: 'Graubraune, muschelförmige Hüte in Etagen am toten Laubholz, darunter weiße Lamellen, die am kurzen, seitlichen Stiel herablaufen. Riecht angenehm pilzig.', doppel: 'Gelbstieliger Muschelseitling und Ohrförmiger Seitling sehen ähnlich aus, sind aber kleiner und bitter. Giftige Doppelgänger hat er an Holz im Winter kaum.', info: 'Wächst nach den ersten Frösten in Etagen an toten Buchen, Pappeln und Weiden und zersetzt das Holz. Seine Fäden fangen sogar winzige Fadenwürmer und verdauen sie.' },
+    judasohr: { name: 'Judasohr', essbar: 'gegart', rolle: 'Zersetzer', wirte: ['holunder'], strauch: 1, konsole: 1, zeit: [2, 3, 0], hut: '#6e3e2c', stiel: '#6e3e2c',
+      stufe: 1, merkmale: 'Braun, gummiartig und wie eine Ohrmuschel geformt, innen glatt, außen fein samtig. Sitzt an Ästen von Holunder.', doppel: 'Kaum zu verwechseln. Der Gezonte Ohrlappenpilz ist härter und behaart, aber nicht giftig.', info: 'Wächst das ganze Winterhalbjahr an alten Holunderästen. Bei Trockenheit schrumpft er hart zusammen, nach Regen quillt er wieder auf. Gegart knackig, in Asien als Mu-Err bekannt.' },
+    samtfussruebling: { name: 'Samtfußrübling', essbar: 'gegart', rolle: 'Parasit', wirte: ['weide', 'salweide', 'pappel', 'esche', 'ulme', 'linde'], zeit: [2, 3], hut: '#cc7a2c', stiel: '#3a2820',
+      stufe: 2, merkmale: 'Büschelweise an Laubholz, Hüte honiggelb bis orange und schmierig, Stiel unten samtig dunkelbraun, ohne Ring, Sporenabdruck weiß. Verträgt Frost.', doppel: 'Gifthäubling: ebenfalls büschelig an Holz, aber mit Ring am Stiel und braunem Sporenabdruck. Tödlich giftig.', info: 'Der Winterpilz schlechthin: Er wächst bei Frost und taut danach unbeschadet wieder auf. Meist an Weiden, Pappeln und Eschen, oft am Bach. Als Enoki wird er hell und dünn im Dunkeln gezogen.' },
+    zitterzahn: { name: 'Zitterzahn', essbar: 'ja', rolle: 'Zersetzer', wirte: ['fichte', 'tanne', 'kiefer', 'douglasie'], amFuss: 1, zeit: [2, 3], hut: '#dfe3e2', stiel: '#dfe3e2',
+      stufe: 1, merkmale: 'Durchscheinend weißgrau und gallertig wie eine kleine Zunge, unten mit weichen Stacheln. Zittert, wenn man daran stupst. Auf morschen Nadelholzstümpfen.', doppel: 'Kaum zu verwechseln: Kein anderer gallertiger Pilz hat Stacheln.', info: 'Wächst auf morschen Stümpfen von Fichten und Tannen. Schmeckt nach fast nichts, darum isst man ihn roh mit etwas Süßem. Auch Eispilz genannt.' },
+    schmetterlingstramete: { name: 'Schmetterlingstramete', essbar: 'tee', rolle: 'Zersetzer', wirte: ['buche', 'eiche', 'birke', 'kirsche', 'erle', 'hasel', 'esche'], konsole: 1, zeit: [0, 1, 2, 3], hut: '#7a6e64', stiel: '#7a6e64',
+      stufe: 1, merkmale: 'Dünne, ledrige Fächer in Etagen, mit Ringzonen in Braun, Grau und Blau wie ein Schmetterlingsflügel. Unten weiß mit feinen Poren.', doppel: 'Die Zonierte Tramete ist heller und dicker. Beide sind zäh und nicht giftig.', info: 'Einer der häufigsten Pilze an totem Laubholz, das ganze Jahr. Zu zäh zum Essen, aber getrocknet als Tee geschätzt, in China seit sehr langer Zeit.' },
+    birkenporling: { name: 'Birkenporling', essbar: 'nein', rolle: 'Parasit', wirte: ['birke'], konsole: 1, zeit: [0, 1, 2, 3], hut: '#d8d0c0', stiel: '#d8d0c0',
+      stufe: 1, merkmale: 'Weißgrau bis hellbraun, wie eine dicke Niere am Birkenstamm, unten weiße Poren. Wächst nur an Birken.', doppel: 'Andere Porlinge wachsen nicht an Birken oder sind viel härter.', info: 'Wächst nur an Birken, schwächt sie und zersetzt sie nach ihrem Tod. Ötzi trug zwei Stücke davon an einer Schnur bei sich. Früher zog man damit Rasiermesser ab.' },
+    riesenporling: { name: 'Riesenporling', essbar: 'nein', rolle: 'Parasit', wirte: ['buche', 'eiche'], zeit: [1, 2], hut: '#8a6a40', stiel: '#8a6a40',
+      stufe: 1, merkmale: 'Riesige Rosette aus braunen, fächerförmigen Hüten am Fuß alter Buchen, oft einen halben Meter groß. Wo man drückt, wird er schwarz.', doppel: 'Der Klapperschwamm ist grauer und wächst an Eichen. Beide sind nicht giftig.', info: 'Sitzt an den Wurzeln alter Buchen und zersetzt sie. Jung essbar, aber bald zäh. Wo er wächst, steht der Baum nicht mehr lange sicher.' },
+    lackporling: { name: 'Flacher Lackporling', essbar: 'nein', rolle: 'Zersetzer', wirte: ['buche', 'eiche', 'pappel', 'linde'], konsole: 1, zeit: [0, 1, 2, 3], hut: '#7a5034', stiel: '#7a5034',
+      stufe: 1, merkmale: 'Flache, harte Konsole, oben braun und wie mit Kakao bestäubt, unten weiß. Ritzt man unten hinein, bleibt eine dunkle Linie.', doppel: 'Der Wulstige Lackporling ist dicker. Beide sind holzig.', info: 'Wächst über Jahre an toten Buchen. Auf seine weiße Unterseite kann man zeichnen, darum heißt er auch Malerpilz.' },
+    spaltblaettling: { name: 'Spaltblättling', essbar: 'nein', rolle: 'Zersetzer', wirte: ['buche', 'eiche', 'birke', 'hasel', 'esche', 'kirsche', 'erle'], konsole: 1, zeit: [0, 1, 2, 3], hut: '#b8b2a6', stiel: '#b8b2a6',
+      stufe: 1, merkmale: 'Kleine, filzige graue Fächer an sonnigem Totholz, unten Lamellen, die der Länge nach gespalten sind.', doppel: 'Kaum zu verwechseln. Nicht essbar.', info: 'Wächst fast überall auf der Welt auf totem Holz in der Sonne. Bei Trockenheit rollt er sich ein und wartet auf den nächsten Regen.' },
+    druesling: { name: 'Drüsling', essbar: 'nein', rolle: 'Zersetzer', zeit: [2, 3, 0], hut: '#1e1a18', stiel: '#1e1a18',
+      stufe: 1, merkmale: 'Schwarze, gallertige Polster auf toten Laubholzästen, glänzend bei Nässe, bei Trockenheit zu einer dünnen Kruste geschrumpft.', doppel: 'Mehrere Drüslinge sehen ähnlich aus. Keiner ist giftig, aber keiner schmeckt.', info: 'Wächst im Winterhalbjahr auf toten Ästen von Eichen, Buchen und Haseln. Auch Hexenbutter genannt.' },
   };
-  const ESSBAR = { ja: 'Essbar', gegart: 'Nur gut gegart essbar', nein: 'Nicht essbar, zu zäh', giftig: 'Giftig', toedlich: 'Tödlich giftig' };
+  const ESSBAR = { ja: 'Essbar', gegart: 'Nur gut gegart essbar', nein: 'Nicht essbar, zu zäh', tee: 'Zu zäh zum Essen, aber getrocknet als Tee', giftig: 'Giftig', toedlich: 'Tödlich giftig' };
   function pilzFit(k, t, i, world) {
     const P = PILZE[k], sh = t.sh || {}, cov = woodCover(t), ph = t.ph || 6.5;
     if (P.rolle === 'Mykorrhiza') { let h = 0; for (const w of P.wirte) h += sh[w] || 0;
@@ -3711,16 +3732,29 @@
     if (k === 'schopftintling') return t.t === 'hof' ? 0.6 : t.t === 'wiese' && t.dung ? 0.3 : t.t === 'brache' ? 0.2 : 0;
     if (k === 'hallimasch') return (t.t === 'wald' || t.t === 'hecke') ? clamp((t.dead || 0) * 1.5) : 0;
     if (k === 'zunderschwamm') return t.t === 'wald' ? clamp(((sh.buche || 0) + (sh.birke || 0)) * (t.dead || 0) * 3) : 0;
+    const dead = t.dead || 0, holz = ['wald', 'hecke', 'bach', 'feucht', 'brache'].includes(t.t), an = ids => ids.reduce((a, id) => a + (sh[id] || 0), 0);
+    if (!holz && !(k === 'judasohr' && t.t === 'hof')) return 0;
+    if (k === 'austernseitling' || k === 'zitterzahn') return clamp(an(P.wirte) * dead * 3);
+    if (k === 'judasohr') return clamp((sh.holunder || 0) * 2.5);                                   // alte Holunderäste reichen ihm
+    if (k === 'samtfussruebling') return clamp(an(P.wirte) * (0.2 + dead) * 2);
+    if (k === 'schmetterlingstramete') return clamp(an(P.wirte) * dead * 2.5);
+    if (k === 'birkenporling') return clamp((sh.birke || 0) * (0.15 + dead) * 2);
+    if (k === 'riesenporling') return t.t === 'wald' && (t.age || 0) > 80 ? clamp((sh.buche || 0) * 0.6) : 0;
+    if (k === 'lackporling') return clamp(an(P.wirte) * dead * 1.5);
+    if (k === 'spaltblaettling') return clamp(an(P.wirte) * dead * 1.5 * (1 - cov * 0.5));        // lieber in der Sonne
+    if (k === 'druesling') return clamp(an(['eiche', 'buche', 'hasel', 'linde']) * dead * 2);
     return 0;
   }
   // Im Herbst stehen Pilze in der Nahansicht, nach Wirt, Boden und Regen
   function pilzeSetzen(world, i, cells) {
-    const t = world.tiles[i];
-    if (world.season !== 2) { if (t.pilzJ) { cells.forEach(c => { delete c.pilz; delete c.pilzH; }); t.pilzJ = 0; } return; }
-    if (t.pilzJ === world.year) return; t.pilzJ = world.year;
-    const W = wetter(world), nass = W.regen > 1.1 ? 1.4 : W.regen < 0.85 ? 0.4 : 1;
-    let n = 0;
-    for (const k in PILZE) { if (n >= 3) break; const p = pilzFit(k, t, i, world) * nass * 0.9;
+    const t = world.tiles[i], s = world.season, key = world.year * 4 + s + 1;   // jede Jahreszeit ihre eigenen Pilze
+    if (t.pilzJ === key) return;
+    if (t.pilzJ) cells.forEach(c => { delete c.pilz; delete c.pilzH; });
+    t.pilzJ = key;
+    const arten = Object.keys(PILZE).filter(k => (PILZE[k].zeit || [2]).includes(s)); if (!arten.length) return;
+    const W = wetter(world), nass = W.regen > 1.1 ? 1.4 : W.regen < 0.85 ? 0.4 : 1, zeitF = s === 2 ? 1 : 0.7;   // der Herbst ist die Pilzzeit
+    let n = 0; const start = (rng(world) * arten.length) | 0;
+    for (let q = 0; q < arten.length && n < 3; q++) { const k = arten[(start + q) % arten.length], p = pilzFit(k, t, i, world) * nass * 0.9 * zeitF;
       if (p > 0.02 && rng(world) < p) { const c = cells[(rng(world) * cells.length) | 0]; if (!c.pilz) { c.pilz = k; n++; } } }
   }
   // ---- Bewuchs: was auf einer Fläche wo steht. Nahansicht und 3D lesen beide hieraus. ----
@@ -4141,7 +4175,7 @@
     const t = world.tiles[i], p = PLANTS[cell.c], s = world.season, out = [];
     if (cell.pilz) { const P = PILZE[cell.pilz], known = (world.pilze || {})[cell.pilz]; world.pilzGesehen = true;
       if (!known) out.push({ id: 'pilz_bestimmen', label: 'Pilz bestimmen' });
-      else if ((P.essbar === 'ja' || P.essbar === 'gegart') && !cell.pilzH) out.push({ id: 'pilz_sammeln', label: `${P.name} sammeln` }); }
+      else if ((P.essbar === 'ja' || P.essbar === 'gegart' || P.essbar === 'tee') && !cell.pilzH) out.push({ id: 'pilz_sammeln', label: P.essbar === 'tee' ? `${P.name} für Tee sammeln` : `${P.name} sammeln` }); }
     if (p && p.kind === 'herb') {
       if ((s === 1 || s === 2) && p.flower > 0.3 && (t.pl[cell.c] || 0) >= 0.04 && !cell.seedT && t.seedTaken !== `${world.year}:${cell.c}`) out.push({ id: 'samen', label: 'Samen sammeln' });
       if (p.edible && p.edible.includes(s) && !cell.h) out.push({ id: 'ernten', label: p.teile && p.teile[s] ? p.teile[s].label : p.bluete ? 'Blüten ernten' : 'Junge Blätter ernten' });
@@ -4291,12 +4325,12 @@
     }
     if (act === 'pilz_bestimmen' && sk(world, 'pilze') < PILZE[cell.pilz].stufe) {
       const need = ARMS.find(a => a.id === 'pilze').steps[PILZE[cell.pilz].stufe - 1][0];
-      return { ok: true, msg: `Du bist dir nicht sicher. ${PILZE[cell.pilz].stufe > 1 ? 'Es gibt ähnliche Pilze, die ' + (PILZE[cell.pilz].essbar === 'ja' ? 'giftig sein können.' : 'man leicht verwechselt.') : 'Dir fehlt noch ein Blick für Pilze.'} Dafür brauchst du im Werkzeugbaum: ${need}.` };
+      return { ok: true, msg: `Du bist dir nicht sicher. ${PILZE[cell.pilz].stufe > 1 ? 'Es gibt ähnliche Pilze, die ' + (['ja', 'gegart'].includes(PILZE[cell.pilz].essbar) ? 'giftig sein können.' : 'man leicht verwechselt.') : 'Dir fehlt noch ein Blick für Pilze.'} Dafür brauchst du im Werkzeugbaum: ${need}.` };
     }
     if (act === 'pilz_bestimmen') { const P = PILZE[cell.pilz]; (world.pilze = world.pilze || {})[cell.pilz] = world.year; gainXP(world, 3);
       msg += `Hut, Unterseite, Stiel, Geruch${P.stufe > 1 ? ', Sporenabdruck' : ''}: ${P.name}. ${ESSBAR[P.essbar]}. ${P.merkmale}`; }
-    if (act === 'pilz_sammeln') { const P = PILZE[cell.pilz]; cell.pilzH = true; addFood(world, 'pilz', 0.2); aktiv(world, t, 'sammeln'); if (t.st && t.st.pilz) for (const e of ELEMENTS) fluss(world, { t, pool: 'pilz' }, { lager: 'vorrat' }, e, t.st.pilz[e] * 0.1, 'sammeln');
-      msg += `${P.name} gesammelt.${P.essbar === 'gegart' ? ' Nur gut gegart essen.' : ''}`; }
+    if (act === 'pilz_sammeln') { const P = PILZE[cell.pilz]; cell.pilzH = true; addFood(world, P.essbar === 'tee' ? 'kraut' : 'pilz', P.essbar === 'tee' ? 0.05 : 0.2); aktiv(world, t, 'sammeln'); if (t.st && t.st.pilz) for (const e of ELEMENTS) fluss(world, { t, pool: 'pilz' }, { lager: 'vorrat' }, e, t.st.pilz[e] * 0.1, 'sammeln');
+      msg += P.essbar === 'tee' ? `${P.name} gesammelt, zum Trocknen für Tee.` : `${P.name} gesammelt.${P.essbar === 'gegart' ? ' Nur gut gegart essen.' : ''}`; }
     if (act === 'triebe') { const tf = p.triebeF ? p.triebeF[world.season] : 1; cell.h = true; addFood(world, 'kraut', 0.3 * tf, t); takeToStore(world, t, 'vorrat', 0.3 * tf, 'sammeln');
       msg += { fichte: 'Hellgrüne Fichtenspitzen gesammelt. Sie schmecken nach Zitrone und Harz.', kiefer: 'Junge Kieferntriebe gesammelt.', tanne: 'Junge Tannentriebe gesammelt, weich und hell.', douglasie: 'Douglasientriebe gesammelt, sie duften nach Zitrone.', linde: 'Junge Lindenblätter gesammelt, zart und mild.', buche: 'Junge Buchenblätter gesammelt, leicht säuerlich.' }[cell.c] || `${p.name}: junge Triebe geerntet.`;
       if (world.season === 1) msg += ' Es ist der Johannistrieb: Um Ende Juni treiben Buche und Linde ein zweites Mal aus, nur an den Spitzen. Viel ist es nicht.'; }

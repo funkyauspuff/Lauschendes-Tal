@@ -1,5 +1,5 @@
 // K2: einzelne Gehölze entnehmen, Heu je Wiese
-require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.72.js')); const S = globalThis.TalSim; const fs = require('fs');
+require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.73.js')); const S = globalThis.TalSim; const fs = require('fs');
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const tal = JSON.parse(fs.readFileSync(require('path').join(__dirname, 'fixtures', 'tal_beispiel.json'))).tal;
 const einzel = (w, i) => { const B = S.bewuchs(w, i); return new Map(B.zellen.flatMap((z, k) => z.b.concat(z.s).filter(x => !x.ranke).map(x => [x.j, k + ':' + x.a + ':' + x.u + ':' + x.v]))); };

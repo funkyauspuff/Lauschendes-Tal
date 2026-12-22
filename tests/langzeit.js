@@ -1,5 +1,5 @@
 // Langzeit-Prüfungen (v0.71): Fuchs und Bussard im zugewachsenen Tal, Kalk vom Fels, Aue unter der Sättigung
-require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.72.js')); const S = globalThis.TalSim;
+require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.73.js')); const S = globalThis.TalSim;
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const w = S.createWorld(7), T = w.tiles;
 T.forEach(t => { if (['acker', 'wiese', 'hecke'].includes(t.t)) { t.t = 'brache'; t.age = 0; t.dung = false; t.spray = 0; } });

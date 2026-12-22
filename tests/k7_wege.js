@@ -1,5 +1,5 @@
 // K7: Wege
-require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.72.js')); const S = globalThis.TalSim; const fs = require('fs');
+require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.73.js')); const S = globalThis.TalSim; const fs = require('fs');
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const tal = JSON.parse(fs.readFileSync(require('path').join(__dirname, 'fixtures', 'tal_beispiel.json'))).tal, { GX, zelleVon, wegKosten, wegSuchen, zellOrt } = S.wegIntern, f2 = x => (+x).toFixed(2);
 const neu = () => JSON.parse(JSON.stringify(tal));

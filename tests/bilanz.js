@@ -1,4 +1,4 @@
-require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.72.js')); const S=globalThis.TalSim;
+require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.73.js')); const S=globalThis.TalSim;
 let w=S.createWorld(+process.argv[3]||5); const T=w.tiles; w.wisent = 10; w.pops.wisent = 10;
 w.skills={schneiden:3,bauen:3,erde:3,beobachten:5,deuten:3,lauschen:3}; w.takeWood=true;
 let maxErr=0, neg=0, years=0, rnd=0.123; const R=()=>{rnd=(rnd*9301+49297)%233280/233280; return rnd;};

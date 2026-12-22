@@ -43,6 +43,23 @@ function baue(art, P) {
     case 'zunderschwamm': { // ein harter Huf am Stamm, nach außen (+x) gewandt
       for (let k = 0; k < 3; k++) { const c = C(P.hut).offsetHSL(0, 0, (k - 1) * 0.05); b.ball([0.035 - k * 0.006, -k * 0.018, 0], 0.075 - k * 0.012, c, 0.38, 3, 10); }
       b.ball([0.03, -0.045, 0], 0.05, C('#b8ae98'), 0.15, 2, 8); break; }
+    case 'austernseitling': for (let k = 0; k < 3; k++) { const z = (k - 1) * 0.03, y = -k * 0.034;   // Muscheln in Etagen, nach außen (+x)
+        b.ball([0.06 + k * 0.004, y, z], 0.075 - k * 0.006, H.clone().offsetHSL(0, 0, (k - 1) * 0.04), 0.3, 3, 10); b.ball([0.058, y - 0.014, z], 0.066 - k * 0.006, C('#ece6da'), 0.12, 2, 8); } break;
+    case 'schmetterlingstramete': { const Z = ['#5a4e48', '#8a8278', '#4e5a6a', '#a89c8c', '#6a5a50']; for (let k = 0; k < 5; k++) { const z = (r() - 0.5) * 0.06, y = -k * 0.016;
+        b.ball([0.034, y, z], 0.045 - (k % 2) * 0.006, C(Z[k]), 0.12, 2, 10); b.ball([0.03, y - 0.006, z], 0.038, C('#f0ece2'), 0.06, 2, 8); } break; }
+    case 'birkenporling': b.ball([0.05, 0, 0], 0.07, H, 0.5, 3, 10); b.ball([0.05, -0.022, 0], 0.062, C('#f0ece2'), 0.16, 2, 8); break;
+    case 'lackporling': b.ball([0.07, 0, 0], 0.11, H, 0.22, 3, 12); b.ball([0.068, -0.014, 0], 0.1, C('#f2eee4'), 0.08, 2, 10); break;
+    case 'spaltblaettling': for (let k = 0; k < 6; k++) b.ball([0.02, ((k % 3) - 1) * 0.03, (Math.floor(k / 3) - 0.5) * 0.04], 0.016 + r() * 0.006, H.clone().offsetHSL(0, 0, (r() - 0.5) * 0.08), 0.35, 2, 8); break;
+    case 'judasohr': b.roehre([[-0.02, -0.06, -0.12], [0.0, 0.0, 0.0], [0.01, 0.05, 0.12]], 0.012, 0.009, C('#4a3a30'), 5);   // ein Stück Holunderast, daran Ohren
+      for (let k = 0; k < 4; k++) b.ball([0.032, -0.04 + k * 0.03, -0.09 + k * 0.06], 0.034 + r() * 0.012, H.clone().offsetHSL(0, 0, (r() - 0.5) * 0.08), 0.6, 3, 10); break;
+    case 'samtfussruebling': for (let k = 0; k < 5; k++) { const a = k * 2.5, d = 0.015 + (k % 3) * 0.02, x = Math.cos(a) * d, z = Math.sin(a) * d, h = 0.035 + r() * 0.03, c0 = b.p.length;
+        stiel(b, h, 0.004, 0.0035, Sti, 0.012); hut(b, h, 0.018 + r() * 0.008, 0.008, H, C('#f0e2c0'), { stiel: 0.0035, flach: 1 });
+        for (let q = c0; q < b.p.length; q += 3) { b.p[q] += x; b.p[q + 2] += z; } } break;
+    case 'zitterzahn': for (let k = 0; k < 3; k++) { const a = k * 2.1; b.ball([Math.cos(a) * 0.03, 0.022 + k * 0.006, Math.sin(a) * 0.03], 0.026 - k * 0.003, H.clone().offsetHSL(0, 0, -k * 0.03), 0.45, 3, 8); } break;
+    case 'riesenporling': for (let k = 0; k < 7; k++) { const a = k * 0.9, c = H.clone().offsetHSL(0, 0, ((k % 3) - 1) * 0.04);
+        b.ball([Math.cos(a) * 0.11, 0.03 + (k % 2) * 0.025, Math.sin(a) * 0.11], 0.085, c, 0.25, 3, 10); }
+        b.ball([0, 0.04, 0], 0.06, H.clone().offsetHSL(0, 0, -0.06), 0.5, 3, 8); break;
+    case 'druesling': for (let k = 0; k < 6; k++) b.ball([(r() - 0.5) * 0.12, 0.008, (r() - 0.5) * 0.12], 0.01 + r() * 0.01, H, 0.5, 2, 6); break;
     default: stiel(b, 0.06, 0.012, 0.01, Sti); hut(b, 0.06, 0.045, 0.025, H, weiss);
   }
   const g = b.geometrie(); g.computeBoundingBox(); return g;
@@ -50,6 +67,11 @@ function baue(art, P) {
 
 export function pilzAussehen(art, P) {
   if (!P) return 'ein Pilz';
+  const W = { austernseitling: 'graubraune Muscheln in Etagen am Stamm', schmetterlingstramete: 'dünne, gestreifte Fächer am Holz, braun, grau und bläulich', birkenporling: 'eine weißliche, dicke Niere am Birkenstamm',
+    lackporling: 'eine flache braune Konsole am Stamm, unten weiß', spaltblaettling: 'kleine graue, filzige Fächer am Holz', judasohr: 'braune, gummiartige Ohren an einem Holunderast',
+    samtfussruebling: 'ein Büschel kleiner orangefarbener Pilze mit dunklen Stielen am Holz', zitterzahn: 'durchscheinend weiße, gallertige Zungen', riesenporling: 'eine riesige braune Rosette aus Fächern am Fuß des Baums',
+    druesling: 'schwarze, glänzende Polster auf einem toten Ast' };
+  if (W[art]) return W[art];
   if (P.konsole) return 'ein harter, grauer Pilz, der wie ein Huf am Stamm sitzt';
   if (art === 'hallimasch') return 'Pilze in einem Büschel am Holz, mit honiggelben Hüten';
   if (art === 'pfifferling') return 'ein dottergelber Pilz, wie ein kleiner Trichter';
@@ -68,21 +90,25 @@ export function machPilze(env) {
   function setzen(hier) {
     const w = env.w(), S = env.S, T = env.T, W = env.W, L = [];
     for (const m of netze.values()) m.count = 0;
-    if (w.season === 2) for (let i = 0; i < w.tiles.length; i++) {
+    for (let i = 0; i < w.tiles.length; i++) {   // der Kern sagt, welche Pilze in dieser Jahreszeit stehen
       const tx = (i % W) * T, tz = Math.floor(i / W) * T; if (Math.hypot(tx + T / 2 - hier.x, tz + T / 2 - hier.z) > 40) continue;
       let cells; try { cells = S.zoomCells(w, i); } catch (e) { continue; }
-      const seite = Math.round(Math.sqrt(cells.length)) || 4, cs = T / seite, baeume = env.baeume().filter(b => b.x > tx - 4 && b.x < tx + T + 4 && b.z > tz - 4 && b.z < tz + T + 4);
+      const seite = Math.round(Math.sqrt(cells.length)) || 4, cs = T / seite, imFeld = b => b.x > tx - 4 && b.x < tx + T + 4 && b.z > tz - 4 && b.z < tz + T + 4;
+      const baeume = env.baeume().filter(imFeld), straeucher = env.straeucher ? env.straeucher().filter(imFeld) : [];
       cells.forEach((c, k) => {
         if (!c.pilz || c.pilzH || !S.PILZE[c.pilz]) return;
         const P = S.PILZE[c.pilz], r = rng(hash(i * 31 + k, w.year * 7, 913)), cx = tx + (k % seite + 0.5) * cs + (r() - 0.5) * cs * 0.6, cz = tz + (Math.floor(k / seite) + 0.5) * cs + (r() - 0.5) * cs * 0.6;
-        const wirt = (P.wirte ? baeume.filter(b => P.wirte.includes(b.id)) : baeume).sort((a, b) => Math.hypot(a.x - cx, a.z - cz) - Math.hypot(b.x - cx, b.z - cz))[0];
+        const quelle = P.strauch ? straeucher : baeume, wirt = (P.wirte ? quelle.filter(b => P.wirte.includes(b.id)) : quelle).sort((a, b) => Math.hypot(a.x - cx, a.z - cz) - Math.hypot(b.x - cx, b.z - cz))[0];
         const nahWirt = wirt && Math.hypot(wirt.x - cx, wirt.z - cz) < 12 ? wirt : null;
         if (P.konsole) { // am Stamm
-          if (!nahWirt) return; const a = r() * 6.283, dick = 0.07 + nahWirt.hoch * 0.012, y = nahWirt.y + 0.6 + r() * 0.9;
+          if (!nahWirt) {   // kein Wirt in der Nähe: dann auf einem toten Ast am Boden (nur die neuen Holzpilze, der Zunderschwamm bleibt am Stamm)
+            if (!P.zeit || (env.frei && !env.frei(cx, cz))) return;
+            L.push({ art: c.pilz, i, k, x: cx, y: env.hoehe(cx, cz) + 0.05, z: cz, yaw: r() * 6.283, gr: 0.8 + r() * 0.3, h: 0.1 }); return; }
+          const a = r() * 6.283, dick = P.strauch ? 0.05 : 0.07 + nahWirt.hoch * 0.012, y = nahWirt.y + (P.strauch ? 0.3 + r() * 0.6 : 0.6 + r() * 0.9);
           L.push({ art: c.pilz, i, k, x: nahWirt.x + Math.cos(a) * dick, y, z: nahWirt.z + Math.sin(a) * dick, yaw: -a, gr: 0.9 + r() * 0.4, h: 0.1 }); return;
         }
         let bx = cx, bz = cz;
-        if (nahWirt && (P.rolle === 'Mykorrhiza' || P.rolle === 'Parasit')) { const a = r() * 6.283, d = P.rolle === 'Parasit' ? 0.35 + r() * 0.2 : 1 + r() * 1.6; bx = nahWirt.x + Math.cos(a) * d; bz = nahWirt.z + Math.sin(a) * d; }
+        if (nahWirt && (P.rolle === 'Mykorrhiza' || P.rolle === 'Parasit' || P.amFuss)) { const a = r() * 6.283, d = P.rolle === 'Parasit' || P.amFuss ? 0.35 + r() * 0.2 : 1 + r() * 1.6; bx = nahWirt.x + Math.cos(a) * d; bz = nahWirt.z + Math.sin(a) * d; }
         const n = P.rolle === 'Parasit' ? 1 : 1 + Math.floor(r() * 3);
         for (let j = 0; j < n; j++) { const x = bx + (r() - 0.5) * 0.5 * (j > 0), z = bz + (r() - 0.5) * 0.5 * (j > 0); if (env.frei && !env.frei(x, z)) continue;
           L.push({ art: c.pilz, i, k, x, y: env.hoehe(x, z) - 0.005, z, yaw: r() * 6.283, gr: (0.75 + r() * 0.5) * (j ? 0.8 : 1), h: geo(c.pilz).boundingBox.max.y }); }
