@@ -1,6 +1,6 @@
 // Mosaik über Jahrhunderte: bildet sich ein Mosaik, oder wird alles gleich?
 // node tests/mosaik.js <szenario: verwildert|geerbt|halb|wild> <seed> <jahre> <out.json>   (wild = verwildert mit einer Wisentherde)
-require(require('path').join(__dirname, '..', 'sim-0.73.js')); const S = globalThis.TalSim;
+require(require('path').join(__dirname, '..', 'sim-0.74.js')); const S = globalThis.TalSim;
 const [, , SZ = 'verwildert', SEED = '7', JAHRE = '400', OUT = 'mosaik.json'] = process.argv;
 const w = S.createWorld(+SEED), T = w.tiles, W = S.W, H = S.H;
 const hash = i => (Math.imul(i + 1, 2654435761) >>> 0) / 4294967296;

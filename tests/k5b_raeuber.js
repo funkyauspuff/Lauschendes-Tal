@@ -1,5 +1,5 @@
 // K5b: weitere Räuber
-require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.73.js')); const S = globalThis.TalSim; const fs = require('fs');
+require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.74.js')); const S = globalThis.TalSim; const fs = require('fs');
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const tal = JSON.parse(fs.readFileSync(require('path').join(__dirname, 'fixtures', 'tal_beispiel.json'))).tal, f1 = x => (+x).toFixed(1);
 const NEU = ['baummarder', 'wildkatze', 'dachs', 'habicht', 'sperber', 'rotmilan', 'waldkauz'];
@@ -47,7 +47,7 @@ const A = lauf(60);
 }
 // 5. Habicht am Hühnerauslauf
 {
-  const src = fs.readFileSync(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.73.js'), 'utf8');
+  const src = fs.readFileSync(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.74.js'), 'utf8');
   pruef(/pops\.habicht \|\| 0\) \* 0\.05/.test(src) && /Ein Habicht hat am hellen Tag ein Huhn/.test(src), 'der Habicht kann am Tag ein Huhn schlagen');
 }
 console.log(fehler ? `${fehler} Fehler` : 'alles gut');

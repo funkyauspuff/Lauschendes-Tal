@@ -1,5 +1,5 @@
 // K3: Kohorten. Schichten, Verbiss der Jungen, Selbstausdünnung, Holz nach Alter
-require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.73.js')); const S = globalThis.TalSim;
+require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.74.js')); const S = globalThis.TalSim;
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const jahr = (w, n = 1) => { for (let y = 0; y < n; y++) for (let q = 0; q < 4; q++) S.stepSeason(w); };
 // 1) Alte und junge Bäume nebeneinander
