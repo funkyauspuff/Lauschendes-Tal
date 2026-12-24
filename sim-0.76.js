@@ -1,4 +1,4 @@
-/* Lauschendes Tal – Simulationskern v0.75 (Rothirsch als Tier halboffener Landschaften: Einstand in Wald, Dickicht und Hecke, Äsung auf Wiesen am Waldrand; Mäusebussard brütet auch tiefer im Wald; davor v0.74 „Nicht mehr mähen“ zählt als Lassen wie „Acker aufgeben“; davor v0.73 Winterpilze: Austernseitling, Judasohr, Samtfußrübling, Zitterzahn, Schmetterlingstramete und Porlinge, Pilze in jeder Jahreszeit; davor v0.72 essbare Kräuter: Rohrkolben, Schilf, Wiesenknopf, Sauerampfer, Wilde Möhre und andere; davor v0.71 Fuchs und Mäusebussard leben auch ohne Feldmäuse, der Fuchs auch im geschlossenen Wald; davor v0.70 Wege: Trampelpfade und Wildwechsel aus dem Gehen von Mensch und Tier; davor v0.69 Erlen und Weiden am Bach fällen, sie schlagen wieder aus; davor v0.68 Bach mit Zellen, Ufern und Gumpen, Angeln in der Gumpe, Insekten trinken vom Blattwasser; davor v0.67 Wasserkreislauf mit Bilanz: Regen, Blätter, Boden, Pflanzen, Grundwasser, Quellen, Bach, Teichpegel, Tiere; davor v0.66 der Fuchs wird häufiger; davor v0.65 weitere Räuber: Luchs, Baummarder, Wildkatze, Dachs, Habicht, Sperber, Rotmilan, Waldkauz; davor v0.64 Flugjahr der Maikäfer ausdrücklich; davor v0.63 Altersklassen der Wirbeltiere; Maikäfer mit Engerling-Jahrgängen und Flugjahren, Feldgrille, Grünes Heupferd; davor v0.62 Ufer- und Wasserpflanzen: Röhricht, Seerose, Wasserlinse, Laichkraut, Hornblatt, Bachbunge, Brunnenkresse; davor v0.61 Schatten am Waldrand, Licht für Hecke und Hof, Hirschkäfer an warmen Rändern mit alten Eichen) – davor v0.60 (Artgruppen in den Kohorten, Licht für Kräuter und Sträucher, Ränder) – davor v0.59 (Kohorten: alte und junge Bäume, Licht durch die Schichten, Ausdünnung, Verbiss der Jungen) – davor v0.58 (Nester statt Sperre: Schneiden, Fällen und Ausgraben in jeder Jahreszeit, im Frühling und Sommer fragt ein Nest) – davor v0.57 (einzelne Gehölze fällen und ausgraben, Heu je Wiese) – davor v0.56 (Acker mit Rand, Hof mit Haus, Pflanzung in Reihen oder durchmischt, alles im Bewuchs) – davor v0.55 (Bewuchs: was wo steht, in Schichten je Zelle, gemeinsam für Nahansicht und 3D; Feldbuch zu Fuß) – davor v0.54 (Kanten aus dem Spielen: Mahdkalender, ferne Weiden, Heu vom abgebenden Hof, Rollen der Arten, mehr Wirkungen, Hinweise; Dünger: was sofort verfügbar ist und was über das Bodenleben geht; Fegen; Streifgebiet der Wisente; Wisente als Gäste der Gegend; Pferch und Lägerfluren; Wald lichtet sich unter Verbiss; Giftpflanzen; Wildkräuter übers Jahr; Lassen ist leichter als Tun; der zweite Schnitt; Mitspieler per Brief)
+/* Lauschendes Tal – Simulationskern v0.76 (eine ganze Herde oder alle Hühner auf einmal abgeben; davor v0.75 Rothirsch als Tier halboffener Landschaften: Einstand in Wald, Dickicht und Hecke, Äsung auf Wiesen am Waldrand; Mäusebussard brütet auch tiefer im Wald; davor v0.74 „Nicht mehr mähen“ zählt als Lassen wie „Acker aufgeben“; davor v0.73 Winterpilze: Austernseitling, Judasohr, Samtfußrübling, Zitterzahn, Schmetterlingstramete und Porlinge, Pilze in jeder Jahreszeit; davor v0.72 essbare Kräuter: Rohrkolben, Schilf, Wiesenknopf, Sauerampfer, Wilde Möhre und andere; davor v0.71 Fuchs und Mäusebussard leben auch ohne Feldmäuse, der Fuchs auch im geschlossenen Wald; davor v0.70 Wege: Trampelpfade und Wildwechsel aus dem Gehen von Mensch und Tier; davor v0.69 Erlen und Weiden am Bach fällen, sie schlagen wieder aus; davor v0.68 Bach mit Zellen, Ufern und Gumpen, Angeln in der Gumpe, Insekten trinken vom Blattwasser; davor v0.67 Wasserkreislauf mit Bilanz: Regen, Blätter, Boden, Pflanzen, Grundwasser, Quellen, Bach, Teichpegel, Tiere; davor v0.66 der Fuchs wird häufiger; davor v0.65 weitere Räuber: Luchs, Baummarder, Wildkatze, Dachs, Habicht, Sperber, Rotmilan, Waldkauz; davor v0.64 Flugjahr der Maikäfer ausdrücklich; davor v0.63 Altersklassen der Wirbeltiere; Maikäfer mit Engerling-Jahrgängen und Flugjahren, Feldgrille, Grünes Heupferd; davor v0.62 Ufer- und Wasserpflanzen: Röhricht, Seerose, Wasserlinse, Laichkraut, Hornblatt, Bachbunge, Brunnenkresse; davor v0.61 Schatten am Waldrand, Licht für Hecke und Hof, Hirschkäfer an warmen Rändern mit alten Eichen) – davor v0.60 (Artgruppen in den Kohorten, Licht für Kräuter und Sträucher, Ränder) – davor v0.59 (Kohorten: alte und junge Bäume, Licht durch die Schichten, Ausdünnung, Verbiss der Jungen) – davor v0.58 (Nester statt Sperre: Schneiden, Fällen und Ausgraben in jeder Jahreszeit, im Frühling und Sommer fragt ein Nest) – davor v0.57 (einzelne Gehölze fällen und ausgraben, Heu je Wiese) – davor v0.56 (Acker mit Rand, Hof mit Haus, Pflanzung in Reihen oder durchmischt, alles im Bewuchs) – davor v0.55 (Bewuchs: was wo steht, in Schichten je Zelle, gemeinsam für Nahansicht und 3D; Feldbuch zu Fuß) – davor v0.54 (Kanten aus dem Spielen: Mahdkalender, ferne Weiden, Heu vom abgebenden Hof, Rollen der Arten, mehr Wirkungen, Hinweise; Dünger: was sofort verfügbar ist und was über das Bodenleben geht; Fegen; Streifgebiet der Wisente; Wisente als Gäste der Gegend; Pferch und Lägerfluren; Wald lichtet sich unter Verbiss; Giftpflanzen; Wildkräuter übers Jahr; Lassen ist leichter als Tun; der zweite Schnitt; Mitspieler per Brief)
  * Reine Logik, keine Darstellung. Alles hier ließe sich 1:1 nach Python übertragen.
  * Ein Jahr = ein Schritt. Populationen sind statistisch (Bestandsindex), nicht einzelne Tiere.
  */
@@ -239,7 +239,7 @@
   }
   // ---------- Mitspieler: ein Nachbartal spielt jemand anderes, Briefe tragen es hin und her ----------
   // Die Gegend rechnet weiter bei dir. Das Tal des Mitspielers wartet, bis seine Antwort kommt; bis dahin zählt es so, wie es zuletzt war.
-  const KERN = '0.75';                                                     // wie VERSION unten
+  const KERN = '0.76';                                                     // wie VERSION unten
   const fuerBrief = (w, kurz) => { const c = JSON.parse(JSON.stringify(w)); delete c.zoomCache; c.chronicle = (c.chronicle || []).slice(0, kurz ? 1 : 3); delete c.gast; return c; };
   function mitspielerGeben(R, k, player, name) {
     const nb = R.nachbarn[k], D = NACHBARN[k]; name = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 30) || 'Claude';
@@ -1716,6 +1716,26 @@
     world.pops.huhn = H.hennen + H.hahn + H.jung;
   }
   // Ein Huhn schlachten oder abgeben: Körper anteilig aus dem Bestand
+  // v0.76: eine ganze Herde an einen Hof in der Gegend abgeben, eine Kraft für alle. Halbwilde Tiere lassen sich nicht alle einfangen;
+  // mit Helfern gelingt es öfter als allein (je Tier 1 - 0,4 x Scheu statt 1 - 0,6 x Scheu).
+  function herdeAbgeben(world, art) {
+    const H = (world.herden || {})[art], D = HERDE[art], Ti = tiere(world), P = world.pops[art] || 0; if (!H || P < 1 || !D) return '';
+    const alle = H.n + H.jung, wild = H.frei ? clamp(H.wild || 0) : 0;
+    const k = Math.max(1, Math.min(alle, Math.round(alle * (1 - 0.4 * wild)))), share = Math.min(1, k / P), B = Ti[art];
+    const jungWeg = Math.min(H.jung, k); H.jung -= jungWeg; H.n -= k - jungWeg;
+    for (const e of ELEMENTS) abfluss(world, { tier: art }, e, B[e] * share, 'abgegeben');
+    world.pops[art] = H.n + H.jung; world.nachbarDank = Math.min(3, (world.nachbarDank || 0) + 1);
+    const rest = H.n + H.jung;
+    if (!rest) return `Ein Hof in der Gegend nimmt deine ganze Herde auf, ${k} ${k === 1 ? D.eins : D.name}. Auf deinem Hof wird es still.`;
+    H.wild = clamp((H.wild || 0) + 0.05);
+    return `Ein Hof in der Gegend kommt mit Helfern und nimmt deine ${D.name} auf. ${k} lassen sich einfangen. ${rest} sind zu scheu geworden und bleiben frei im Tal. Du kannst es in einer anderen Jahreszeit noch einmal versuchen.`;
+  }
+  function huehnerAbgeben(world) {
+    const H = world.hof, Ti = tiere(world), P = world.pops.huhn || 0; if (!H || P < 1) return '';
+    for (const e of ELEMENTS) abfluss(world, { tier: 'huhn' }, e, Ti.huhn[e], 'abgegeben');
+    H.hennen = 0; H.hahn = 0; H.jung = 0; H.brut = false; world.pops.huhn = 0; world.nachbarDank = Math.min(3, (world.nachbarDank || 0) + 1);
+    return `Ein Hof in der Gegend nimmt alle ${Math.round(P)} Hühner auf. Der Stall bleibt stehen, falls wieder einmal Hühner kommen.`;
+  }
   function huhnWeg(world, t, wie) {
     const H = world.hof, Ti = tiere(world), P = world.pops.huhn || 0; if (!H || P < 1) return '';
     const share = 1 / P, B = Ti.huhn, jung = H.jung > 0;
@@ -3089,6 +3109,8 @@
       desc: 'Zuerst einen jungen Hahn, sonst eine alte Henne. Federn und Reste kommen auf den Kompost.' },
     { id: 'huhn_abgeben', label: 'Ein Huhn abgeben', tool: 'Hühner', cost: 1, on: ['hof'], cond: (t, w) => !!w.hof && (w.pops.huhn || 0) >= 1, why: 'Keine Hühner.',
       desc: 'Ein anderer Hof nimmt es auf, zuerst einen jungen Hahn.' },
+    { id: 'huehner_abgeben', label: 'Alle Hühner abgeben', tool: 'Hühner', cost: 1, on: ['hof'], cond: (t, w) => !!w.hof && (w.pops.huhn || 0) >= 2, why: 'Weniger als zwei Hühner.',
+      desc: 'Ein Hof in der Gegend nimmt alle Hühner auf, eine Kraft für alle. Der Stall bleibt stehen.' },
     { id: 'aufnehmen', label: 'Tiere aufnehmen', tool: 'Herden', cost: 1, on: ['hof'], cond: (t, w) => !!w.anfrage && w.anfrage.jahr >= w.year && (w.anfrage.art === 'huhn' ? !!w.hof : w.freilauf || w.tiles.some(u => u.weide)), why: 'Keine Anfrage offen, oder es fehlt eine Weide oder der freie Lauf.',
       desc: 'Die Tiere eines Nachbarhofs aufnehmen. Herden brauchen Weide, im Winter Heu und Wasser, Hennen einen Platz im Stall und im Auslauf. Für den ersten Winter gibt der Hof Heu mit. Danach kommt dein eigenes Heu am Jahresende ins Lager, wenn es auf „verfüttern“ steht.' },
     { id: 'weide', label: 'Weide einzäunen', tool: 'Bauen', cost: 1, holz: 2, on: ['wiese', 'brache'], cond: (t, w) => !t.weide && NB[w.tiles.indexOf(t)].some(j => w.tiles[j].t === 'hof' || w.tiles[j].weide), why: 'Nicht neben Hof oder Weide. Weiter draußen geht eine ferne Weide.',
@@ -3124,6 +3146,9 @@
     { id: 'schlachten_pferd', label: 'Schlachten: ein Pferd', tool: 'Herden', cost: 1, on: ['hof'], cond: (t, w) => ((w.herden || {}).pferd || {}).n + ((w.herden || {}).pferd || {}).jung >= 1, why: '', desc: 'Zuerst ein junger Hengst, sonst ein altes Tier.' },
     { id: 'abgeben_pferd', label: 'Abgeben: ein Pferd', tool: 'Herden', cost: 1, on: ['hof'], cond: (t, w) => ((w.herden || {}).pferd || {}).n + ((w.herden || {}).pferd || {}).jung >= 1, why: '', desc: 'Ein anderer Hof nimmt es auf.' },
     { id: 'abgeben_kuh', label: 'Abgeben: eine Kuh', tool: 'Herden', cost: 1, on: ['hof'], cond: (t, w) => ((w.herden || {}).kuh || {}).n + ((w.herden || {}).kuh || {}).jung >= 1, why: '', desc: 'Ein anderer Hof nimmt es auf.' },
+    ...Object.keys(HERDE).map(art => ({ id: 'herde_abgeben_' + art, label: 'Abgeben: alle ' + HERDE[art].name, tool: 'Herden', cost: 1, on: ['hof'],
+      cond: (t, w) => ((w.herden || {})[art] || {}).n + ((w.herden || {})[art] || {}).jung >= 2, why: '',
+      desc: 'Ein Hof in der Gegend nimmt die ganze Herde auf, eine Kraft für alle. Halbwilde Tiere lassen sich nicht alle einfangen.' })),
     { id: 'fische_einsetzen', label: 'Fische einsetzen', tool: 'Jagen', req: ['jagen', 1], cost: 1, on: ['feucht'], cond: (t, w) => t.pond && !(t.teich && t.teich.fisch), why: 'Hier schwimmen schon Fische.',
       desc: 'Ein Nachbar bringt einen Eimer Rotfedern, Schleien und ein paar Barsche aus seinem Teich. Fische fressen auch Laich und Kaulquappen.' },
     { id: 'kleinwild', label: 'Kleinwild jagen', tool: 'Jagen', req: ['jagen', 3], cost: 1, on: ['wiese', 'acker', 'brache', 'hecke', 'feucht'], seasons: [2, 3], cond: (t, w) => (w.pops.feldhase || 0) >= 3 || (w.pops.stockente || 0) >= 3 || (w.pops.ringeltaube || 0) >= 3, why: 'Zu wenig Kleinwild.',
@@ -3509,6 +3534,8 @@
         world.kompost = (world.kompost || 0) + nN / CONTENT.kompost.N; msg = 'Die Schafe sind geschoren. Wolle ist fast reines Eiweiß und reich an Stickstoff: Auf dem Kompost oder als Mulch wird sie langsam zu Dünger.'; } }
     if (id.startsWith('schlachten_')) msg = herdeWeg(world, id.slice(11), 'schlachten');
     if (id.startsWith('abgeben_')) msg = herdeWeg(world, id.slice(8), 'abgeben');
+    if (id.startsWith('herde_abgeben_')) msg = herdeAbgeben(world, id.slice(14));
+    if (id === 'huehner_abgeben') msg = huehnerAbgeben(world);
     if (id === 'gelege') { t.insel = true; msg = 'Du gehst langsam über die Fläche. Ein Kiebitz fliegt auf, ruft und stürzt dir im Gaukelflug entgegen. Dort, wo er aufflog, liegen vier gefleckte Eier in einer flachen Mulde, die Spitzen nach innen. Du steckst zwei Stäbe daneben und gehst wieder. ' + (t.t === 'acker' ? 'Der Lohnunternehmer fährt mit der Maschine einen Bogen um die Stäbe.' : 'Wer hier mäht, lässt um die Stäbe eine Insel stehen.'); }
     if (id === 'auslauf') { t.auslauf = true; t.fence = true; msg = 'Der Auslauf steht. Die Hühner laufen gleich hinüber und scharren im Gras.' + msg; }
     if (id === 'brut_an') { world.hof.brut = true; msg = 'Du lässt die Eier liegen. Im Frühling wird eine Henne glucken.'; }
