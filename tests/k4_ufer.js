@@ -1,5 +1,5 @@
 // K4: Ufer- und Wasserpflanzen
-require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.76.js')); const S = globalThis.TalSim; const fs = require('fs');
+require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.77.js')); const S = globalThis.TalSim; const fs = require('fs');
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const tal = JSON.parse(fs.readFileSync(require('path').join(__dirname, 'fixtures', 'tal_beispiel.json'))).tal;
 const WASSER = ['seerose', 'wasserlinse', 'laichkraut', 'hornblatt'], UFER = ['schilf', 'rohrkolben', 'schwertlilie', 'wasserminze', 'froschloeffel', 'bachbunge', 'brunnenkresse'];

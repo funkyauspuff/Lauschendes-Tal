@@ -1,5 +1,5 @@
 // Rothirsch (v0.75): Tier halboffener Landschaften. Einstand in Wald, Dickicht und Hecke, Äsung auf Wiesen am Waldrand, Jagd macht scheu. Dazu: Mäusebussard brütet auch tiefer im Wald.
-require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.76.js')); const S = globalThis.TalSim; const fs = require('fs');
+require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.77.js')); const S = globalThis.TalSim; const fs = require('fs');
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const basis = JSON.parse(fs.readFileSync(process.env.TAL_BEISPIEL || require('path').join(__dirname, 'fixtures', 'tal_beispiel.json'))).tal;
 const kopie = () => JSON.parse(JSON.stringify(basis));

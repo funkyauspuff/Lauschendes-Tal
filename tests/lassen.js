@@ -1,5 +1,5 @@
 // Lassen ist leichter als Tun (v0.74): „Nicht mehr mähen“ zählt wie „Acker aufgeben“ und „Nicht mehr düngen“
-require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.76.js')); const S = globalThis.TalSim; const fs = require('fs');
+require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.77.js')); const S = globalThis.TalSim; const fs = require('fs');
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const basis = JSON.parse(fs.readFileSync(require('path').join(__dirname, 'fixtures', 'tal_beispiel.json'))).tal;
 const neu = () => { const w = JSON.parse(JSON.stringify(basis)); w.season = 1; w.kraft = 7; w.lassen = null; return w; };

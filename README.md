@@ -53,7 +53,7 @@ Am einfachsten für alle anderen: **GitHub Pages** einschalten (Settings → Pag
 
 | Datei | Inhalt |
 |---|---|
-| `sim-0.76.js` | **Der Kern.** Die ganze Simulation, ohne Oberfläche. Rein und deterministisch, damit er sich nach Python übertragen lässt. Der Name trägt die Version, damit Browser keine alte Fassung aus dem Zwischenspeicher nehmen. |
+| `sim-0.77.js` | **Der Kern.** Die ganze Simulation, ohne Oberfläche. Rein und deterministisch, damit er sich nach Python übertragen lässt. Der Name trägt die Version, damit Browser keine alte Fassung aus dem Zwischenspeicher nehmen. |
 | `index.html` | Die 2D-Oberfläche: Karte, Nahansicht, Feldbuch, Briefe. |
 | `zu-fuss.html` | Die Seite für die 3D-Ansicht. |
 | `tal3d.js` | 3D: Gelände, Wasser, Pfade, Gehölze, Bewegung, Hindernisse. |
@@ -67,7 +67,7 @@ three.js (MIT) und die Schriften (Google Fonts, SIL OFL) werden aus dem Netz gel
 
 ## Den Kern lesen
 
-Für Menschen und KI-Systeme, die verstehen wollen, wie das Tal rechnet, ein paar Einstiegspunkte in `sim-0.76.js`:
+Für Menschen und KI-Systeme, die verstehen wollen, wie das Tal rechnet, ein paar Einstiegspunkte in `sim-0.77.js`:
 
 - `createWorld(seed)` legt ein Tal an, mit Vorlauf, damit es schon gelebt hat.
 - `stepSeason(world)` rechnet eine Jahreszeit; am Übergang zum Frühling läuft `stepYear(world)`.
@@ -75,7 +75,7 @@ Für Menschen und KI-Systeme, die verstehen wollen, wie das Tal rechnet, ein paa
 - `wasserJahr` ist der Wasserkreislauf, `stepTiles` Pflanzen und Böden je Fläche, `alterJahr` die Altersklassen, `wegeJahr` die Pfade.
 - `SPECIES`, `PLANTS` und `TIER` sind die Arten mit ihren Ansprüchen, Texten und Rollen im Nahrungsnetz.
 
-Der Kern ist in sich geschlossen: `require('./sim-0.76.js')` in Node, dann liegt alles unter `globalThis.TalSim`.
+Der Kern ist in sich geschlossen: `require('./sim-0.77.js')` in Node, dann liegt alles unter `globalThis.TalSim`.
 
 ## Tests
 
@@ -85,7 +85,7 @@ Mit Node 18 oder neuer:
 node tests/run.js
 ```
 
-Das läuft alle Kern-Tests nacheinander (einige Minuten): Bewuchs je Zelle, Waldkohorten, Ufer und Wasserpflanzen, Altersklassen, Räuber, Wasserkreislauf, Wege, essbare Kräuter, Winterpilze, „Lassen ist leichter als Tun“, der Rothirsch als Tier halboffener Landschaften, ganze Herden abgeben, Langzeitprüfungen und die Stoffbilanz mit vielen zufälligen Handgriffen. Grundlage ist ein gespieltes Beispieltal in `tests/fixtures/`.
+Das läuft alle Kern-Tests nacheinander (einige Minuten): Bewuchs je Zelle, Waldkohorten, Ufer und Wasserpflanzen, Altersklassen, Räuber, Wasserkreislauf, Wege, essbare Kräuter, Winterpilze, „Lassen ist leichter als Tun“, der Rothirsch als Tier halboffener Landschaften, ganze Herden abgeben, das Futter des Kuckucks, Langzeitprüfungen und die Stoffbilanz mit vielen zufälligen Handgriffen. Grundlage ist ein gespieltes Beispieltal in `tests/fixtures/`.
 
 **Mosaik-Test über Jahrhunderte:** `node tests/mosaik_alle.js` rechnet vier Szenarien mit je vier Startwelten über 400 Jahre: verwildert, geerbt, halb aufgegeben, und verwildert mit einer Wisentherde. Die Ergebnisse des letzten Laufs liegen in `tests/ergebnisse/`. Kurz gesagt: Ein aufgegebenes Tal wächst erst gleichförmig zu, dann reißen Stürme es zu einem Mosaik aller Altersklassen auf, das sich hält. Mit Wisenten bleibt rund ein Sechstel offen, und dort leben die meisten Arten.
 

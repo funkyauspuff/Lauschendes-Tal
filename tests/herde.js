@@ -1,5 +1,5 @@
 // Ganze Herde abgeben (v0.76): eine Kraft für alle; halbwilde Tiere lassen sich nicht alle einfangen; Hühner ebenso; die Stoffbilanz bleibt geschlossen
-require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.76.js')); const S = globalThis.TalSim; const fs = require('fs');
+require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.77.js')); const S = globalThis.TalSim; const fs = require('fs');
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const basis = JSON.parse(fs.readFileSync(process.env.TAL_BEISPIEL || require('path').join(__dirname, 'fixtures', 'tal_beispiel.json'))).tal;
 const A = id => S.ACTIONS.find(a => a.id === id);

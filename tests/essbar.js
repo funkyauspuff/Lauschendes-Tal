@@ -1,5 +1,5 @@
 // Essbare Kräuter (v0.72): Rohrkolben, Schilf, Wiesenknopf, Sauerampfer, Wilde Möhre und andere
-require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.76.js')); const S = globalThis.TalSim; const fs = require('fs');
+require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.77.js')); const S = globalThis.TalSim; const fs = require('fs');
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const beispiel = JSON.parse(fs.readFileSync(require('path').join(__dirname, 'fixtures', 'tal_beispiel.json'))).tal;
 const frisch = (() => { const w = S.createWorld(7); for (let q = 0; q < 4; q++) S.stepSeason(w); return JSON.stringify(w); })();
