@@ -179,10 +179,10 @@ details.zus p{margin:4px 0 0;font-size:15px;color:var(--muted)}
 <div class="ov" id="zoom"><div class="sheet" id="zs"></div></div>
 <div class="ov" id="review"><div class="sheet" id="revs"></div></div>
 
-<script src="sim-0.79.js"></script>
+<script src="sim-0.80.js"></script>
 <script>
 {
-const S = window.TalSim, KEY = 'lauschendes-tal-v4', SIM_V = '0.79';
+const S = window.TalSim, KEY = 'lauschendes-tal-v4', SIM_V = '0.80';
 // Wenn der Browser eine ältere Fassung des Talkerns aus dem Zwischenspeicher lädt, passt sie nicht zur Seite
 const problems = [];
 function problem(text) {
@@ -799,6 +799,9 @@ function renderZoom() {
     if (c.c.startsWith('k_') && S.GARTEN[c.c.slice(2)]) { const key = c.c.slice(2), st = S.standort(w, zi, key); h += `<p class="hint" style="margin:0">${esc(S.GARTEN[key].info)}${st ? ` ${esc(S.GARTEN[key].name)} ${esc(st.text)}.` : ''}</p>`; }
     if (c.alt) h += '<p class="hint" style="margin:6px 0 0">Eine alte, hohle Linde. Im Mulm innen wächst eine Wurzel von oben hinab: Der Baum holt sich die Nährstoffe aus seinem eigenen vermoderten Kern zurück.</p>';
     if (c.hb) h += '<p class="hint" style="margin:6px 0 0">Ein Habitatbaum: Er bleibt stehen, bis er von selbst fällt.</p>';
+    { const si = S.stammInfo ? S.stammInfo(w, zi, zsel) : null;   // liegende Stämme und was an ihnen wächst
+      if (si && si.name) h += `<p class="hint" style="margin:6px 0 0">Hier liegt ein Stamm (${esc(si.name)}), ${si.alter ? `seit etwa ${si.alter} Jahr${si.alter === 1 ? '' : 'en'}` : 'erst seit diesem Jahr'}.${si.dauer ? ` ${esc(S.PILZE[si.dauer].name)} wächst an ihm, Jahr für Jahr.` : ''}</p>`;
+      else if (si && si.dauer) h += `<p class="hint" style="margin:6px 0 0">${esc(S.PILZE[si.dauer].name)} wächst an diesem Baum, Jahr für Jahr.</p>`; }
     if (c.u) { const U = S.PLANTS[c.u]; h += `<p class="hint" style="margin:6px 0 0"><b>Darunter:</b> ${esc(U ? U.name + '. ' + U.info : CNAME[c.u] || c.u)}</p>`; }
     const auch = S.zellArten ? S.zellArten(w, zi, zsel).filter(a => a !== c.c && a !== c.u && S.PLANTS[a]) : [];
     if (auch.length) { // was sonst noch in dieser Zelle wächst

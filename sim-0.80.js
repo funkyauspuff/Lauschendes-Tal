@@ -1,4 +1,4 @@
-/* Lauschendes Tal – Simulationskern v0.79 (Risse nennen, wer es war; die Hochrechnung fragt, ob ein Tal wie deins einer Art passt, nicht ob sie gerade da ist; davor v0.78 Wolf als Habitatgeneralist: Beute und ruhige Rückzugsorte statt nur Wald; davor v0.77 Kuckuck lebt von Raupen, Heuschrecken und Käfern; davor v0.76 eine ganze Herde oder alle Hühner auf einmal abgeben; davor v0.75 Rothirsch als Tier halboffener Landschaften: Einstand in Wald, Dickicht und Hecke, Äsung auf Wiesen am Waldrand; Mäusebussard brütet auch tiefer im Wald; davor v0.74 „Nicht mehr mähen“ zählt als Lassen wie „Acker aufgeben“; davor v0.73 Winterpilze: Austernseitling, Judasohr, Samtfußrübling, Zitterzahn, Schmetterlingstramete und Porlinge, Pilze in jeder Jahreszeit; davor v0.72 essbare Kräuter: Rohrkolben, Schilf, Wiesenknopf, Sauerampfer, Wilde Möhre und andere; davor v0.71 Fuchs und Mäusebussard leben auch ohne Feldmäuse, der Fuchs auch im geschlossenen Wald; davor v0.70 Wege: Trampelpfade und Wildwechsel aus dem Gehen von Mensch und Tier; davor v0.69 Erlen und Weiden am Bach fällen, sie schlagen wieder aus; davor v0.68 Bach mit Zellen, Ufern und Gumpen, Angeln in der Gumpe, Insekten trinken vom Blattwasser; davor v0.67 Wasserkreislauf mit Bilanz: Regen, Blätter, Boden, Pflanzen, Grundwasser, Quellen, Bach, Teichpegel, Tiere; davor v0.66 der Fuchs wird häufiger; davor v0.65 weitere Räuber: Luchs, Baummarder, Wildkatze, Dachs, Habicht, Sperber, Rotmilan, Waldkauz; davor v0.64 Flugjahr der Maikäfer ausdrücklich; davor v0.63 Altersklassen der Wirbeltiere; Maikäfer mit Engerling-Jahrgängen und Flugjahren, Feldgrille, Grünes Heupferd; davor v0.62 Ufer- und Wasserpflanzen: Röhricht, Seerose, Wasserlinse, Laichkraut, Hornblatt, Bachbunge, Brunnenkresse; davor v0.61 Schatten am Waldrand, Licht für Hecke und Hof, Hirschkäfer an warmen Rändern mit alten Eichen) – davor v0.60 (Artgruppen in den Kohorten, Licht für Kräuter und Sträucher, Ränder) – davor v0.59 (Kohorten: alte und junge Bäume, Licht durch die Schichten, Ausdünnung, Verbiss der Jungen) – davor v0.58 (Nester statt Sperre: Schneiden, Fällen und Ausgraben in jeder Jahreszeit, im Frühling und Sommer fragt ein Nest) – davor v0.57 (einzelne Gehölze fällen und ausgraben, Heu je Wiese) – davor v0.56 (Acker mit Rand, Hof mit Haus, Pflanzung in Reihen oder durchmischt, alles im Bewuchs) – davor v0.55 (Bewuchs: was wo steht, in Schichten je Zelle, gemeinsam für Nahansicht und 3D; Feldbuch zu Fuß) – davor v0.54 (Kanten aus dem Spielen: Mahdkalender, ferne Weiden, Heu vom abgebenden Hof, Rollen der Arten, mehr Wirkungen, Hinweise; Dünger: was sofort verfügbar ist und was über das Bodenleben geht; Fegen; Streifgebiet der Wisente; Wisente als Gäste der Gegend; Pferch und Lägerfluren; Wald lichtet sich unter Verbiss; Giftpflanzen; Wildkräuter übers Jahr; Lassen ist leichter als Tun; der zweite Schnitt; Mitspieler per Brief)
+/* Lauschendes Tal – Simulationskern v0.80 (jeder liegende Stamm trägt eigene Holzpilze nach Alter, Baumart und Feuchte; mehrjährige Konsolen bleiben am Stamm; davor v0.79 Risse nennen, wer es war; die Hochrechnung fragt, ob ein Tal wie deins einer Art passt, nicht ob sie gerade da ist; davor v0.78 Wolf als Habitatgeneralist: Beute und ruhige Rückzugsorte statt nur Wald; davor v0.77 Kuckuck lebt von Raupen, Heuschrecken und Käfern; davor v0.76 eine ganze Herde oder alle Hühner auf einmal abgeben; davor v0.75 Rothirsch als Tier halboffener Landschaften: Einstand in Wald, Dickicht und Hecke, Äsung auf Wiesen am Waldrand; Mäusebussard brütet auch tiefer im Wald; davor v0.74 „Nicht mehr mähen“ zählt als Lassen wie „Acker aufgeben“; davor v0.73 Winterpilze: Austernseitling, Judasohr, Samtfußrübling, Zitterzahn, Schmetterlingstramete und Porlinge, Pilze in jeder Jahreszeit; davor v0.72 essbare Kräuter: Rohrkolben, Schilf, Wiesenknopf, Sauerampfer, Wilde Möhre und andere; davor v0.71 Fuchs und Mäusebussard leben auch ohne Feldmäuse, der Fuchs auch im geschlossenen Wald; davor v0.70 Wege: Trampelpfade und Wildwechsel aus dem Gehen von Mensch und Tier; davor v0.69 Erlen und Weiden am Bach fällen, sie schlagen wieder aus; davor v0.68 Bach mit Zellen, Ufern und Gumpen, Angeln in der Gumpe, Insekten trinken vom Blattwasser; davor v0.67 Wasserkreislauf mit Bilanz: Regen, Blätter, Boden, Pflanzen, Grundwasser, Quellen, Bach, Teichpegel, Tiere; davor v0.66 der Fuchs wird häufiger; davor v0.65 weitere Räuber: Luchs, Baummarder, Wildkatze, Dachs, Habicht, Sperber, Rotmilan, Waldkauz; davor v0.64 Flugjahr der Maikäfer ausdrücklich; davor v0.63 Altersklassen der Wirbeltiere; Maikäfer mit Engerling-Jahrgängen und Flugjahren, Feldgrille, Grünes Heupferd; davor v0.62 Ufer- und Wasserpflanzen: Röhricht, Seerose, Wasserlinse, Laichkraut, Hornblatt, Bachbunge, Brunnenkresse; davor v0.61 Schatten am Waldrand, Licht für Hecke und Hof, Hirschkäfer an warmen Rändern mit alten Eichen) – davor v0.60 (Artgruppen in den Kohorten, Licht für Kräuter und Sträucher, Ränder) – davor v0.59 (Kohorten: alte und junge Bäume, Licht durch die Schichten, Ausdünnung, Verbiss der Jungen) – davor v0.58 (Nester statt Sperre: Schneiden, Fällen und Ausgraben in jeder Jahreszeit, im Frühling und Sommer fragt ein Nest) – davor v0.57 (einzelne Gehölze fällen und ausgraben, Heu je Wiese) – davor v0.56 (Acker mit Rand, Hof mit Haus, Pflanzung in Reihen oder durchmischt, alles im Bewuchs) – davor v0.55 (Bewuchs: was wo steht, in Schichten je Zelle, gemeinsam für Nahansicht und 3D; Feldbuch zu Fuß) – davor v0.54 (Kanten aus dem Spielen: Mahdkalender, ferne Weiden, Heu vom abgebenden Hof, Rollen der Arten, mehr Wirkungen, Hinweise; Dünger: was sofort verfügbar ist und was über das Bodenleben geht; Fegen; Streifgebiet der Wisente; Wisente als Gäste der Gegend; Pferch und Lägerfluren; Wald lichtet sich unter Verbiss; Giftpflanzen; Wildkräuter übers Jahr; Lassen ist leichter als Tun; der zweite Schnitt; Mitspieler per Brief)
  * Reine Logik, keine Darstellung. Alles hier ließe sich 1:1 nach Python übertragen.
  * Ein Jahr = ein Schritt. Populationen sind statistisch (Bestandsindex), nicht einzelne Tiere.
  */
@@ -239,7 +239,7 @@
   }
   // ---------- Mitspieler: ein Nachbartal spielt jemand anderes, Briefe tragen es hin und her ----------
   // Die Gegend rechnet weiter bei dir. Das Tal des Mitspielers wartet, bis seine Antwort kommt; bis dahin zählt es so, wie es zuletzt war.
-  const KERN = '0.79';                                                     // wie VERSION unten
+  const KERN = '0.80';                                                     // wie VERSION unten
   const fuerBrief = (w, kurz) => { const c = JSON.parse(JSON.stringify(w)); delete c.zoomCache; c.chronicle = (c.chronicle || []).slice(0, kurz ? 1 : 3); delete c.gast; return c; };
   function mitspielerGeben(R, k, player, name) {
     const nb = R.nachbarn[k], D = NACHBARN[k]; name = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 30) || 'Claude';
@@ -3766,6 +3766,47 @@
       stufe: 1, merkmale: 'Schwarze, gallertige Polster auf toten Laubholzästen, glänzend bei Nässe, bei Trockenheit zu einer dünnen Kruste geschrumpft.', doppel: 'Mehrere Drüslinge sehen ähnlich aus. Keiner ist giftig, aber keiner schmeckt.', info: 'Wächst im Winterhalbjahr auf toten Ästen von Eichen, Buchen und Haseln. Auch Hexenbutter genannt.' },
   };
   const ESSBAR = { ja: 'Essbar', gegart: 'Nur gut gegart essbar', nein: 'Nicht essbar, zu zäh', tee: 'Zu zäh zum Essen, aber getrocknet als Tee', giftig: 'Giftig', toedlich: 'Tödlich giftig' };
+  // Pilze an liegenden Stämmen (v0.80). Jeder liegende Stamm hat ein Alter und eine Baumart. Welche Holzpilze an ihm fruchten, hängt davon ab,
+  // wie lange er schon liegt, von der Baumart und von der Feuchte. Die Arten wechseln, während das Holz zerfällt (die Jahre sind grob geschätzt).
+  // Mehrjährige Konsolen siedeln sich einmal an und bleiben, bis der Stamm vergeht oder zu Brennholz gesägt wird, auch an Habitatbäumen.
+  const DAUERPILZ = { zunderschwamm: { wirte: ['buche', 'birke'], ab: 2, bis: 30 }, lackporling: { wirte: ['buche', 'eiche', 'pappel', 'linde'], ab: 4, bis: 40 } };
+  const STAMMPILZ = { spaltblaettling: [0, 6], birkenporling: [0, 5], schmetterlingstramete: [1, 12], austernseitling: [1, 10], samtfussruebling: [1, 10],
+    druesling: [1, 10, ['eiche', 'buche', 'hasel', 'linde']], hallimasch: [3, 30, null], zitterzahn: [8, 50] };
+  const passtWirt = (k, b) => { const w = STAMMPILZ[k] && STAMMPILZ[k].length > 2 ? STAMMPILZ[k][2] : PILZE[k].wirte; return w === null || (!!w && w.includes(b)); };
+  // In welchen Zellen eines Waldes ein Stamm liegt: je mehr Totholz, desto mehr (bis drei), in fester Reihenfolge; wo einer zu Brennholz gesägt wurde, zehn Jahre keiner
+  function stammZellen(world, i) {
+    const t = world.tiles[i]; if (t.t !== 'wald') return [];
+    const pin = t.cellsV === 2 && t.cells ? t.cells : [], tot = t.st && t.st.tot ? clamp(t.st.tot.N / 0.8) : t.dead || 0;
+    return [...Array(CELLS).keys()].filter(k => !(pin[k] && pin[k].stammWeg && world.year - pin[k].stammWeg < 10)).sort((a, b) => hmix(i, a, 31) - hmix(i, b, 31)).slice(0, Math.round(tot * 3));
+  }
+  function stammBaumart(t, i, k, j) { const sh = t.sh || {}, A = Object.keys(sh).filter(a => istBaum(a) && sh[a] > 0.01).sort(), sum = A.reduce((x, a) => x + sh[a], 0);
+    if (!sum) return 'buche'; let x = hmix(i, k, 77, j) * sum; for (const a of A) { x -= sh[a]; if (x <= 0) return a; } return A[A.length - 1]; }
+  const holzFeuchte = (world, i) => { const t = world.tiles[i];   // im Schatten und am Wasser bleibt Holz feuchter
+    return clamp(0.55 + 0.35 * woodCover(t) + (NB[i].some(n => world.tiles[n] && ['bach', 'feucht'].includes(world.tiles[n].t)) || t.pond ? 0.2 : 0), 0, 1.1); };
+  // Einmal im Jahr: neue Stämme bekommen Alter und Baumart, vergangene fallen weg, mehrjährige Konsolen siedeln sich an
+  // vorlaeufig: aus der Nahansicht in einem Jahr, in dem der Jahresschritt die Stämme noch nicht kannte. Dann gilt das nur bis zum Jahresende,
+  // und der Jahresschritt legt die Stämme so an, als hätte niemand hingeschaut.
+  function staemmeFuehren(world, i, vorlaeufig) {
+    const t = world.tiles[i], L = stammZellen(world, i), erst = !t.staemme || (!vorlaeufig && t.staemmeVorl != null);
+    if (!L.length && !t.staemme && !t.dauerPilz) return;
+    const alt = erst ? {} : t.staemme || {}, neu = {};
+    for (const k of L) { const j = alt[k] ? alt[k].j : world.year - (erst ? Math.floor(hmix(i, k, 91) * 12) : 0); neu[k] = alt[k] || { j, b: stammBaumart(t, i, k, j) }; }   // in alten Spielständen liegen die Stämme schon eine Weile
+    const hb = t.cells && t.cellsV === 2 ? t.cells.map((c, k) => c.hb && !neu[k] ? k : -1).filter(k => k >= 0) : [];
+    const D = {}, f = holzFeuchte(world, i);
+    if (!erst) for (const [k, d] of Object.entries(t.dauerPilz || {})) if (neu[k] || hb.includes(+k)) D[k] = d;     // was am vergangenen Stamm saß, vergeht mit ihm
+    const ansiedeln = (k, b, alter, rate) => { if (D[k]) return; const A = Object.keys(DAUERPILZ).filter(p => DAUERPILZ[p].wirte.includes(b) && alter >= DAUERPILZ[p].ab && (erst || alter <= DAUERPILZ[p].bis));
+      if (!A.length) return;
+      const jahre = erst ? Math.max(1, Math.min(alter, 30) - Math.min(...A.map(p => DAUERPILZ[p].ab)) + 1) : 1;   // beim ersten Mal: Stämme, die schon lange liegen, hatten mehrere Jahre Zeit
+      if (hmix(i, k, 93, world.year) < 1 - Math.pow(1 - rate * f, jahre)) D[k] = { p: A[Math.floor(hmix(i, k, 94, world.year) * A.length)], j: world.year }; };
+    for (const k of L) ansiedeln(k, neu[k].b, world.year - neu[k].j, 0.18);
+    for (const k of hb) ansiedeln(k, t.cells[k].hbA || stammBaumart(t, i, k, 0), 10, 0.06);   // ein Habitatbaum wird langsam schwächer
+    if (L.length) t.staemme = neu; else delete t.staemme;
+    if (Object.keys(D).length) t.dauerPilz = D; else delete t.dauerPilz;
+    if (vorlaeufig && t.staemme) t.staemmeVorl = world.year; else delete t.staemmeVorl;
+  }
+  // Was an einem liegenden Stamm zu sehen ist (für die Nahansicht)
+  function stammInfo(world, i, k) { const t = world.tiles[i], s = t.staemme && t.staemme[k], d = t.dauerPilz && t.dauerPilz[k]; if (!s && !d) return null;
+    return { art: s ? s.b : null, name: s ? (PLANTS[s.b] || {}).name || s.b : null, alter: s ? Math.max(0, world.year - s.j) : null, dauer: d ? d.p : null, seit: d ? world.year - d.j : null }; }
   function pilzFit(k, t, i, world) {
     const P = PILZE[k], sh = t.sh || {}, cov = woodCover(t), ph = t.ph || 6.5;
     if (P.rolle === 'Mykorrhiza') { let h = 0; for (const w of P.wirte) h += sh[w] || 0;
@@ -3791,14 +3832,25 @@
   // Im Herbst stehen Pilze in der Nahansicht, nach Wirt, Boden und Regen
   function pilzeSetzen(world, i, cells) {
     const t = world.tiles[i], s = world.season, key = world.year * 4 + s + 1;   // jede Jahreszeit ihre eigenen Pilze
-    if (t.pilzJ === key) return;
-    if (t.pilzJ) cells.forEach(c => { delete c.pilz; delete c.pilzH; });
+    const nachholen = t.pilzJ === key && !t.staemme && t.t === 'wald' && stammZellen(world, i).length > 0;   // ein Spielstand von vor 0.80, mitten in der Jahreszeit
+    if (t.pilzJ === key && !nachholen) return;
+    if (t.pilzJ && !nachholen) cells.forEach(c => { delete c.pilz; delete c.pilzH; });
     t.pilzJ = key;
-    const arten = Object.keys(PILZE).filter(k => (PILZE[k].zeit || [2]).includes(s)); if (!arten.length) return;
     const W = wetter(world), nass = W.regen > 1.1 ? 1.4 : W.regen < 0.85 ? 0.4 : 1, zeitF = s === 2 ? 1 : 0.7;   // der Herbst ist die Pilzzeit
-    let n = 0; const start = (rng(world) * arten.length) | 0;
+    if (!t.staemme && t.t === 'wald' && stammZellen(world, i).length) staemmeFuehren(world, i, true);           // die Stämme liegen schon da: vorläufig bis zum Jahresende
+    for (const [k, d] of Object.entries(t.dauerPilz || {})) if (cells[k]) cells[k].pilz = d.p;          // mehrjährige Konsolen: in jeder Jahreszeit, Jahr für Jahr am selben Stamm
+    if (t.staemme) { const f = holzFeuchte(world, i), L = stammZellen(world, i);
+      for (const k of L) { const st = t.staemme[k]; if (!st || !cells[k] || cells[k].pilz) continue; const alter = world.year - st.j;
+        const A = Object.keys(STAMMPILZ).filter(p => PILZE[p] && (PILZE[p].zeit || [2]).includes(s) && passtWirt(p, st.b) && alter >= STAMMPILZ[p][0] && alter <= STAMMPILZ[p][1]);
+        if (A.length && hmix(i, k, 95, key) < 0.6 * nass * zeitF * f) cells[k].pilz = A[Math.floor(hmix(i, k, 96, key) * A.length)]; } }
+    if (nachholen) return;   // die übrigen Pilze dieser Jahreszeit bleiben, wie sie waren
+    const arten = Object.keys(PILZE).filter(k => !DAUERPILZ[k] && (PILZE[k].zeit || [2]).includes(s)); if (!arten.length) return;
+    // fest je Fläche und Jahreszeit, ohne den Zufall des Tals zu verbrauchen: ob jemand in die Nahansicht schaut, ändert nichts am Tal
+    const stammHier = new Set(t.staemme ? stammZellen(world, i) : []), holzArt = k => !!STAMMPILZ[k] || !!PILZE[k].konsole;
+    let n = 0; const start = Math.floor(hmix(i, key, 81) * arten.length);
     for (let q = 0; q < arten.length && n < 3; q++) { const k = arten[(start + q) % arten.length], p = pilzFit(k, t, i, world) * nass * 0.9 * zeitF;
-      if (p > 0.02 && rng(world) < p) { const c = cells[(rng(world) * cells.length) | 0]; if (!c.pilz) { c.pilz = k; n++; } } }
+      if (p > 0.02 && hmix(i, key, 82, q) < p) { const kk = Math.floor(hmix(i, key, 83, q) * cells.length), c = cells[kk];
+        if (!c.pilz && !(holzArt(k) && stammHier.has(kk))) { c.pilz = k; n++; } } }   // Holzpilze der Fläche wachsen an stehenden Bäumen; was am liegenden Stamm wächst, entscheidet der Stamm
   }
   // ---- Bewuchs: was auf einer Fläche wo steht. Nahansicht und 3D lesen beide hieraus. ----
   // Eine Fläche hat 4 × 4 Zellen (k = Reihe * 4 + Spalte, Reihe 0 im Norden). Jede Zelle hat Schichten:
@@ -3887,8 +3939,7 @@
       alle.forEach(k => { if (k % SEITE === 1 || k % SEITE === 2) Z[k].bo = 'wasser'; });
       Z[alle.filter(k => Z[k].bo === 'wasser').sort((a, b) => feld(i, 9002, b) - feld(i, 9002, a))[0]].bo = 'gumpe'; }
     if (typ === 'hecke' && t.benjes) Z.forEach((z, k) => { if (band(k)) z.bo = 'totholz'; });
-    if (typ === 'wald') { const tot = t.st && t.st.tot ? clamp(t.st.tot.N / 0.8) : t.dead || 0;
-      alle.filter(k => !(pin[k] && pin[k].stammWeg && world.year - pin[k].stammWeg < 10)).sort((a, b) => hmix(i, a, 31) - hmix(i, b, 31)).slice(0, Math.round(tot * 3)).forEach(k => Z[k].bo = 'stamm'); }
+    if (typ === 'wald') stammZellen(world, i).forEach(k => Z[k].bo = 'stamm');
     const w0 = t.wood || 0, forst = typ === 'wald' && (t.forst || nadel);
     // Wie viele Gehölze und wo sie stehen dürfen
     let gruppen = [];
@@ -4410,7 +4461,7 @@
     }
     if (act === 'habitatbaum') { cell.hb = true; t.habitat = Math.min(CELLS, (t.habitat || 0) + 1); msg += `Diese ${p.name} bleibt stehen, bis sie von selbst fällt. Höhlen, Risse und totes Holz in ihrer Krone sind Wohnung für viele.`; }
     if (act === 'stamm_holen') { bioInit(t, i); const To = { t, pool: 'tot' }; let nN = 0; for (const e of ELEMENTS) { const a = fluss(world, To, { lager: 'holz' }, e, amount(world, To, e) * 0.1, 'brennholz'); if (e === 'N') nN = a; }
-      const b2 = Math.max(1, Math.round(nN / CONTENT.holz.N)); world.holz += b2; t.dead = clamp(t.st.tot.N / 0.8); cells[k] = { c: 'laub' }; msg += `Den Stamm zersägt: ${b2 === 1 ? 'ein Bündel' : b2 + ' Bündel'} Brennholz.`; }
+      const b2 = Math.max(1, Math.round(nN / CONTENT.holz.N)); world.holz += b2; t.dead = clamp(t.st.tot.N / 0.8); cells[k] = { c: 'laub' }; if (t.staemme) delete t.staemme[k]; if (t.dauerPilz) delete t.dauerPilz[k]; msg += `Den Stamm zersägt: ${b2 === 1 ? 'ein Bündel' : b2 + ' Bündel'} Brennholz.`; }
     return { ok: true, msg };
   }
 
@@ -5465,6 +5516,7 @@
     });
     events.sort((x, y) => y.mag - x.mag);
 
+    for (let i = 0; i < world.tiles.length; i++) staemmeFuehren(world, i);   // liegende Stämme: Alter, Baumart, mehrjährige Konsolen
     // Wachstum: Wirkung und Achievements
     const ach = [];
     let xp = 0;
@@ -5532,7 +5584,7 @@
   const sideOf = i => { const x = i % W, y = (i / W) | 0, b = bachX(y), g = geoOf(i); return x === b ? 'Talgrund' : g === 'aue' ? 'Talgrund mit Auelehm' : `${x < b ? 'Nordhang' : 'Südhang'} über ${g === 'kalk' ? 'Kalkstein' : 'Sandstein'}, ${x < b ? 'kühl' : 'warm'} und ${g === 'kalk' ? 'trocken' : 'sauer'}`; };
 
   const WIRKUNGEN = { wirkung: 'Erste Wirkung', frosch: 'Froschkonzert', klar: 'Klarer Bach', verbund: 'Verbund', neuntoeter: 'Dornen und Käfer', geflecht: 'Geflecht', insel: 'Insel im Gras', ackerblumen: 'Alte Ackerblumen', hain: 'Lichter Hain', laeger: 'Lägerflur', mager: 'Magere Wiese', teich: 'Klares Wasser', grenze: 'Über die Grenze', heimkehr: 'Heimkehr' };
-  g.TalSim = { schritt, pfade: pfadListe, wegIntern: { wegKosten, wegSuchen, zelleVon, zellOrt, GX, GZ }, wasser: wasserBericht, wasserIntern: { bodenKap, lebWasser, wasserVorrat }, TIER, alter: alterZahl, maikaefer: w => w.mk ? { c: w.mk.c.slice(), flug: w.mk.flug, flugJahr: !!w.mk.fj } : null, setHeu, bewuchs, zellArten, erkannt, hofGebaeude, gartenLage, gartenAn, setAnordnung, WIRKUNGEN, rolleText, MONATE, MONATNAME, ERSTER, monateOf, wisentStatus, wisentHeim, wisentRaum, kostenOf, lassenFrei, zweitOf, ZWEIT, talVon, nbOrt, mitspielerGeben, mitspielerZurueck, briefSchreiben, antwortLesen, gastAusBrief, antwortSchreiben, WERTE, MUT, PRAXIS, hochrechnung, besuchen, zieheWerte, seeZustand, NACHBARN, gegendNeu, nachbarNeu, gegendJahr, nachbarJahr, gegendAbschluss, gegendText, seeText, umlandAlle, mitTal, hangOf, GARTEN, PFLEGE, setBeet, standort, kornReif, saatDa, setPflege, setEigenSaat, KOST, NAEHR, GEWOHNHEIT, KRANK, kobaltF, setMahd, cutsOf, zeitOf, MAHDZEIT, PILZE, ESSBAR, HERDE, woodFit, zOfW, VERSION: KERN, drawWetter, wetterName, wetterKurz, CN, ZUS, unlockZus, RATIO, BIO, ELEMENTS, stockOf, ledger, closeLedger, lager, deutung, GEO, geoOf, texName, pAvail, fungiTarget, ARMS, learn, canLearn, hintTiles, sk, PLANTS, HERBS, SHRUBS, hedgeInfo, zoomCells, zoomEncounters, startWork, cellOptions, cellAction, seeZoom, plantHedge, trustOf, W, H, SEASONS, SPECIES, SP, ACTIONS, LEVELS, kraftMax, createWorld, applyAction, actionState, listen, stepYear, stepSeason, tileName, sideOf, capacities, suitMap };
+  g.TalSim = { schritt, stammInfo,  pfade: pfadListe, wegIntern: { wegKosten, wegSuchen, zelleVon, zellOrt, GX, GZ }, wasser: wasserBericht, wasserIntern: { bodenKap, lebWasser, wasserVorrat }, TIER, alter: alterZahl, maikaefer: w => w.mk ? { c: w.mk.c.slice(), flug: w.mk.flug, flugJahr: !!w.mk.fj } : null, setHeu, bewuchs, zellArten, erkannt, hofGebaeude, gartenLage, gartenAn, setAnordnung, WIRKUNGEN, rolleText, MONATE, MONATNAME, ERSTER, monateOf, wisentStatus, wisentHeim, wisentRaum, kostenOf, lassenFrei, zweitOf, ZWEIT, talVon, nbOrt, mitspielerGeben, mitspielerZurueck, briefSchreiben, antwortLesen, gastAusBrief, antwortSchreiben, WERTE, MUT, PRAXIS, hochrechnung, besuchen, zieheWerte, seeZustand, NACHBARN, gegendNeu, nachbarNeu, gegendJahr, nachbarJahr, gegendAbschluss, gegendText, seeText, umlandAlle, mitTal, hangOf, GARTEN, PFLEGE, setBeet, standort, kornReif, saatDa, setPflege, setEigenSaat, KOST, NAEHR, GEWOHNHEIT, KRANK, kobaltF, setMahd, cutsOf, zeitOf, MAHDZEIT, PILZE, ESSBAR, HERDE, woodFit, zOfW, VERSION: KERN, drawWetter, wetterName, wetterKurz, CN, ZUS, unlockZus, RATIO, BIO, ELEMENTS, stockOf, ledger, closeLedger, lager, deutung, GEO, geoOf, texName, pAvail, fungiTarget, ARMS, learn, canLearn, hintTiles, sk, PLANTS, HERBS, SHRUBS, hedgeInfo, zoomCells, zoomEncounters, startWork, cellOptions, cellAction, seeZoom, plantHedge, trustOf, W, H, SEASONS, SPECIES, SP, ACTIONS, LEVELS, kraftMax, createWorld, applyAction, actionState, listen, stepYear, stepSeason, tileName, sideOf, capacities, suitMap };
   // Wer von außen ruft, ruft für ein bestimmtes Tal: dessen Gestein gilt für den Aufruf
   for (const k in g.TalSim) { const f = g.TalSim[k]; if (typeof f === 'function' && !['mitTal', 'gegendJahr', 'nachbarNeu', 'gegendNeu', 'umlandAlle', 'nachbarJahr', 'gegendAbschluss', 'gegendText', 'seeText', 'hochrechnung', 'besuchen'].includes(k)) g.TalSim[k] = function (a) { if (a && a.tiles) mitTal(a); return f.apply(this, arguments); }; }
 })(typeof window !== 'undefined' ? window : globalThis);

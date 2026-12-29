@@ -103,7 +103,7 @@ export function machPilze(env) {
         const P = S.PILZE[c.pilz], r = rng(hash(i * 31 + k, w.year * 7, 913)), x0 = tx + (k % seite) * cs, z0 = tz + Math.floor(k / seite) * cs, cx = x0 + cs * (0.5 + (r() - 0.5) * 0.6), cz = z0 + cs * (0.5 + (r() - 0.5) * 0.6);
         const inZelle = (x, z, m = 1) => x > x0 - m && x < x0 + cs + m && z > z0 - m && z < z0 + cs + m;
         const quelle = P.strauch ? straeucher : baeume, passend = P.wirte ? quelle.filter(b => P.wirte.includes(b.id)) : quelle, nah = (L, x, z) => L.slice().sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z))[0];
-        const wirt = nah(passend.filter(b => inZelle(b.x, b.z)), cx, cz), stamm = nah(holzAlle.filter(o => inZelle(o.x, o.z, 0.5)), cx, cz);
+        const wirt = nah(passend.filter(b => inZelle(b.x, b.z)), cx, cz), hier = holzAlle.find(o => o.k === k), stamm = hier || nah(holzAlle.filter(o => inZelle(o.x, o.z, 0.5)), cx, cz);   // liegt in dieser Zelle ein Stamm, wächst ein Holzpilz an ihm
         const amStamm = (b, n) => { const a0 = r() * 6.283, dick = P.strauch ? 0.05 : 0.07 + b.hoch * 0.012;   // eine Gruppe Konsolen übereinander am Stamm
           for (let j = 0; j < n; j++) { const a = a0 + (r() - 0.5) * 0.9, y = b.y + (P.strauch ? 0.3 + r() * 0.6 : 0.4 + j * 0.16 + r() * 0.5);
             L.push({ art: c.pilz, i, k, x: b.x + Math.cos(a) * dick, y, z: b.z + Math.sin(a) * dick, yaw: -a, gr: (0.9 + r() * 0.4) * (j ? 0.8 : 1), h: 0.1 }); } };
@@ -111,14 +111,15 @@ export function machPilze(env) {
           for (let j = 0; j < n; j++) { const u = clamp(u0 + (r() - 0.5) * o.len * 0.4, -o.len * 0.45, o.len * 0.45), sx = o.x + Math.cos(o.rot) * u, sz = o.z - Math.sin(o.rot) * u, a = -o.rot + (r() < 0.5 ? Math.PI / 2 : -Math.PI / 2);
             if (seitlich) L.push({ art: c.pilz, i, k, x: sx + Math.cos(a) * o.dick * 0.95, y: o.y + (r() - 0.3) * o.dick * 0.6, z: sz + Math.sin(a) * o.dick * 0.95, yaw: -a, gr: (0.8 + r() * 0.3) * (j ? 0.85 : 1), h: 0.1 });
             else L.push({ art: c.pilz, i, k, x: sx + Math.cos(a) * o.dick * 0.5, y: o.y + o.dick * 0.6, z: sz + Math.sin(a) * o.dick * 0.5, yaw: r() * 6.283, gr: (0.75 + r() * 0.4) * (j ? 0.85 : 1), h: geo(c.pilz).boundingBox.max.y }); } };
-        if (P.konsole) {   // an einem Stamm: zuerst ein Wirt in der Zelle, dann ein liegender Stamm in der Zelle, dann ein Wirt in der Nähe
+        if (P.konsole) {   // an einem Stamm: zuerst der liegende Stamm dieser Zelle, dann ein Wirt in der Zelle, dann ein liegender Stamm in der Nähe, dann ein Wirt in der Nähe
+          if (hier && !P.strauch) return amHolz(hier, 3 + Math.floor(r() * 5), true);
           if (wirt) return amStamm(wirt, 2 + Math.floor(r() * 3));
           if (stamm && !P.strauch) return amHolz(stamm, 3 + Math.floor(r() * 5), true);
           const fern = nah(passend, cx, cz); if (fern && Math.hypot(fern.x - cx, fern.z - cz) < 6) return amStamm(fern, 2 + Math.floor(r() * 3));
           if (env.frei && !env.frei(cx, cz)) return;   // sonst auf einem toten Ast am Boden
           L.push({ art: c.pilz, i, k, x: cx, y: env.hoehe(cx, cz) + 0.05, z: cz, yaw: r() * 6.283, gr: 0.8 + r() * 0.3, h: 0.1 }); return;
         }
-        if ((P.rolle === 'Parasit' || P.rolle === 'Zersetzer') && !wirt && stamm && (P.wirte || c.pilz === 'hallimasch')) return amHolz(stamm, 3 + Math.floor(r() * 4), false);   // Holzbewohner ohne Wirt in der Zelle: auf dem liegenden Stamm
+        if (['hallimasch', 'samtfussruebling', 'zitterzahn', 'druesling'].includes(c.pilz) && (hier || (!wirt && stamm))) return amHolz(hier || stamm, 3 + Math.floor(r() * 4), false);   // Holzbewohner ohne Konsole: oben auf dem liegenden Stamm   // Holzbewohner ohne Wirt in der Zelle: auf dem liegenden Stamm
         let bx = cx, bz = cz;
         if (wirt && (P.rolle === 'Mykorrhiza' || P.rolle === 'Parasit' || P.amFuss)) { const a = r() * 6.283, d = P.rolle === 'Parasit' || P.amFuss ? 0.35 + r() * 0.2 : 0.8 + r() * 1.4; bx = clamp(wirt.x + Math.cos(a) * d, x0 + 0.3, x0 + cs - 0.3); bz = clamp(wirt.z + Math.sin(a) * d, z0 + 0.3, z0 + cs - 0.3); }
         const n = P.rolle === 'Parasit' ? 2 + Math.floor(r() * 3) : 1 + Math.floor(r() * 4);
