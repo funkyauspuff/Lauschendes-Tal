@@ -1,4 +1,4 @@
-/* Lauschendes Tal – Simulationskern v0.81 (Moose am Boden und an Stämmen, Bart- und Gelbflechten; Ammoniak je Fläche; davor v0.80 jeder liegende Stamm trägt eigene Holzpilze nach Alter, Baumart und Feuchte; mehrjährige Konsolen bleiben am Stamm; davor v0.79 Risse nennen, wer es war; die Hochrechnung fragt, ob ein Tal wie deins einer Art passt, nicht ob sie gerade da ist; davor v0.78 Wolf als Habitatgeneralist: Beute und ruhige Rückzugsorte statt nur Wald; davor v0.77 Kuckuck lebt von Raupen, Heuschrecken und Käfern; davor v0.76 eine ganze Herde oder alle Hühner auf einmal abgeben; davor v0.75 Rothirsch als Tier halboffener Landschaften: Einstand in Wald, Dickicht und Hecke, Äsung auf Wiesen am Waldrand; Mäusebussard brütet auch tiefer im Wald; davor v0.74 „Nicht mehr mähen“ zählt als Lassen wie „Acker aufgeben“; davor v0.73 Winterpilze: Austernseitling, Judasohr, Samtfußrübling, Zitterzahn, Schmetterlingstramete und Porlinge, Pilze in jeder Jahreszeit; davor v0.72 essbare Kräuter: Rohrkolben, Schilf, Wiesenknopf, Sauerampfer, Wilde Möhre und andere; davor v0.71 Fuchs und Mäusebussard leben auch ohne Feldmäuse, der Fuchs auch im geschlossenen Wald; davor v0.70 Wege: Trampelpfade und Wildwechsel aus dem Gehen von Mensch und Tier; davor v0.69 Erlen und Weiden am Bach fällen, sie schlagen wieder aus; davor v0.68 Bach mit Zellen, Ufern und Gumpen, Angeln in der Gumpe, Insekten trinken vom Blattwasser; davor v0.67 Wasserkreislauf mit Bilanz: Regen, Blätter, Boden, Pflanzen, Grundwasser, Quellen, Bach, Teichpegel, Tiere; davor v0.66 der Fuchs wird häufiger; davor v0.65 weitere Räuber: Luchs, Baummarder, Wildkatze, Dachs, Habicht, Sperber, Rotmilan, Waldkauz; davor v0.64 Flugjahr der Maikäfer ausdrücklich; davor v0.63 Altersklassen der Wirbeltiere; Maikäfer mit Engerling-Jahrgängen und Flugjahren, Feldgrille, Grünes Heupferd; davor v0.62 Ufer- und Wasserpflanzen: Röhricht, Seerose, Wasserlinse, Laichkraut, Hornblatt, Bachbunge, Brunnenkresse; davor v0.61 Schatten am Waldrand, Licht für Hecke und Hof, Hirschkäfer an warmen Rändern mit alten Eichen) – davor v0.60 (Artgruppen in den Kohorten, Licht für Kräuter und Sträucher, Ränder) – davor v0.59 (Kohorten: alte und junge Bäume, Licht durch die Schichten, Ausdünnung, Verbiss der Jungen) – davor v0.58 (Nester statt Sperre: Schneiden, Fällen und Ausgraben in jeder Jahreszeit, im Frühling und Sommer fragt ein Nest) – davor v0.57 (einzelne Gehölze fällen und ausgraben, Heu je Wiese) – davor v0.56 (Acker mit Rand, Hof mit Haus, Pflanzung in Reihen oder durchmischt, alles im Bewuchs) – davor v0.55 (Bewuchs: was wo steht, in Schichten je Zelle, gemeinsam für Nahansicht und 3D; Feldbuch zu Fuß) – davor v0.54 (Kanten aus dem Spielen: Mahdkalender, ferne Weiden, Heu vom abgebenden Hof, Rollen der Arten, mehr Wirkungen, Hinweise; Dünger: was sofort verfügbar ist und was über das Bodenleben geht; Fegen; Streifgebiet der Wisente; Wisente als Gäste der Gegend; Pferch und Lägerfluren; Wald lichtet sich unter Verbiss; Giftpflanzen; Wildkräuter übers Jahr; Lassen ist leichter als Tun; der zweite Schnitt; Mitspieler per Brief)
+/* Lauschendes Tal – Simulationskern v0.82 (Springschwänze und Hornmilben, Flechtenbären, Zaunkönig; bemoostes Holz als Keimbett, Moospolster halten Wasser; davor v0.81 Moose am Boden und an Stämmen, Bart- und Gelbflechten; Ammoniak je Fläche; davor v0.80 jeder liegende Stamm trägt eigene Holzpilze nach Alter, Baumart und Feuchte; mehrjährige Konsolen bleiben am Stamm; davor v0.79 Risse nennen, wer es war; die Hochrechnung fragt, ob ein Tal wie deins einer Art passt, nicht ob sie gerade da ist; davor v0.78 Wolf als Habitatgeneralist: Beute und ruhige Rückzugsorte statt nur Wald; davor v0.77 Kuckuck lebt von Raupen, Heuschrecken und Käfern; davor v0.76 eine ganze Herde oder alle Hühner auf einmal abgeben; davor v0.75 Rothirsch als Tier halboffener Landschaften: Einstand in Wald, Dickicht und Hecke, Äsung auf Wiesen am Waldrand; Mäusebussard brütet auch tiefer im Wald; davor v0.74 „Nicht mehr mähen“ zählt als Lassen wie „Acker aufgeben“; davor v0.73 Winterpilze: Austernseitling, Judasohr, Samtfußrübling, Zitterzahn, Schmetterlingstramete und Porlinge, Pilze in jeder Jahreszeit; davor v0.72 essbare Kräuter: Rohrkolben, Schilf, Wiesenknopf, Sauerampfer, Wilde Möhre und andere; davor v0.71 Fuchs und Mäusebussard leben auch ohne Feldmäuse, der Fuchs auch im geschlossenen Wald; davor v0.70 Wege: Trampelpfade und Wildwechsel aus dem Gehen von Mensch und Tier; davor v0.69 Erlen und Weiden am Bach fällen, sie schlagen wieder aus; davor v0.68 Bach mit Zellen, Ufern und Gumpen, Angeln in der Gumpe, Insekten trinken vom Blattwasser; davor v0.67 Wasserkreislauf mit Bilanz: Regen, Blätter, Boden, Pflanzen, Grundwasser, Quellen, Bach, Teichpegel, Tiere; davor v0.66 der Fuchs wird häufiger; davor v0.65 weitere Räuber: Luchs, Baummarder, Wildkatze, Dachs, Habicht, Sperber, Rotmilan, Waldkauz; davor v0.64 Flugjahr der Maikäfer ausdrücklich; davor v0.63 Altersklassen der Wirbeltiere; Maikäfer mit Engerling-Jahrgängen und Flugjahren, Feldgrille, Grünes Heupferd; davor v0.62 Ufer- und Wasserpflanzen: Röhricht, Seerose, Wasserlinse, Laichkraut, Hornblatt, Bachbunge, Brunnenkresse; davor v0.61 Schatten am Waldrand, Licht für Hecke und Hof, Hirschkäfer an warmen Rändern mit alten Eichen) – davor v0.60 (Artgruppen in den Kohorten, Licht für Kräuter und Sträucher, Ränder) – davor v0.59 (Kohorten: alte und junge Bäume, Licht durch die Schichten, Ausdünnung, Verbiss der Jungen) – davor v0.58 (Nester statt Sperre: Schneiden, Fällen und Ausgraben in jeder Jahreszeit, im Frühling und Sommer fragt ein Nest) – davor v0.57 (einzelne Gehölze fällen und ausgraben, Heu je Wiese) – davor v0.56 (Acker mit Rand, Hof mit Haus, Pflanzung in Reihen oder durchmischt, alles im Bewuchs) – davor v0.55 (Bewuchs: was wo steht, in Schichten je Zelle, gemeinsam für Nahansicht und 3D; Feldbuch zu Fuß) – davor v0.54 (Kanten aus dem Spielen: Mahdkalender, ferne Weiden, Heu vom abgebenden Hof, Rollen der Arten, mehr Wirkungen, Hinweise; Dünger: was sofort verfügbar ist und was über das Bodenleben geht; Fegen; Streifgebiet der Wisente; Wisente als Gäste der Gegend; Pferch und Lägerfluren; Wald lichtet sich unter Verbiss; Giftpflanzen; Wildkräuter übers Jahr; Lassen ist leichter als Tun; der zweite Schnitt; Mitspieler per Brief)
  * Reine Logik, keine Darstellung. Alles hier ließe sich 1:1 nach Python übertragen.
  * Ein Jahr = ein Schritt. Populationen sind statistisch (Bestandsindex), nicht einzelne Tiere.
  */
@@ -239,7 +239,7 @@
   }
   // ---------- Mitspieler: ein Nachbartal spielt jemand anderes, Briefe tragen es hin und her ----------
   // Die Gegend rechnet weiter bei dir. Das Tal des Mitspielers wartet, bis seine Antwort kommt; bis dahin zählt es so, wie es zuletzt war.
-  const KERN = '0.81';                                                     // wie VERSION unten
+  const KERN = '0.82';                                                     // wie VERSION unten
   const fuerBrief = (w, kurz) => { const c = JSON.parse(JSON.stringify(w)); delete c.zoomCache; c.chronicle = (c.chronicle || []).slice(0, kurz ? 1 : 3); delete c.gast; return c; };
   function mitspielerGeben(R, k, player, name) {
     const nb = R.nachbarn[k], D = NACHBARN[k]; name = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 30) || 'Claude';
@@ -1164,7 +1164,7 @@
   const W_ET = { wald: 1, hecke: 1, brache: 1, wiese: 1, feucht: 1.1, acker: 0.95, hof: 0.7 };    // wie viel die Pflanzen im Sommer abgeben könnten
   const W_AB = { acker: 0.12, hof: 0.3, wiese: 0.03, brache: 0.02, feucht: 0.02, hecke: 0.01, wald: 0.01 };   // was auf der Oberfläche abfließt
   const cOf = (t, p) => (t.st && t.st[p] && t.st[p].C) || 0;
-  const bodenKap = (t, i) => { const g = GEO[geoOf(i)]; return Math.max(40, 120 + 150 * g.ton - 60 * g.sand + 0.6 * cOf(t, 'hum') + (t.t === 'wald' ? 60 : t.t === 'hecke' ? 35 : 0) - (geoOf(i) === 'kalk' ? 30 : 0)); };   // tiefe Wurzeln reichen weiter
+  const bodenKap = (t, i) => { const g = GEO[geoOf(i)]; return Math.max(40, 120 + 150 * g.ton - 60 * g.sand + 0.6 * cOf(t, 'hum') + (t.t === 'wald' ? 60 : t.t === 'hecke' ? 35 : 0) - (geoOf(i) === 'kalk' ? 30 : 0)) + 10 * (t.moos || 0); };   // v0.82: Moospolster halten Wasser   // tiefe Wurzeln reichen weiter
   const lebWasser = t => 0.087 * cOf(t, 'holz') + 0.5 * cOf(t, 'leb');   // Wasser in Holz, Blättern und Wurzeln
   const teichWasser = t => t.pond && t.teich ? (t.teich.fuell == null ? 1 : t.teich.fuell) * 1000 * TEICH_A : 0;
   function wasserVorrat(world) { const WS = world.wasser || {}; return world.tiles.reduce((a, t) => a + (t.bw || 0) + (t.lw || 0) + teichWasser(t), 0) + (WS.gw || 0) + (WS.tiere || 0); }
@@ -1312,7 +1312,8 @@
     hummel: { mN: 1.5e-4, body: 'insekt', eat: 6, a: 0.8, m: 0.9, food: ['bluete'], lvl: 1, move: 'nest' },
     schwebfliege: { mN: 1.2e-4, body: 'insekt', eat: 10, a: 0.8, m: 2, food: ['bluete'], lvl: 1, move: 'weit' },
     muecke: { mN: 1e-4, body: 'insekt', eat: 6, a: 0.5, m: 2.5, food: ['bach'], lvl: 1, move: 'ufer' },
-    laufkaefer: { mN: 1e-4, body: 'insekt', eat: 6, a: 0.8, m: 1.2, food: ['schnecke', 'regenwurm', 'blattlaus'], lvl: 2, move: 'lokal' },
+    laufkaefer: { mN: 1e-4, body: 'insekt', eat: 6, a: 0.8, m: 1.2, food: ['schnecke', 'regenwurm', 'blattlaus', 'springschwanz'], lvl: 2, move: 'lokal' },
+    springschwanz: { mN: 1.5e-5, body: 'insekt', eat: 6, a: 0.3, m: 1.5, food: ['streu'], lvl: 1, move: 'lokal' },   // v0.82: Springschwänze und Hornmilben in Moos und Streu
     marienkaefer: { mN: 1.4e-4, body: 'insekt', eat: 8, a: 0.8, m: 0.9, food: ['blattlaus'], lvl: 2, move: 'nachbar' },
     kreuzspinne: { mN: 1.6e-4, body: 'insekt', eat: 6, a: 0.8, m: 0.9, food: ['muecke', 'schwebfliege', 'wildbiene', 'blattlaus'], lvl: 2, move: 'lokal' },
     // Ameisen leben vom Honigtau der Läuse (also vom Saft der Pflanzen), von Samen und Resten
@@ -1322,6 +1323,7 @@
     feldlerche: { mN: 1e-5, body: 'wirbel', eat: 20, a: 0.7, m: 0.4, food: ['laufkaefer', 'blattlaus', 'kraut'], lvl: 3, move: 'lokal' },
     neuntoeter: { mN: 1e-5, body: 'wirbel', eat: 20, a: 0.8, m: 0.4, food: ['feldgrille', 'heupferd', 'laufkaefer', 'hummel', 'wildbiene', 'feldmaus'], lvl: 3, move: 'warte' },
     rotkehlchen: { mN: 1e-5, body: 'wirbel', eat: 20, a: 0.8, m: 0.4, food: ['regenwurm', 'laufkaefer', 'ameise'], lvl: 3, move: 'warte' },
+    zaunkoenig: { mN: 5e-6, body: 'wirbel', eat: 20, a: 0.8, m: 0.45, food: ['springschwanz', 'laufkaefer', 'blattlaus', 'kreuzspinne'], lvl: 3, move: 'warte' },   // v0.82
     turmfalke: { mN: 3e-5, body: 'wirbel', eat: 15, a: 0.8, m: 0.3, food: ['feldgrille', 'heupferd', 'feldmaus'], lvl: 3, move: 'horst' },
     amsel: { mN: 1.2e-5, body: 'wirbel', eat: 20, a: 0.7, m: 0.5, food: ['regenwurm', 'laufkaefer', 'schnecke', 'frucht'], lvl: 3, move: 'warte' },
     eichelhaeher: { mN: 7e-5, body: 'wirbel', eat: 15, a: 0.7, m: 0.35, food: ['laufkaefer', 'frucht'], lvl: 3, move: 'warte' },
@@ -1380,12 +1382,12 @@
     wildkatze: { mN: 4.5e-4, body: 'wirbel', eat: 12, a: 0.8, m: 0.25, food: ['feldmaus', 'feldhase', 'amsel', 'grasfrosch', 'eichhoernchen'], lvl: 4, move: 'warte' },
     dachs: { mN: 1.2e-3, body: 'wirbel', eat: 10, a: 0.6, m: 0.2, food: ['regenwurm', 'maikaefer', 'feldmaus', 'laufkaefer', 'frucht', 'kraut'], lvl: 3, pilz: 0.05, move: 'nachbar' },
     habicht: { mN: 1e-4, body: 'wirbel', eat: 12, a: 0.8, m: 0.2, food: ['ringeltaube', 'eichelhaeher', 'rabenkraehe', 'elster', 'amsel', 'star', 'singdrossel', 'eichhoernchen', 'feldhase'], lvl: 5, move: 'horst' },
-    sperber: { mN: 2e-5, body: 'wirbel', eat: 15, a: 0.8, m: 0.3, food: ['haussperling', 'buchfink', 'amsel', 'feldlerche', 'rotkehlchen', 'moenchsgrasmuecke', 'star', 'singdrossel'], lvl: 4, move: 'warte' },
+    sperber: { mN: 2e-5, body: 'wirbel', eat: 15, a: 0.8, m: 0.3, food: ['haussperling', 'buchfink', 'amsel', 'feldlerche', 'rotkehlchen', 'zaunkoenig', 'moenchsgrasmuecke', 'star', 'singdrossel'], lvl: 4, move: 'warte' },
     rotmilan: { mN: 1e-4, body: 'wirbel', eat: 12, a: 0.8, m: 0.2, food: ['feldmaus', 'regenwurm', 'grasfrosch', 'reh', 'maikaefer', 'laufkaefer', 'feldhase'], lvl: 4, move: 'horst' },
     waldkauz: { mN: 5e-5, body: 'wirbel', eat: 15, a: 0.8, m: 0.25, food: ['feldmaus', 'amsel', 'buchfink', 'grasfrosch', 'laufkaefer', 'maikaefer', 'regenwurm'], lvl: 4, move: 'horst' },
   };
-  const TIERGRUPPEN = [['Regenwürmer und Schnecken', ['regenwurm', 'schnecke']], ['Insekten und Spinnen', ['blattlaus', 'wildbiene', 'hummel', 'schwebfliege', 'laufkaefer', 'marienkaefer', 'kreuzspinne', 'ameise', 'feldgrille', 'heupferd', 'maikaefer']], ['Mücken und Libellen', ['muecke', 'libelle']], ['Mäuse', ['feldmaus']], ['Rehe, Hirsche, Wisente und Wildschweine', ['reh', 'rothirsch', 'wisent', 'wildschwein']], ['Igel, Maulwürfe und Eichhörnchen', ['igel', 'maulwurf', 'eichhoernchen']], ['Füchse, Marder, Katzen, Dachse, Luchse und Wölfe', ['fuchs', 'steinmarder', 'baummarder', 'wildkatze', 'dachs', 'luchs', 'wolf']], ['Hühner', ['huhn']], ['Ziegen, Schafe und Gänse', ['ziege', 'schaf', 'gans']], ['Schweine und Kühe', ['schwein', 'kuh']], ['Frösche, Schlangen und Fische', ['grasfrosch', 'ringelnatter', 'bachforelle', 'rotfeder', 'schleie', 'hecht']], ['Feldhasen', ['feldhase']],
-    ['Singvögel und Tauben', ['feldlerche', 'neuntoeter', 'rotkehlchen', 'amsel', 'haussperling', 'hausrotschwanz', 'mauersegler', 'star', 'moenchsgrasmuecke', 'singdrossel', 'buchfink', 'kuckuck', 'ringeltaube']],
+  const TIERGRUPPEN = [['Regenwürmer und Schnecken', ['regenwurm', 'schnecke']], ['Springschwänze und Milben', ['springschwanz']], ['Insekten und Spinnen', ['blattlaus', 'wildbiene', 'hummel', 'schwebfliege', 'laufkaefer', 'marienkaefer', 'kreuzspinne', 'ameise', 'feldgrille', 'heupferd', 'maikaefer']], ['Mücken und Libellen', ['muecke', 'libelle']], ['Mäuse', ['feldmaus']], ['Rehe, Hirsche, Wisente und Wildschweine', ['reh', 'rothirsch', 'wisent', 'wildschwein']], ['Igel, Maulwürfe und Eichhörnchen', ['igel', 'maulwurf', 'eichhoernchen']], ['Füchse, Marder, Katzen, Dachse, Luchse und Wölfe', ['fuchs', 'steinmarder', 'baummarder', 'wildkatze', 'dachs', 'luchs', 'wolf']], ['Hühner', ['huhn']], ['Ziegen, Schafe und Gänse', ['ziege', 'schaf', 'gans']], ['Schweine und Kühe', ['schwein', 'kuh']], ['Frösche, Schlangen und Fische', ['grasfrosch', 'ringelnatter', 'bachforelle', 'rotfeder', 'schleie', 'hecht']], ['Feldhasen', ['feldhase']],
+    ['Singvögel und Tauben', ['feldlerche', 'neuntoeter', 'rotkehlchen', 'zaunkoenig', 'amsel', 'haussperling', 'hausrotschwanz', 'mauersegler', 'star', 'moenchsgrasmuecke', 'singdrossel', 'buchfink', 'kuckuck', 'ringeltaube']],
     ['Rabenvögel', ['eichelhaeher', 'rabenkraehe', 'elster', 'dohle']], ['Wasservögel', ['stockente', 'graugans', 'graureiher', 'storch', 'lachmoewe']], ['Greifvögel und Eulen', ['turmfalke', 'maeusebussard', 'baumfalke', 'uhu', 'habicht', 'sperber', 'rotmilan', 'waldkauz']]];
   // Tod und Verderben: Wird eine Art sehr dicht, springen Parasiten, Pilze und Krankheiten leicht von einem zum nächsten.
   // [wie stark der Einbruch ist, was geschieht]
@@ -2012,6 +2014,7 @@
     const aktT = K.reduce((a, c) => a + Math.min(1, c.n * c.ca), 0), biss = clamp(t.koBiss || 0);
     let neu = 0;
     if (t.t === 'wald') neu = t.licht > 0.02 ? 60 * clamp(t.licht / 0.3) * clamp(t.regen != null ? t.regen : 1) * clamp(af * 2) : 0;
+    if (t.t === 'wald' && neu > 0) neu *= keimbett(world, i);   // v0.82: auf bemoostem, morschem Holz keimen junge Bäume leichter
     else if (t.t === 'brache' || t.t === 'hecke') neu = Math.min(400, Math.max(0, ziel - aktT) / koKrone(2e-4) * (1 - 0.7 * biss));
     let bNeu = 0;
     if (neu > 0.5 && af > 0) { const G = koGruppen(t), Lg = t.licht, est = { p: clamp((Lg - 0.15) / 0.35), m: clamp((Lg - 0.04) / 0.2), s: clamp(Lg / 0.02) * (Lg > 0.8 ? 0.7 : 1) };
@@ -2539,10 +2542,10 @@
       info: 'Legt seine Eier in die Nester anderer Vögel, hier bei Rotkehlchen, Hausrotschwanz und Grasmücken. Lebt vor allem von Schmetterlingsraupen, auch von behaarten und giftigen, die andere Vögel meiden, wie denen des Blutbärs. Dazu frisst er Heuschrecken und Käfer. Kommt erst im April aus Afrika zurück.',
       suit: (t, c) => (t.t === 'hecke' || t.t === 'brache' || (t.t === 'wald' && c.open >= 1)) ? 0.5 : t.t === 'feucht' ? 0.5 : 0,
       // v0.77: Futter aus Raupen (die Falter des Tals stehen für ihre Raupen), Heuschrecken und Käfern, nicht mehr nur aus Laufkäfern
-      kmod: (w) => { const P = w.pops, raupen = (P.blutbaer || 0) + (P.aurorafalter || 0) + (P.scheckenfalter || 0) + (P.ameisenblaeuling || 0),
+      kmod: (w) => { const P = w.pops, raupen = (P.blutbaer || 0) + (P.aurorafalter || 0) + (P.scheckenfalter || 0) + (P.ameisenblaeuling || 0) + (P.flechtenbaer || 0),   // v0.82: auch die behaarten Raupen der Flechtenbären
         schrecken = (P.heupferd || 0) + (P.feldgrille || 0) + (P.sumpfschrecke || 0), kaefer = (P.laufkaefer || 0) + (w.mk ? w.mk.flug || 0 : 0);
         const futter = clamp(0.4 * clamp(raupen / 60) + 0.3 * clamp(schrecken / 600) + 0.3 * clamp(kaefer / 600));
-        return clamp(((P.rotkehlchen || 0) + (P.hausrotschwanz || 0) + (P.moenchsgrasmuecke || 0)) / 30) * futter; },
+        return clamp(((P.rotkehlchen || 0) + (P.hausrotschwanz || 0) + (P.moenchsgrasmuecke || 0) + (P.zaunkoenig || 0)) / 30) * futter; },
       gain: 'Genug kleine Vögel, die ihm fremde Eier ausbrüten, und große Insekten: Raupen, Heuschrecken, Käfer.', loss: 'Zu wenig Wirtsvögel oder zu wenig große Insekten.' }),
     // ---------- Vögel am Wasser ----------
     S({ id: 'stockente', name: 'Stockente', group: 'Vogel', cap: 1.5, r: 0.5, mobile: true,
@@ -2965,6 +2968,29 @@
         return clamp(rinde * (0.1 + 0.9 * satt)); },
       gain: 'Sonnige Rinde und Stickstoff aus der Luft.',
       loss: 'Kein Baum, keine Mauer in der Sonne.' }),
+    // ---- Wer mit Moosen und Flechten lebt (v0.82) ----
+    S({ id: 'springschwanz', name: 'Springschwänze und Hornmilben', group: 'Bodentier', cap: 40, r: 0.8, ueberall: true,
+      unknown: 'Im Moos und in der feuchten Streu springt etwas Winziges davon, kaum größer als ein Staubkorn.',
+      known: 'Springschwänze und Hornmilben, zu Zehntausenden auf einem Quadratmeter Moos und Streu.',
+      info: 'Springschwänze sind winzige flügellose Insekten mit einer Sprunggabel am Hinterleib, Hornmilben sind winzige Spinnentiere. Beide fressen abgestorbene Pflanzenreste, Pilzfäden und Algen und helfen, daraus Humus zu machen. In Moospolstern finden sie Feuchte und Schutz, in moosreichen Wäldern leben viel mehr Bodentiere. Laufkäfer jagen sie, manche haben sich ganz auf Springschwänze spezialisiert, und der Zaunkönig liest sie auf.',
+      suit: (t, c, w) => { const f = luftFeuchte(t, c), streu = t.t === 'wald' ? 1 : t.t === 'hecke' ? 0.8 : t.t === 'brache' ? 0.6 : t.t === 'feucht' ? 0.7 : t.t === 'wiese' ? 0.35 : t.t === 'acker' ? 0.1 : 0;
+        const moos = Math.max(SP.bodenmoos.suit(t, c, w), 0.6 * SP.baummoos.suit(t, c, w)) * ((w.pops.bodenmoos || 0) + (w.pops.baummoos || 0) >= 1 ? 1 : 0);
+        return clamp(streu * (0.35 + 0.35 * f + 0.6 * moos)); },
+      gain: 'Feuchte Streu und Moospolster.', loss: 'Zu trocken, zu wenig Streu und Moos.' }),
+    S({ id: 'flechtenbaer', name: 'Flechtenbären', group: 'Insekt', cap: 6, r: 0.6, ueberall: true,
+      unknown: 'In der Dämmerung flattert ein schmaler, gelblich grauer Falter. An der Rinde fressen kleine behaarte Raupen an den Flechten.',
+      known: 'Flechtenbären, kleine Nachtfalter. Ihre behaarten Raupen fressen Flechten und Algen auf der Rinde.', winter: 'Unter der Rinde überwintern kleine Raupen.',
+      info: 'Eine ganze Gruppe der Bärenspinner hat sich auf Flechten spezialisiert: Ihre Raupen fressen Flechten und die Algen auf Rinde und Steinen. Wie viele Flechtenbären fliegen, hängt davon ab, wie gut es den Flechten einer Gegend geht. Fledermäuse jagen die Falter in der Nacht, der Kuckuck frisst auch behaarte Raupen, die andere Vögel meiden.',
+      suit: (t, c, w) => { const P = w.pops; return clamp(((P.bartflechte || 0) >= 1 ? SP.bartflechte.suit(t, c, w) : 0) + 0.7 * ((P.gelbflechte || 0) >= 1 ? SP.gelbflechte.suit(t, c, w) : 0) + 0.3 * ((P.baummoos || 0) >= 1 ? SP.baummoos.suit(t, c, w) : 0)); },   // Flechten und Algen auf der Rinde
+      gain: 'Flechten auf Rinde und Ästen.', loss: 'Zu wenig Flechten.' }),
+    S({ id: 'zaunkoenig', name: 'Zaunkönig', group: 'Vogel', cap: 1.5, r: 0.45, mobile: true, ueberall: true,
+      unknown: 'Aus dem Unterholz ein erstaunlich lautes, schmetterndes Lied mit einem schnurrenden Triller in der Mitte.',
+      known: 'Der Zaunkönig, ein winziger brauner Vogel mit steil aufgestelltem Schwanz, singt aus dem Wurzelwerk.',
+      info: 'Einer der kleinsten Vögel Europas, aber einer der lautesten. Er sucht in Wurzeln, liegendem Holz, Reisig und Gebüsch nach Insekten und Spinnen, gern am Bach. Das Männchen baut mehrere kugelige Nester, meist ganz aus Moos, das Weibchen wählt eines aus. Auch der Kuckuck legt manchmal ein Ei zu ihm.',
+      suit: (t, c, w) => { const P = w.pops, moos = Math.max((P.baummoos || 0) >= 1 ? SP.baummoos.suit(t, c, w) : 0, (P.bodenmoos || 0) >= 1 ? SP.bodenmoos.suit(t, c, w) : 0);
+        const deckung = t.t === 'wald' ? 0.7 + 0.3 * clamp((t.dead || 0) * 2) : t.t === 'hecke' ? (t.benjes ? 1 : 0.8) : t.t === 'brache' && (t.wood || 0) > 0.3 ? 0.6 : t.t === 'bach' && (t.wood || 0) > 0.1 ? 0.7 : t.t === 'hof' ? 0.2 : 0;
+        return clamp(deckung * (c.wet ? 1.15 : 1) * (0.5 + 0.5 * moos)); },   // Nester fast ganz aus Moos
+      gain: 'Unterholz, liegendes Holz und Reisig, Moos für die Nester, gern am Bach.', loss: 'Zu wenig Deckung am Boden oder kein Moos für die Nester.' }),
     S({ id: 'saftlinge', name: 'Saftlinge', group: 'Pilz', cap: 6, r: 0.5, plant: true,
       unknown: 'Im kurzen Gras leuchten kleine Pilze, rot, orange und gelb, als wären sie aus Wachs.',
       known: 'Saftlinge. Sie wachsen nur auf altem, ungedüngtem Grünland.',
@@ -3002,7 +3028,7 @@
       loss: 'Zu viel Nährstoff oder keine Mahd mehr.' })
   ];
   // Wann man eine Art wahrnehmen kann: 0 Frühling, 1 Sommer, 2 Herbst, 3 Winter
-  const WHEN = { hirschkaefer: [1], eremit: [1], abendsegler: [0, 1, 2], biber: [0, 1, 2, 3], aurorafalter: [0], blutbaer: [1], ameisenblaeuling: [1], scheckenfalter: [0, 1], bekassine: [0, 1], sumpfschrecke: [1, 2], feldlerche: [0, 1], wildbiene: [0, 1], hummel: [0, 1, 2], schwebfliege: [0, 1, 2], laufkaefer: [0, 1, 2], grasfrosch: [0],
+  const WHEN = { flechtenbaer: [1], hirschkaefer: [1], eremit: [1], abendsegler: [0, 1, 2], biber: [0, 1, 2, 3], aurorafalter: [0], blutbaer: [1], ameisenblaeuling: [1], scheckenfalter: [0, 1], bekassine: [0, 1], sumpfschrecke: [1, 2], feldlerche: [0, 1], wildbiene: [0, 1], hummel: [0, 1, 2], schwebfliege: [0, 1, 2], laufkaefer: [0, 1, 2], grasfrosch: [0],
     libelle: [1], muecke: [1], neuntoeter: [1], rotkehlchen: [0, 1, 2, 3], feldmaus: [0, 1, 2, 3], turmfalke: [0, 1, 2, 3], reh: [0, 1, 2, 3],
     zecke: [0, 1, 2], kreuzspinne: [1, 2], pilze: [2], mykorrhiza: [2], saftlinge: [2], schnecke: [0, 1, 2], regenwurm: [0, 2], brennnessel: [0, 1, 2], margerite: [1], blattlaus: [0, 1], marienkaefer: [0, 1, 2], ameise: [0, 1, 2],
     hausrotschwanz: [0, 1, 2], mauersegler: [1], kuckuck: [0, 1], storch: [0, 1], baumfalke: [1], moenchsgrasmuecke: [0, 1, 2], star: [0, 1, 2], lachmoewe: [0, 2, 3], graugans: [0, 2, 3], igel: [0, 1, 2], ringelnatter: [0, 1, 2], wolf: [3], maulwurf: [0, 1, 2, 3] };
@@ -3861,6 +3887,10 @@
   function moosFlechten(world, i) { const t = world.tiles[i], c = ctxOf(world, i), o = {};
     for (const id of ['bodenmoos', 'baummoos', 'bartflechte', 'gelbflechte']) o[id] = world.pops[id] === undefined || world.pops[id] >= 1 ? +SP[id].suit(t, c, world).toFixed(3) : 0;   // noch nicht gezählt: Sporen sind überall
     return o; }
+  // Keimbett (v0.82): Auf bemoostem, morschem Holz keimen junge Bäume leichter als auf dem Waldboden, am meisten im Nadelwald (im Bergwald bis zwanzigmal dichter).
+  // Ein liegender Stamm bedeckt nur einen kleinen Teil einer Fläche, darum bringen drei bemooste Stämme höchstens etwa ein Fünftel mehr junge Bäume.
+  function keimbett(world, i) { const t = world.tiles[i]; if (t.t !== 'wald' || !((world.pops.baummoos || 0) >= 1)) return 1; const nS = stammZellen(world, i).length; if (!nS) return 1;
+    return 1 + 0.06 * nS * SP.baummoos.suit(t, ctxOf(world, i), world) * (0.3 + 0.7 * nadelAnteil(t)); }
   // Was an einem liegenden Stamm zu sehen ist (für die Nahansicht)
   function stammInfo(world, i, k) { const t = world.tiles[i], s = t.staemme && t.staemme[k], d = t.dauerPilz && t.dauerPilz[k]; if (!s && !d) return null;
     return { art: s ? s.b : null, name: s ? (PLANTS[s.b] || {}).name || s.b : null, alter: s ? Math.max(0, world.year - s.j) : null, dauer: d ? d.p : null, seit: d ? world.year - d.j : null }; }
@@ -4387,7 +4417,7 @@
     return res;
   }
   // Im Frühling und Sommer brüten Vögel in Sträuchern und Bäumen. Wer dort schneidet, fällt oder gräbt, trifft vielleicht ein Nest.
-  const NEST = { strauch: ['neuntoeter', 'amsel', 'moenchsgrasmuecke', 'singdrossel', 'rotkehlchen', 'stieglitz'], baum: ['buchfink', 'ringeltaube', 'elster', 'eichelhaeher', 'rabenkraehe', 'star', 'buntspecht', 'kleiber', 'singdrossel', 'stieglitz', 'amsel'] };
+  const NEST = { strauch: ['neuntoeter', 'amsel', 'moenchsgrasmuecke', 'singdrossel', 'rotkehlchen', 'zaunkoenig', 'stieglitz'], baum: ['buchfink', 'ringeltaube', 'elster', 'eichelhaeher', 'rabenkraehe', 'star', 'buntspecht', 'kleiber', 'singdrossel', 'stieglitz', 'amsel'] };
   function nestIn(world, i, k, art) {
     const s = world.season, P = PLANTS[art]; if ((s !== 0 && s !== 1) || !P || !IST_GEHOELZ(art)) return null;
     const sm = suitMap(world), kand = NEST[P.form === 'baum' ? 'baum' : 'strauch'].filter(sp => SP[sp] && (world.pops[sp] || 0) >= 1 && sm.m[sp] && !(['buntspecht', 'kleiber', 'star'].includes(sp) && world.tiles[i].t !== 'wald' && (world.tiles[i].age || 0) < 40)).map(sp => [sp, sm.m[sp][i]]).filter(([, v]) => v > 0.02); // Höhlenbrüter (Specht, Kleiber, Star) brauchen alte Bäume
@@ -5158,8 +5188,12 @@
   }
 
   // Moose und Flechten kommen mit Sporen von überall: In einem Tal, das sie noch nicht kannte (neu, oder ein Spielstand von vor 0.81), sind sie schon da, so weit es ihnen passt
-  function sporenStart(world) { const ids = SPECIES.filter(s => s.sporen).map(s => s.id); if (ids.every(id => world.pops[id] !== undefined)) return;
-    const K = capacities(world); for (const id of ids) if (world.pops[id] === undefined) world.pops[id] = K[id] >= 1.5 ? +K[id].toFixed(3) : 0; }
+  // ueberall: Arten, die es im Tal immer schon gab, die der Kern aber erst jetzt kennt. Erst Moose und Flechten, dann wer von ihnen lebt.
+  function sporenStart(world) {
+    if (SPECIES.every(s => !(s.sporen || s.ueberall) || world.pops[s.id] !== undefined)) return;
+    for (const welle of [SPECIES.filter(s => s.sporen), SPECIES.filter(s => s.ueberall)]) {
+      if (welle.every(s => world.pops[s.id] !== undefined)) continue;
+      const K = capacities(world); for (const s of welle) if (world.pops[s.id] === undefined) world.pops[s.id] = K[s.id] >= 1.5 ? +K[s.id].toFixed(3) : 0; } }
   function stepSeason(world) {
     sporenStart(world);
     let rec = null, food = null;
@@ -5543,7 +5577,7 @@
           if (!silent) events.push({ kind: 'loss', id: s.id, title: `${s.name}: Tod und Verderben`, cause: SE[1] + ' Die Toten werden Futter für andere und Streu.', mag: 6 });
         }
       }
-      const umF = s.sporen ? 1 : world.umland ? (s.mobile ? 0.15 : 0.05) + (s.mobile ? 0.85 : 0.95) * ((world.umland.t || {})[s.id] || 0) : 1;   // mit Nachbartälern: Wer einwandert, kommt meist von nebenan; Sporen kommen von überall
+      const umF = s.sporen || s.ueberall ? 1 : world.umland ? (s.mobile ? 0.15 : 0.05) + (s.mobile ? 0.85 : 0.95) * ((world.umland.t || {})[s.id] || 0) : 1;   // mit Nachbartälern: Wer einwandert, kommt meist von nebenan; Sporen kommen von überall
       if (P < 1 && k >= (s.selten ? 0.8 : 1.5) && rng(world) < (s.id === 'grasfrosch' || s.id === 'neuntoeter' ? 0.5 : s.selten ? 0.3 : 0.7) * umF) P = Math.max(1, Math.min(k, 1.2 + k * 0.15));
       if (P < 0.5) P = 0;
       alterJahr(world, s, before, P);
@@ -5578,6 +5612,7 @@
     events.sort((x, y) => y.mag - x.mag);
 
     for (let i = 0; i < world.tiles.length; i++) staemmeFuehren(world, i);   // liegende Stämme: Alter, Baumart, mehrjährige Konsolen
+    { const da = (world.pops.bodenmoos || 0) >= 1, db = (world.pops.baummoos || 0) >= 1; if (da || db || world.tiles.some(t => t.moos)) for (let i = 0; i < world.tiles.length; i++) { const t = world.tiles[i], c = ctxOf(world, i), m = (da ? SP.bodenmoos.suit(t, c, world) : 0) + 0.4 * (db ? SP.baummoos.suit(t, c, world) : 0); if (m > 0.01) t.moos = +clamp(m).toFixed(3); else delete t.moos; } }   // wie dicht die Moospolster eine Fläche bedecken (für das Wasser)
     // Wachstum: Wirkung und Achievements
     const ach = [];
     let xp = 0;
@@ -5645,7 +5680,7 @@
   const sideOf = i => { const x = i % W, y = (i / W) | 0, b = bachX(y), g = geoOf(i); return x === b ? 'Talgrund' : g === 'aue' ? 'Talgrund mit Auelehm' : `${x < b ? 'Nordhang' : 'Südhang'} über ${g === 'kalk' ? 'Kalkstein' : 'Sandstein'}, ${x < b ? 'kühl' : 'warm'} und ${g === 'kalk' ? 'trocken' : 'sauer'}`; };
 
   const WIRKUNGEN = { wirkung: 'Erste Wirkung', frosch: 'Froschkonzert', klar: 'Klarer Bach', verbund: 'Verbund', neuntoeter: 'Dornen und Käfer', geflecht: 'Geflecht', insel: 'Insel im Gras', ackerblumen: 'Alte Ackerblumen', hain: 'Lichter Hain', laeger: 'Lägerflur', mager: 'Magere Wiese', teich: 'Klares Wasser', grenze: 'Über die Grenze', heimkehr: 'Heimkehr' };
-  g.TalSim = { schritt, moosFlechten,  stammInfo,  pfade: pfadListe, wegIntern: { wegKosten, wegSuchen, zelleVon, zellOrt, GX, GZ }, wasser: wasserBericht, wasserIntern: { bodenKap, lebWasser, wasserVorrat }, TIER, alter: alterZahl, maikaefer: w => w.mk ? { c: w.mk.c.slice(), flug: w.mk.flug, flugJahr: !!w.mk.fj } : null, setHeu, bewuchs, zellArten, erkannt, hofGebaeude, gartenLage, gartenAn, setAnordnung, WIRKUNGEN, rolleText, MONATE, MONATNAME, ERSTER, monateOf, wisentStatus, wisentHeim, wisentRaum, kostenOf, lassenFrei, zweitOf, ZWEIT, talVon, nbOrt, mitspielerGeben, mitspielerZurueck, briefSchreiben, antwortLesen, gastAusBrief, antwortSchreiben, WERTE, MUT, PRAXIS, hochrechnung, besuchen, zieheWerte, seeZustand, NACHBARN, gegendNeu, nachbarNeu, gegendJahr, nachbarJahr, gegendAbschluss, gegendText, seeText, umlandAlle, mitTal, hangOf, GARTEN, PFLEGE, setBeet, standort, kornReif, saatDa, setPflege, setEigenSaat, KOST, NAEHR, GEWOHNHEIT, KRANK, kobaltF, setMahd, cutsOf, zeitOf, MAHDZEIT, PILZE, ESSBAR, HERDE, woodFit, zOfW, VERSION: KERN, drawWetter, wetterName, wetterKurz, CN, ZUS, unlockZus, RATIO, BIO, ELEMENTS, stockOf, ledger, closeLedger, lager, deutung, GEO, geoOf, texName, pAvail, fungiTarget, ARMS, learn, canLearn, hintTiles, sk, PLANTS, HERBS, SHRUBS, hedgeInfo, zoomCells, zoomEncounters, startWork, cellOptions, cellAction, seeZoom, plantHedge, trustOf, W, H, SEASONS, SPECIES, SP, ACTIONS, LEVELS, kraftMax, createWorld, applyAction, actionState, listen, stepYear, stepSeason, tileName, sideOf, capacities, suitMap };
+  g.TalSim = { schritt, sporenStart,  keimbett,  moosFlechten,  stammInfo,  pfade: pfadListe, wegIntern: { wegKosten, wegSuchen, zelleVon, zellOrt, GX, GZ }, wasser: wasserBericht, wasserIntern: { bodenKap, lebWasser, wasserVorrat }, TIER, alter: alterZahl, maikaefer: w => w.mk ? { c: w.mk.c.slice(), flug: w.mk.flug, flugJahr: !!w.mk.fj } : null, setHeu, bewuchs, zellArten, erkannt, hofGebaeude, gartenLage, gartenAn, setAnordnung, WIRKUNGEN, rolleText, MONATE, MONATNAME, ERSTER, monateOf, wisentStatus, wisentHeim, wisentRaum, kostenOf, lassenFrei, zweitOf, ZWEIT, talVon, nbOrt, mitspielerGeben, mitspielerZurueck, briefSchreiben, antwortLesen, gastAusBrief, antwortSchreiben, WERTE, MUT, PRAXIS, hochrechnung, besuchen, zieheWerte, seeZustand, NACHBARN, gegendNeu, nachbarNeu, gegendJahr, nachbarJahr, gegendAbschluss, gegendText, seeText, umlandAlle, mitTal, hangOf, GARTEN, PFLEGE, setBeet, standort, kornReif, saatDa, setPflege, setEigenSaat, KOST, NAEHR, GEWOHNHEIT, KRANK, kobaltF, setMahd, cutsOf, zeitOf, MAHDZEIT, PILZE, ESSBAR, HERDE, woodFit, zOfW, VERSION: KERN, drawWetter, wetterName, wetterKurz, CN, ZUS, unlockZus, RATIO, BIO, ELEMENTS, stockOf, ledger, closeLedger, lager, deutung, GEO, geoOf, texName, pAvail, fungiTarget, ARMS, learn, canLearn, hintTiles, sk, PLANTS, HERBS, SHRUBS, hedgeInfo, zoomCells, zoomEncounters, startWork, cellOptions, cellAction, seeZoom, plantHedge, trustOf, W, H, SEASONS, SPECIES, SP, ACTIONS, LEVELS, kraftMax, createWorld, applyAction, actionState, listen, stepYear, stepSeason, tileName, sideOf, capacities, suitMap };
   // Wer von außen ruft, ruft für ein bestimmtes Tal: dessen Gestein gilt für den Aufruf
   for (const k in g.TalSim) { const f = g.TalSim[k]; if (typeof f === 'function' && !['mitTal', 'gegendJahr', 'nachbarNeu', 'gegendNeu', 'umlandAlle', 'nachbarJahr', 'gegendAbschluss', 'gegendText', 'seeText', 'hochrechnung', 'besuchen'].includes(k)) g.TalSim[k] = function (a) { if (a && a.tiles) mitTal(a); return f.apply(this, arguments); }; }
 })(typeof window !== 'undefined' ? window : globalThis);

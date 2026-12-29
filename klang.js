@@ -165,6 +165,13 @@ export function machKlang(env) {
       for (let i = 0; i < 3; i++) { ton(o, x, 0.07, 2900 * e.p, 3900 * e.p, 0.18); x += 0.1; }
       ton(o, x, 0.12, 5200 * e.p, 1900 * e.p, 0.2); return x - t + 0.15;
     },
+    zaunkoenig(o, t, e) { // erstaunlich laut für so einen kleinen Vogel: schnelle Tonfolgen, ein schnurrender Triller in der Mitte, ein schmetternder Schluss
+      let x = t; for (let i = 0, n = 6 + Math.floor(R() * 4); i < n; i++) { const f = (4200 + R() * 2600) * e.p; pfiff(o, x, 0.05, f, f * (0.85 + R() * 0.3), 0.3); x += 0.075; }
+      const ft = (5000 + R() * 900) * e.p; for (let i = 0; i < 14; i++) { ton(o, x, 0.024, ft, ft * 0.9, 0.26); x += 0.031; }
+      for (let i = 0, n = 5 + Math.floor(R() * 3); i < n; i++) { const f = (3800 + R() * 3000) * e.p; pfiff(o, x, 0.06, f, f * 1.1, 0.3); x += 0.08; }
+      for (let i = 0; i < 10; i++) { ton(o, x, 0.022, 6200 * e.p, 5600 * e.p, 0.26); x += 0.028; }
+      return x - t;
+    },
     rotkehlchen(o, t, e) { // dünne, perlende Kaskade
       let x = t; for (let i = 0, n = 10 + Math.floor(R() * 10); i < n; i++) { const f = (2600 + R() * 4400) * e.p, d = 0.03 + R() * 0.1; pfiff(o, x, d, f, f * (0.8 + R() * 0.45), 0.1); x += d + 0.02 + R() * 0.05; }
       return x - t;
@@ -302,6 +309,7 @@ export function machKlang(env) {
     singdrossel: { s: 'singdrossel', laut: 0.6, ref: 10, iv: [6, 12], wo: 'krone', zeit: 'saenger', abend: 0.6, text: 'Rufe, jeder zwei-, dreimal wiederholt' },
     buchfink: { s: 'buchfink', laut: 0.55, ref: 8, iv: [7, 13], wo: 'krone', zeit: 'saenger', text: 'ein schmetternder Triller' },
     rotkehlchen: { s: 'rotkehlchen', laut: 0.5, ref: 7, iv: [8, 16], wo: 'strauch', zeit: 'saenger', abend: 1, winter: 0.6, herbst: 1, text: 'ein dünnes, perlendes Lied' },
+    zaunkoenig: { s: 'zaunkoenig', laut: 0.85, ref: 9, iv: [7, 15], wo: 'strauch', zeit: 'saenger', abend: 0.6, winter: 0.5, herbst: 0.6, text: 'ein erstaunlich lautes, schmetterndes Lied mit einem schnurrenden Triller' },
     moenchsgrasmuecke: { s: 'moenchsgrasmuecke', laut: 0.55, ref: 8, iv: [8, 15], wo: 'strauch', zeit: 'saenger', text: 'Schwätzen, dann ein lauter Überschlag' },
     feldlerche: { s: 'feldlerche', laut: 0.45, ref: 12, iv: [3.4, 4.2], wo: 'himmel', zeit: 'tag', text: 'Trillern hoch über dem Feld' },
     kuckuck: { s: 'kuckuck', laut: 0.55, ref: 20, iv: [25, 70], wo: 'krone', zeit: 'saenger', text: 'zwei Töne, immer wieder' },
@@ -365,12 +373,12 @@ export function machKlang(env) {
   // In welchem Tonbereich jede Art singt (Hz). Wer im selben Bereich singt, wartet, bis der Nachbar fertig ist.
   // So teilen sich die Stimmen Zeit und Tonhöhe, wie in einem echten Morgenchor.
   const BAND = {
-    amsel: [1300, 2700], singdrossel: [1800, 4600], buchfink: [1900, 5300], rotkehlchen: [2600, 7000], moenchsgrasmuecke: [1700, 5500],
+    amsel: [1300, 2700], singdrossel: [1800, 4600], buchfink: [1900, 5300], rotkehlchen: [2600, 7000], zaunkoenig: [3700, 7000], moenchsgrasmuecke: [1700, 5500],
     feldlerche: [2600, 6200], kuckuck: [500, 720], kiebitz: [650, 1750], star: [1000, 6000], haussperling: [2900, 3800], hausrotschwanz: [3000, 4600],
     ringeltaube: [380, 470], rabenkraehe: [500, 2400], dohle: [900, 2600], elster: [1000, 3000], eichelhaeher: [700, 2600], stieglitz: [3200, 6200],
     neuntoeter: [2500, 3600], kleiber: [2300, 3400], buntspecht: [800, 2200], maeusebussard: [1800, 2600], turmfalke: [3000, 3400], baumfalke: [2400, 2700], uhu: [260, 320]
   };
-  const REVIER = new Set(['amsel', 'singdrossel', 'buchfink', 'rotkehlchen', 'moenchsgrasmuecke', 'kuckuck', 'star', 'hausrotschwanz', 'kleiber', 'stieglitz', 'ringeltaube', 'feldlerche']);
+  const REVIER = new Set(['amsel', 'singdrossel', 'buchfink', 'rotkehlchen', 'zaunkoenig', 'moenchsgrasmuecke', 'kuckuck', 'star', 'hausrotschwanz', 'kleiber', 'stieglitz', 'ringeltaube', 'feldlerche']);
   let laufend = [];
   const ueberlappt = (e, jetzt) => {
     const b = BAND[e.id]; if (!b) return null;
@@ -391,7 +399,7 @@ export function machKlang(env) {
   // Wann im Jahr gesungen wird [Frühling, Sommer, Herbst, Winter]. Außerhalb der Gesangszeit gibt es nur Rufe.
   // Die Amsel schweigt ab dem Spätsommer, das Rotkehlchen singt auch im Herbst und Winter, der Specht trommelt im Spätwinter.
   const GESANG = {
-    amsel: [1, 0.45, 0, 0.03], singdrossel: [1, 0.45, 0.02, 0], buchfink: [1, 0.35, 0, 0.02], rotkehlchen: [1, 0.35, 0.8, 0.55],
+    amsel: [1, 0.45, 0, 0.03], singdrossel: [1, 0.45, 0.02, 0], buchfink: [1, 0.35, 0, 0.02], rotkehlchen: [1, 0.35, 0.8, 0.55], zaunkoenig: [1, 0.5, 0.35, 0.3],
     moenchsgrasmuecke: [1, 0.4, 0, 0], feldlerche: [1, 0.6, 0.03, 0.02], kuckuck: [1, 0.25, 0, 0], star: [1, 0.3, 0.5, 0.3],
     hausrotschwanz: [1, 0.6, 0.3, 0], ringeltaube: [1, 0.8, 0.25, 0.04], kleiber: [1, 0.2, 0.15, 0.4], stieglitz: [1, 0.7, 0.3, 0.2],
     buntspecht: [1, 0.15, 0.05, 0.5], rothirsch: [0, 0, 1, 0],
@@ -402,6 +410,7 @@ export function machKlang(env) {
     singdrossel: { f: (o, t, e) => { ton(o, t, 0.03, 7000 * e.p, 5500 * e.p, 0.12); return 0.1; }, text: 'ein scharfes „zip“' },
     buchfink: { f: (o, t, e) => { let x = t; for (let i = 0, n = 1 + Math.floor(R() * 3); i < n; i++) { ton(o, x, 0.06, 4100 * e.p, 3600 * e.p, 0.14); x += 0.6; } return x - t; }, text: 'ein helles „pink“' },
     rotkehlchen: { f: (o, t, e) => { let x = t; for (let i = 0; i < 4; i++) { ton(o, x, 0.025, 6500 * e.p, 5000 * e.p, 0.1); x += 0.12; } return x - t; }, text: 'ein feines „zick-zick“' },
+    zaunkoenig: { f: (o, t, e) => { let x = t; for (let i = 0, n = 2 + Math.floor(R() * 3); i < n; i++) { klick(o, x, 4300 * e.p, 0.22, 0.014); x += 0.16; } if (R() < 0.5) { for (let i = 0; i < 9; i++) { ton(o, x, 0.02, 4200 * e.p, 3900 * e.p, 0.14); x += 0.026; } } return x - t; }, text: 'ein hartes „teck-teck“ und ein schnarrendes „zerrr“ aus dem Unterholz' },
     moenchsgrasmuecke: { f: (o, t, e) => { klick(o, t, 3500, 0.2, 0.015); klick(o, t + 0.25, 3500, 0.2, 0.015); return 0.3; }, text: 'ein hartes „tack“' },
     feldlerche: { f: (o, t, e) => { for (let i = 0; i < 5; i++) ton(o, t + i * 0.03, 0.025, 3600 * e.p, 4200 * e.p, 0.1); return 0.2; }, text: 'ein rollendes „trrli“' },
     star: { f: (o, t, e) => { rausch(o, t, 0.18, 3000, 1.5, 0.12); return 0.2; }, text: 'ein Schnarren' },

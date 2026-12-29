@@ -1650,6 +1650,7 @@ function schleife(jetzt) {
 }
 
 function betreten(welt, m, name) {
+  if (welt && S.sporenStart) S.sporenStart(welt);   // Arten, die es im Tal immer schon gab, die der Kern aber erst jetzt kennt
   w = welt; mode = m; besuchName = name || '';
   if (tonGewollt) klang.start();
   $('laden').textContent = 'Das Tal wächst …';

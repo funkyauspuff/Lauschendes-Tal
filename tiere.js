@@ -19,6 +19,7 @@ const ARTEN = {
   amsel: V(0.25, ['#1c1a19', '#1f1d1c', '#1c1a19', '#262322', '#1c1a19', '#e9a321'], { jungF: ['#5b4535', '#7a5d44', '#5b4535', '#4e3b2d', '#4e3b2d', '#6a5a3a'], alarm: 1, boden: 0.4, huepft: 1 }),
   singdrossel: V(0.22, ['#7a6248', '#efe3c8', '#7a6248', '#6e573f', '#7a6248', '#3a3028'], { punkte: '#4a3a2a', boden: 0.3, huepft: 1 }),
   buchfink: V(0.15, ['#8a7b6a', '#c98d7a', '#6f7f96', '#3b3a36', '#3a3a34', '#8d9aa8'], { boden: 0.25, huepft: 1 }),
+  zaunkoenig: V(0.1, ['#7a5a3a', '#b0906a', '#7a5a3a', '#6a4c30', '#6a4c30', '#2a2018'], { wo: 'strauch', flucht: 3, neugier: 0.6, boden: 0.5, huepft: 1 }),
   rotkehlchen: V(0.14, ['#7d6b4f', '#e0743a', '#7d6b4f', '#6f5f45', '#7a6649', '#2a2522'], { wo: 'strauch', flucht: 4, neugier: 1, boden: 0.3, huepft: 1, jungF: ['#7a6448', '#a08a66', '#7a6448', '#6a5a40', '#6a5a40', '#2a2522'], gesicht: '#e0743a' }),
   moenchsgrasmuecke: V(0.14, ['#8f8c80', '#c9c6bc', '#8f8c80', '#77746a', '#77746a', '#2a2a2a'], { wo: 'strauch', kappe: '#1a1a1a' }),
   feldlerche: V(0.18, ['#8c7453', '#d9cbb0', '#8c7453', '#7a6447', '#7a6447', '#6a5a4a'], { wo: 'lerche', haube: 1, flucht: 12 }),
@@ -99,6 +100,7 @@ const AUSSEHEN = {
   laufkaefer: 'ein schwarz glänzender Käfer, der schnell läuft', marienkaefer: 'ein roter Käfer mit schwarzen Punkten', ameise: 'Ameisen', blattlaus: 'winzige grüne Tiere an einem Stängel', regenwurm: 'ein Wurm',
   zecke: 'ein winziges dunkles Tier an einer Grasspitze', schnecke: 'eine Schnecke mit Gehäuse', feldmaus: 'eine kleine Maus', kreuzspinne: 'eine Spinne in ihrem Netz', maulwurf: 'frisch aufgeworfene Erde',
   bachforelle: 'ein Fisch, der aus dem Wasser springt', rotfeder: 'ein Fisch, der aus dem Wasser springt', schleie: 'ein Fisch, der aus dem Wasser springt', barsch: 'ein Fisch, der aus dem Wasser springt', hecht: 'ein großer Fisch, der aus dem Wasser springt',
+  zaunkoenig: 'ein winziger brauner Vogel mit steil aufgestelltem Schwanz', springschwanz: 'etwas Winziges, das im Moos davonspringt',
   bodenmoos: 'ein weiches grünes Polster am Boden', baummoos: 'grüner Pelz aus Moos auf Holz und Stein', bartflechte: 'ein graugrüner Bart an einem Ast', gelbflechte: 'leuchtend gelbe Flecken auf der Rinde',
   pilze: 'Pilze, die aus totem Holz wachsen', mykorrhiza: 'Pilze am Fuß der Bäume', saftlinge: 'kleine bunte Pilze im Gras', heuschrecke: 'eine Heuschrecke', sumpfschrecke: 'eine Heuschrecke im nassen Gras'
 };
@@ -909,6 +911,7 @@ export function machTierwelt(env) {
       const nass = z.regen > 0.05 || z.nebel > 0.2 || z.tagF < 0.3 || (t && (t.water || 0) > 0.7);
       const da = id => (pops[id] || 0) > 1 && (!env.S.SP[id] || !env.S.SP[id].when || env.S.SP[id].when.includes(s));
       const L = [], vor = () => { const a = Math.atan2(hier.fx, hier.fz) + (R() - 0.5) * 1.3, d = 0.5 + R() * 2; const x = hier.x + Math.sin(a) * d, zz = hier.z + Math.cos(a) * d; return { x, z: zz, y: env.hoehe(x, zz) }; };
+      if (da('springschwanz') && t && ['wald', 'hecke', 'brache', 'feucht'].includes(t.t)) { const mf = env.S.moosFlechten ? env.S.moosFlechten(w, i) : null, moos = mf ? Math.max(mf.bodenmoos, mf.baummoos * 0.6) : 0; for (let k = 0, n = Math.round(2 + moos * 8 * (nass ? 1.3 : 0.8)); k < n; k++) L.push({ id: 'springschwanz', ...vor(), yaw: R() * 6.28, hupf: R() * 3, farbe: R() < 0.5 ? '#5a6a6e' : '#8a7a5a' }); }   // im Moos und in feuchter Streu springen Springschwänze
       if (da('laufkaefer')) for (let k = 0, n = 1 + Math.floor(R() * (z.tagF < 0.4 ? 4 : 2)); k < n; k++) L.push({ id: 'laufkaefer', ...vor(), yaw: R() * 6.28, v: 0.12 + R() * 0.1, farbe: R() < 0.3 ? '#2a4a3a' : '#16161a' });
       // wer klettert, sitzt auf einer echten Pflanze vor dir
       const pf = env.pflanzen ? env.pflanzen(hier.x + hier.fx * 1.4, hier.z + hier.fz * 1.4, 1.5).filter(p => Math.hypot(p.x - hier.x, p.z - hier.z) > 0.35) : [];
@@ -937,6 +940,9 @@ export function machTierwelt(env) {
       if (k.fort || (k.t0 && jetzt < k.t0)) continue;
       switch (k.id) {
         case 'laufkaefer': { const w0 = rahmen(null, k.x, k.y, k.z, 0, k.yaw, 0); teil('kugel', k.farbe, w0, 0, 0.004 * S2, 0, 0, 0, 0, 0.005 * S2, 0.003 * S2, 0.01 * S2); teil('kugel', k.farbe, w0, 0, 0.004 * S2, 0.011 * S2, 0, 0, 0, 0.003 * S2, 0.0025 * S2, 0.003 * S2); for (let j = 0; j < 6; j++) teil('stab', '#111', w0, (j % 2 ? 1 : -1) * 0.004 * S2, 0.002 * S2, (Math.floor(j / 2) - 1) * 0.005 * S2, 0, 0, (j % 2 ? -1 : 1) * (1.2 + Math.sin(jetzt * 30 + j) * 0.3), 0.0005 * S2, 0.008 * S2, 0.0005 * S2); break; }
+        case 'springschwanz': { const u = ((jetzt + k.hupf) % 2.6) / 2.6, h = u < 0.12 ? Math.sin(u / 0.12 * Math.PI) * 0.05 : 0, dx = u < 0.12 ? (u / 0.12) * 0.05 : 0.05;   // ab und zu ein Sprung mit der Sprunggabel
+          if (u >= 0.12 && u < 0.13 && !k.sprung) { k.x += Math.sin(k.yaw) * 0.05; k.z += Math.cos(k.yaw) * 0.05; k.yaw += (R() - 0.5) * 2; k.sprung = true; } if (u > 0.5) k.sprung = false;
+          teil('kugel', k.farbe, null, k.x + Math.sin(k.yaw) * (u < 0.12 ? dx : 0), k.y + 0.002 + h, k.z + Math.cos(k.yaw) * (u < 0.12 ? dx : 0), 0, k.yaw, 0, 0.0012 * S2, 0.001 * S2, 0.0022 * S2); break; }
         case 'marienkaefer': teil('kugel', '#d8201a', null, k.x, k.y + 0.003, k.z, 0, k.yaw, 0, 0.0045 * S2, 0.003 * S2, 0.005 * S2); teil('kugel', '#111', null, k.x + Math.sin(k.yaw) * 0.006 * S2, k.y + 0.003, k.z + Math.cos(k.yaw) * 0.006 * S2, 0, 0, 0, 0.002 * S2, 0.002 * S2, 0.002 * S2); for (let j = 0; j < 4; j++) teil('kugel', '#111', null, k.x + Math.cos(j * 1.6 + k.yaw) * 0.0025 * S2, k.y + 0.0055 * S2, k.z + Math.sin(j * 1.6 + k.yaw) * 0.0025 * S2, 0, 0, 0, 0.0012 * S2, 0.0008 * S2, 0.0012 * S2); break;
         case 'blattlaus': for (let j = 0; j < 12; j++) teil('kugel', '#8ac04a', null, k.x + Math.cos(j * 2.4) * 0.0035, k.y + (j - 6) * 0.003, k.z + Math.sin(j * 2.4) * 0.0035, 0, 0, 0, 0.0015 * S2, 0.0012 * S2, 0.002 * S2); break;
         case 'ameise': { if (k.aufStengel) { teil('kugel', '#2a1a12', null, k.x + 0.003, k.y, k.z, 0, 0, 0, 0.0015 * S2, 0.004 * S2, 0.0015 * S2); break; } const w0 = rahmen(null, k.x, k.y, k.z, 0, k.yaw, 0); teil('kugel', '#2a1a12', w0, 0, 0.0015, -0.002 * S2, 0, 0, 0, 0.0015 * S2, 0.0012 * S2, 0.0022 * S2); teil('kugel', '#2a1a12', w0, 0, 0.0015, 0.002 * S2, 0, 0, 0, 0.001 * S2, 0.001 * S2, 0.0013 * S2); break; }

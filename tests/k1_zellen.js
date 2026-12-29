@@ -1,5 +1,5 @@
 // K1: Bewuchs mit Schichten je Zelle. Prüft Bilanz mit vielen Handgriffen, seltene Arten, Stabilität, Eingriffe, alte Spielstände.
-const pfad = process.argv[2] || require('path').join(__dirname, '..', 'sim-0.81.js');
+const pfad = process.argv[2] || require('path').join(__dirname, '..', 'sim-0.82.js');
 require(pfad); const S = globalThis.TalSim; const fs = require('fs');
 const NEU = t => !t.garten && ['wiese', 'brache', 'hecke', 'wald', 'feucht'].includes(t.t);
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
@@ -64,10 +64,11 @@ const tal = JSON.parse(fs.readFileSync(require('path').join(__dirname, 'fixtures
   pruef(weg(), 'der gefällte Baum ist fort');
   w.season = 0; let sid = 'setzen'; const kl = S.zoomCells(w, i).findIndex((c, k) => S.cellOptions(w, i, k).some(o => { if (o.id.startsWith('setzen')) { sid = o.id; return true; } }));
   pruef(kl >= 0, 'Gehölz setzen wird angeboten'); if (kl >= 0) { r = S.cellAction(w, i, kl, sid, 'hasel', 'trotzdem', { u: 0.4, v: 0.6 }); pruef(r.ok && S.bewuchs(w, i).zellen[kl].s.some(x => x.a === 'hasel' && x.jung === 0 && x.u === 0.4), 'gesetzte Hasel steht in ihrer Zelle, am angegebenen Platz'); }
-  let hbDa = true, wegJ = 0;
-  for (let y = 0; y < 12; y++) { for (let q = 0; q < 4; q++) S.stepSeason(w); if (w.tiles[i].t !== 'wald') break; const c = S.zoomCells(w, i); if (!(c[kb].hb && c[kb].c === art)) hbDa = false; if (weg()) wegJ++; }
-  pruef(hbDa, 'der Habitatbaum steht nach 12 Jahren noch in seiner Zelle');
-  pruef(wegJ >= 8, `der gefällte Baum blieb ${wegJ} von 12 Jahren weg (bis 10 Jahre)`);
+  let hbDa = true, wegJ = 0, jahre = 0;
+  for (let y = 0; y < 12; y++) { for (let q = 0; q < 4; q++) S.stepSeason(w); if (w.tiles[i].t !== 'wald') break; jahre++; const c = S.zoomCells(w, i); if (!(c[kb].hb && c[kb].c === art)) hbDa = false; if (weg()) wegJ++; }
+  pruef(hbDa, `der Habitatbaum steht nach ${jahre} Jahren noch in seiner Zelle`);
+  // fällt der Wald einem Sturm zum Opfer, endet der Versuch früher: dann muss der Baum in allen Jahren bis dahin fort sein
+  pruef(jahre >= 3 && wegJ >= Math.min(8, jahre), `der gefällte Baum blieb ${wegJ} von ${jahre} Jahren weg (bis 10 Jahre)${jahre < 12 ? `, danach wurde der Wald zur Lichtung` : ''}`);
   const h = w.tiles.findIndex(t => t.t === 'wiese'); w.season = 1; cells = S.zoomCells(w, h);
   const kh = cells.findIndex(c => S.PLANTS[c.c] && S.PLANTS[c.c].kind === 'herb' && c.c !== 'gras'), ah = cells[kh].c;
   r = S.cellAction(w, h, kh, 'ausreissen', null, 'trotzdem'); pruef(r.ok && !S.bewuchs(w, h).zellen[kh].kr.some(e => e[0] === ah) && S.zoomCells(w, h)[kh].c !== ah, 'ausgerissen: ' + ah + ' fehlt in der Zelle');
