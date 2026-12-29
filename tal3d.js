@@ -1246,7 +1246,7 @@ function pflanzenUm(dt) {
     pflListe.push({ key: `k${p.x.toFixed(2)},${p.z.toFixed(2)}`, id: PFL + p.id, art: garten ? 'garten' : 'kraut', x: p.x, z: p.z, y0: p.y + p.h * 0.3, y1: p.y + p.h, r: clamp(p.h * 0.18, 0.03, 0.1), max: rk, au: garten ? '' : krautAussehen(p.id, p.st) });
   }
   for (const p of pilzwelt.liste()) { const d = Math.hypot(p.x - ich.x, p.z - ich.z); if (d > rk) continue; const P = S.PILZE[p.art];
-    pflListe.push({ key: `p${p.i}:${p.k}:${posKey(p.x, p.z)}`, id: 'pz:' + p.art, art: 'pilz', pilz: p.art, i: p.i, k: p.k, x: p.x, z: p.z, y0: p.y, y1: p.y + p.h * p.gr, r: 0.1, max: rk, au: pilzAussehen(p.art, P) }); }
+    pflListe.push({ key: `p${p.i}:${p.k}:${posKey(p.x, p.z)}`, id: 'pz:' + p.art, art: 'pilz', pilz: p.art, i: p.i, k: p.k, x: p.x, z: p.z, y0: p.y, y1: p.y + p.h * p.gr, r: 0.15, max: rk, au: pilzAussehen(p.art, P) }); }
   for (const b of jungBaeume) { const d = Math.hypot(b.x - ich.x, b.z - ich.z); if (d > rs + 3) continue;
     pflListe.push({ key: `j${b.x.toFixed(2)},${b.z.toFixed(2)}`, id: PFL + b.id, art: 'strauch', kern: b.kern, x: b.x, z: b.z, y0: b.y + b.hoch * 0.15, y1: b.y + b.hoch, r: Math.max(0.2, b.hoch * 0.3), max: rs, au: baumAussehen(b.id, s) }); }
   for (const b of straeucher) { const d = Math.hypot(b.x - ich.x, b.z - ich.z); if (d > rs + 3) continue;

@@ -4,7 +4,7 @@
 // der Zunderschwamm am Stamm. Wer sie genau ansieht, kann sie bestimmen und sammeln (über die Nahansicht des Kerns).
 import * as THREE from 'three';
 import { werkzeug, farbwort } from './kraeuter.js';
-const { Bau, C, rng, hash } = werkzeug;
+const { Bau, C, rng, hash } = werkzeug, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 // Hut als Kuppel über Ringen, mit Unterseite (Lamellen oder Röhren)
 function hut(b, y, r, h, col, unten, o = {}) {
@@ -81,12 +81,13 @@ export function pilzAussehen(art, P) {
   return `ein Pilz mit ${fm} Hut${P.punkte === 1 ? ' voller weißer Flocken' : ''}`;
 }
 
+const SICHT = 1.5;
 export function machPilze(env) {
   const gruppe = new THREE.Group(), mat = new THREE.MeshLambertMaterial({ vertexColors: true });
   const geos = new Map(), netze = new Map(), _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new THREE.Vector3(), _s = new THREE.Vector3();
   let liste = [], mitte = null, schl = '';
   const geo = art => { let g = geos.get(art); if (!g) { g = baue(art, env.S.PILZE[art]); geos.set(art, g); } return g; };
-  function netz(art) { let m = netze.get(art); if (!m) { m = new THREE.InstancedMesh(geo(art), mat, 48); m.count = 0; m.frustumCulled = false; m.receiveShadow = true; gruppe.add(m); netze.set(art, m); } return m; }
+  function netz(art) { let m = netze.get(art); if (!m) { m = new THREE.InstancedMesh(geo(art), mat, 160); m.count = 0; m.frustumCulled = false; m.receiveShadow = true; gruppe.add(m); netze.set(art, m); } return m; }
   function setzen(hier) {
     const w = env.w(), S = env.S, T = env.T, W = env.W, L = [];
     for (const m of netze.values()) m.count = 0;
@@ -95,30 +96,38 @@ export function machPilze(env) {
       let cells; try { cells = S.zoomCells(w, i); } catch (e) { continue; }
       const seite = Math.round(Math.sqrt(cells.length)) || 4, cs = T / seite, imFeld = b => b.x > tx - 4 && b.x < tx + T + 4 && b.z > tz - 4 && b.z < tz + T + 4;
       const baeume = env.baeume().filter(imFeld), straeucher = env.straeucher ? env.straeucher().filter(imFeld) : [];
+      const holzAlle = (env.totholz ? env.totholz() : []).filter(o => o.i === i && o.typ === 'stamm');
       cells.forEach((c, k) => {
         if (!c.pilz || c.pilzH || !S.PILZE[c.pilz]) return;
-        const P = S.PILZE[c.pilz], r = rng(hash(i * 31 + k, w.year * 7, 913)), cx = tx + (k % seite + 0.5) * cs + (r() - 0.5) * cs * 0.6, cz = tz + (Math.floor(k / seite) + 0.5) * cs + (r() - 0.5) * cs * 0.6;
-        const quelle = P.strauch ? straeucher : baeume, wirt = (P.wirte ? quelle.filter(b => P.wirte.includes(b.id)) : quelle).sort((a, b) => Math.hypot(a.x - cx, a.z - cz) - Math.hypot(b.x - cx, b.z - cz))[0];
-        const nahWirt = wirt && Math.hypot(wirt.x - cx, wirt.z - cz) < 12 ? wirt : null;
-        if (P.konsole) { // am Stamm
-          if (!nahWirt) {   // kein Wirt in der Nähe: dann an einem liegenden Stamm dieser Fläche, sonst auf einem toten Ast am Boden (nur die neuen Holzpilze, der Zunderschwamm bleibt am Stamm)
-            if (!P.zeit) return;
-            const st = (env.totholz ? env.totholz() : []).filter(o => o.i === i && o.typ === 'stamm').sort((a, b) => Math.hypot(a.x - cx, a.z - cz) - Math.hypot(b.x - cx, b.z - cz))[0];
-            if (st && Math.hypot(st.x - cx, st.z - cz) < 10) { const u = (r() - 0.5) * st.len * 0.7, sx = st.x + Math.cos(st.rot) * u, sz = st.z - Math.sin(st.rot) * u, a = -st.rot + (r() < 0.5 ? Math.PI / 2 : -Math.PI / 2);
-              L.push({ art: c.pilz, i, k, x: sx + Math.cos(a) * st.dick * 0.95, y: st.y + (r() - 0.3) * st.dick * 0.6, z: sz + Math.sin(a) * st.dick * 0.95, yaw: -a, gr: 0.8 + r() * 0.3, h: 0.1 }); return; }
-            if (env.frei && !env.frei(cx, cz)) return;
-            L.push({ art: c.pilz, i, k, x: cx, y: env.hoehe(cx, cz) + 0.05, z: cz, yaw: r() * 6.283, gr: 0.8 + r() * 0.3, h: 0.1 }); return; }
-          const a = r() * 6.283, dick = P.strauch ? 0.05 : 0.07 + nahWirt.hoch * 0.012, y = nahWirt.y + (P.strauch ? 0.3 + r() * 0.6 : 0.6 + r() * 0.9);
-          L.push({ art: c.pilz, i, k, x: nahWirt.x + Math.cos(a) * dick, y, z: nahWirt.z + Math.sin(a) * dick, yaw: -a, gr: 0.9 + r() * 0.4, h: 0.1 }); return;
+        // Der Pilz steht in seiner Zelle, dort, wo ihn auch die Nahansicht zeigt. Ein Wirt zählt, wenn er in dieser Zelle steht.
+        const P = S.PILZE[c.pilz], r = rng(hash(i * 31 + k, w.year * 7, 913)), x0 = tx + (k % seite) * cs, z0 = tz + Math.floor(k / seite) * cs, cx = x0 + cs * (0.5 + (r() - 0.5) * 0.6), cz = z0 + cs * (0.5 + (r() - 0.5) * 0.6);
+        const inZelle = (x, z, m = 1) => x > x0 - m && x < x0 + cs + m && z > z0 - m && z < z0 + cs + m;
+        const quelle = P.strauch ? straeucher : baeume, passend = P.wirte ? quelle.filter(b => P.wirte.includes(b.id)) : quelle, nah = (L, x, z) => L.slice().sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z))[0];
+        const wirt = nah(passend.filter(b => inZelle(b.x, b.z)), cx, cz), stamm = nah(holzAlle.filter(o => inZelle(o.x, o.z, 0.5)), cx, cz);
+        const amStamm = (b, n) => { const a0 = r() * 6.283, dick = P.strauch ? 0.05 : 0.07 + b.hoch * 0.012;   // eine Gruppe Konsolen übereinander am Stamm
+          for (let j = 0; j < n; j++) { const a = a0 + (r() - 0.5) * 0.9, y = b.y + (P.strauch ? 0.3 + r() * 0.6 : 0.4 + j * 0.16 + r() * 0.5);
+            L.push({ art: c.pilz, i, k, x: b.x + Math.cos(a) * dick, y, z: b.z + Math.sin(a) * dick, yaw: -a, gr: (0.9 + r() * 0.4) * (j ? 0.8 : 1), h: 0.1 }); } };
+        const amHolz = (o, n, seitlich) => { const u0 = (r() - 0.5) * o.len * 0.5;   // eine Gruppe am liegenden Stamm, in einem Abschnitt beieinander
+          for (let j = 0; j < n; j++) { const u = clamp(u0 + (r() - 0.5) * o.len * 0.4, -o.len * 0.45, o.len * 0.45), sx = o.x + Math.cos(o.rot) * u, sz = o.z - Math.sin(o.rot) * u, a = -o.rot + (r() < 0.5 ? Math.PI / 2 : -Math.PI / 2);
+            if (seitlich) L.push({ art: c.pilz, i, k, x: sx + Math.cos(a) * o.dick * 0.95, y: o.y + (r() - 0.3) * o.dick * 0.6, z: sz + Math.sin(a) * o.dick * 0.95, yaw: -a, gr: (0.8 + r() * 0.3) * (j ? 0.85 : 1), h: 0.1 });
+            else L.push({ art: c.pilz, i, k, x: sx + Math.cos(a) * o.dick * 0.5, y: o.y + o.dick * 0.6, z: sz + Math.sin(a) * o.dick * 0.5, yaw: r() * 6.283, gr: (0.75 + r() * 0.4) * (j ? 0.85 : 1), h: geo(c.pilz).boundingBox.max.y }); } };
+        if (P.konsole) {   // an einem Stamm: zuerst ein Wirt in der Zelle, dann ein liegender Stamm in der Zelle, dann ein Wirt in der Nähe
+          if (wirt) return amStamm(wirt, 2 + Math.floor(r() * 3));
+          if (stamm && !P.strauch) return amHolz(stamm, 3 + Math.floor(r() * 5), true);
+          const fern = nah(passend, cx, cz); if (fern && Math.hypot(fern.x - cx, fern.z - cz) < 6) return amStamm(fern, 2 + Math.floor(r() * 3));
+          if (env.frei && !env.frei(cx, cz)) return;   // sonst auf einem toten Ast am Boden
+          L.push({ art: c.pilz, i, k, x: cx, y: env.hoehe(cx, cz) + 0.05, z: cz, yaw: r() * 6.283, gr: 0.8 + r() * 0.3, h: 0.1 }); return;
         }
+        if ((P.rolle === 'Parasit' || P.rolle === 'Zersetzer') && !wirt && stamm && (P.wirte || c.pilz === 'hallimasch')) return amHolz(stamm, 3 + Math.floor(r() * 4), false);   // Holzbewohner ohne Wirt in der Zelle: auf dem liegenden Stamm
         let bx = cx, bz = cz;
-        if (nahWirt && (P.rolle === 'Mykorrhiza' || P.rolle === 'Parasit' || P.amFuss)) { const a = r() * 6.283, d = P.rolle === 'Parasit' || P.amFuss ? 0.35 + r() * 0.2 : 1 + r() * 1.6; bx = nahWirt.x + Math.cos(a) * d; bz = nahWirt.z + Math.sin(a) * d; }
-        const n = P.rolle === 'Parasit' ? 1 : 1 + Math.floor(r() * 3);
-        for (let j = 0; j < n; j++) { const x = bx + (r() - 0.5) * 0.5 * (j > 0), z = bz + (r() - 0.5) * 0.5 * (j > 0); if (env.frei && !env.frei(x, z)) continue;
+        if (wirt && (P.rolle === 'Mykorrhiza' || P.rolle === 'Parasit' || P.amFuss)) { const a = r() * 6.283, d = P.rolle === 'Parasit' || P.amFuss ? 0.35 + r() * 0.2 : 0.8 + r() * 1.4; bx = clamp(wirt.x + Math.cos(a) * d, x0 + 0.3, x0 + cs - 0.3); bz = clamp(wirt.z + Math.sin(a) * d, z0 + 0.3, z0 + cs - 0.3); }
+        const n = P.rolle === 'Parasit' ? 2 + Math.floor(r() * 3) : 1 + Math.floor(r() * 4);
+        for (let j = 0; j < n; j++) { const x = bx + (r() - 0.5) * 0.8 * (j > 0), z = bz + (r() - 0.5) * 0.8 * (j > 0); if (env.frei && !env.frei(x, z)) continue;
           L.push({ art: c.pilz, i, k, x, y: env.hoehe(x, z) - 0.005, z, yaw: r() * 6.283, gr: (0.75 + r() * 0.5) * (j ? 0.8 : 1), h: geo(c.pilz).boundingBox.max.y }); }
       });
     }
-    for (const p of L) { const m = netz(p.art); if (m.count >= 48) continue; _e.set(0, p.yaw, 0); _q.setFromEuler(_e); _v.set(p.x, p.y, p.z); _s.setScalar(p.gr); _m.compose(_v, _q, _s); m.setMatrixAt(m.count++, _m); }
+    for (const p of L) p.gr *= SICHT;   // etwas größer gezeichnet als draußen, damit man sie zwischen dem Laub findet
+    for (const p of L) { const m = netz(p.art); if (m.count >= 160) continue; _e.set(0, p.yaw, 0); _q.setFromEuler(_e); _v.set(p.x, p.y, p.z); _s.setScalar(p.gr); _m.compose(_v, _q, _s); m.setMatrixAt(m.count++, _m); }
     for (const m of netze.values()) m.instanceMatrix.needsUpdate = true;
     liste = L;
   }
