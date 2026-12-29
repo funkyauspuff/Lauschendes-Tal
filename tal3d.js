@@ -796,7 +796,7 @@ function bauTal(o = {}) {
   for (const k of kronen) k.h = k.top - hoehe(k.x, k.z);
   bluehend = L.bluehend; eignungCache = null; heute = wetterFuer(tagNr);
   if (o.tiere !== false) { klang.neuVerteilen(); tierwelt.neu(); } else tierwelt.statischNeu(); // nach einer kleinen Tat bleiben die Tiere, wo sie sind
-  kraeuter.neu(); strauchwelt.neu(); baumwelt.neu(); pilzwelt.neu(); bauSpuren(); hindernisseBauen();
+  kraeuter.neu(); strauchwelt.neu(); baumwelt.neu(); bauSpuren(); bauTotholz(); pilzwelt.neu(); hindernisseBauen();
 }
 
 // ---------- Spuren deiner Hände: Schnittgut, frische Erde, liegende Stämme ----------
@@ -833,6 +833,44 @@ function bauSpuren() {
     });
     m.computeBoundingSphere(); spurGruppe.add(m);
   }
+}
+
+// ---------- Totholz am Boden, Zelle für Zelle aus dem Kern ----------
+// Der Kern legt in einem Wald liegende Stämme in einzelne Zellen (je mehr Totholz, desto mehr), in einer Benjeshecke liegt Reisig.
+// Hier liegen sie genau dort, fest über die Jahreszeiten, bis jemand einen Stamm zu Brennholz sägt oder der Vorrat zerfällt.
+const totGruppe = new THREE.Group(); scene.add(totGruppe);
+const MORSCH = new THREE.Color('#4a4034'), MOOS = new THREE.Color('#58683a');
+let totholz = [];
+function bauTotholz() {
+  for (const m of [...totGruppe.children]) { totGruppe.remove(m); m.dispose && m.dispose(); }
+  totholz = []; if (!w || !S.bewuchs) return;
+  const { hash: hw } = werkzeug, L = [];
+  w.tiles.forEach((t, i) => {
+    if (t.t !== 'wald' && !(t.t === 'hecke' && t.benjes)) return;
+    let B; try { B = S.bewuchs(w, i); } catch (e) { return; } if (!B) return;
+    const tx = (i % W) * T, tz = Math.floor(i / W) * T, cs = T / B.seite, sh = t.sh || {}, art = Object.keys(sh).filter(a => RINDE[a]).sort((a, b) => sh[b] - sh[a])[0];
+    B.zellen.forEach((z, k) => {
+      if (z.bo !== 'stamm' && z.bo !== 'totholz') return;
+      const r = rng(hw(i * 61 + k, (w.seed || 1) % 100003, 4219)), cx = tx + (k % B.seite + 0.5) * cs, cz = tz + (Math.floor(k / B.seite) + 0.5) * cs;
+      if (z.bo === 'stamm') {   // der Stamm liegt dort in der Zelle, wo am meisten Platz zwischen den stehenden Bäumen ist
+        const x0 = cx - cs / 2, z0 = cz - cs / 2, stehen = [...(z.b || []), ...(z.s || [])].filter(b => (b.h || 0) > 1).map(b => [x0 + b.u * cs, z0 + b.v * cs]);
+        let bx = cx, bz = cz, bp = -1; for (let n = 0; n < 5; n++) { const x = cx + (r() - 0.5) * cs * 0.5, zz = cz + (r() - 0.5) * cs * 0.5, p = stehen.length ? Math.min(...stehen.map(([sx, sz]) => Math.hypot(sx - x, sz - zz))) : 9; if (p > bp) { bp = p; bx = x; bz = zz; } }
+        L.push({ typ: 'stamm', i, k, x: bx, z: bz, len: 2.4 + r() * 2.6, dick: 0.1 + r() * 0.14, rot: r() * 3.1416, art, alt: r() }); }
+      else for (let j = 0; j < 5; j++) L.push({ typ: 'reisig', i, k, x: cx + (r() - 0.5) * cs * 0.6, z: cz + (r() - 0.5) * cs * 0.6, len: 1 + r() * 1.4, dick: 0.025 + r() * 0.03, rot: r() * 3.1416, hoch: j * 0.05, alt: r() });
+    });
+  });
+  // wo du selbst einen Baum gefällt und liegen gelassen hast, liegt dieser Stamm schon: kein zweiter in derselben Fläche daneben
+  for (const g of spurDaten().orte) if (g.typ === 'stamm') { let best = null, bd = 9; for (const o of L) { if (o.typ !== 'stamm' || o.weg || o.i !== tileAt(g.x, g.z)) continue; const d = Math.hypot(o.x - g.x, o.z - g.z); if (d < bd) { bd = d; best = o; } } if (best) best.weg = true; }
+  totholz = L.filter(o => !o.weg); if (!totholz.length) return;
+  const m = new THREE.InstancedMesh(SPURFORM.stamm, spurMat, totholz.length); m.receiveShadow = true; m.castShadow = true;
+  const _o = new THREE.Object3D(), _c = new THREE.Color();
+  totholz.forEach((o, n) => {
+    const ex = Math.cos(o.rot) * o.len / 2, ez = -Math.sin(o.rot) * o.len / 2, h0 = hoehe(o.x - ex, o.z - ez), h1 = hoehe(o.x + ex, o.z + ez);   // dem Hang folgend
+    o.y = (h0 + h1) / 2 + o.dick * 0.75 + (o.hoch || 0);
+    _o.position.set(o.x, o.y, o.z); _o.rotation.set(0, o.rot, Math.atan2(h1 - h0, o.len)); _o.scale.set(o.len, o.dick, o.dick); _o.updateMatrix(); m.setMatrixAt(n, _o.matrix);
+    _c.set(o.typ === 'stamm' && o.art ? RINDE[o.art] : '#6a5a48').lerp(MORSCH, 0.3 + 0.4 * o.alt); if (o.typ === 'stamm') _c.lerp(MOOS, 0.15 + 0.3 * o.alt); m.setColorAt(n, _c);   // ältere Stämme morscher und moosiger
+  });
+  m.computeBoundingSphere(); totGruppe.add(m);
 }
 
 // ---------- Tag und Nacht ----------
@@ -1658,7 +1696,7 @@ scene.add(strauchwelt.gruppe);
 const baumwelt = machBaeume({ w: () => w, windZeit: U, liste: () => baeume, jung: () => jungBaeume, hoehe, spur: (x, z) => spurAt(x, z), schnitt: (x, z) => schnittStufe(x, z), radius: () => kraeuter.radius(), schnee: (x, z) => schneeAt(x, z),
   frei: (x, z) => distBach(x, z) > 2.2 && !ponds.some(p => Math.hypot(x - p.x, z - p.z) < 8.2) && !haeuser.some(h => Math.abs(x - h.x) < h.bw / 2 + 0.3 && Math.abs(z - h.z) < h.bw * 0.45 + 0.3) && !imGarten(x, z) });
 scene.add(baumwelt.gruppe);
-const pilzwelt = machPilze({ S, T, W, w: () => w, hoehe, baeume: () => baeume, straeucher: () => straeucher,
+const pilzwelt = machPilze({ S, T, W, w: () => w, hoehe, baeume: () => baeume, straeucher: () => straeucher, totholz: () => totholz,
   frei: (x, z) => distBach(x, z) > 2.4 && !ponds.some(p => Math.hypot(x - p.x, z - p.z) < 8.6) && !haeuser.some(h => Math.abs(x - h.x) < h.bw / 2 + 0.5 && Math.abs(z - h.z) < h.bw * 0.45 + 0.5) && !imGarten(x, z) });
 scene.add(pilzwelt.gruppe);
 // ---------- Die Weitung: wer lange still lauscht, sieht mehr ----------
@@ -1739,6 +1777,6 @@ function startWahl() {
     catch (er) { $('laden').textContent = 'Die Datei ging nicht: ' + (er.message || er); }
   };
 }
-window.__tal3d = { listen: () => ({ baeume, straeucher, haeuser, hindernis, pilze: pilzwelt.liste(), jung: jungBaeume, baumInfo: baumwelt.info ? baumwelt.info() : null, jungR: baumwelt.jungRadius() }), pflListe: () => pflListe, pilzwelt: () => pilzwelt, griff: () => griff, spurAt: (x, z) => spurAt(x, z), bauTal: () => bauTal(), pflBlick: () => { camera.getWorldDirection(_f3); const b = pflanzeImBlick(0); return b && { ...b, cam: camera.position.toArray(), f: _f3.toArray() }; }, S, scene, camera, renderer, ich, bild, betreten, hud: () => w && hud(), klang, tierwelt: () => tierwelt, kraeuter: () => kraeuter, strauchwelt: () => strauchwelt, baumwelt: () => baumwelt, baeume: () => baeume, straeucher: () => straeucher, hoeheAt: hoehe, gaerten: () => gaerten, glas: () => $('bGlas').click(), setRuhe: v => { ruhe = v; }, setHeute: t => { heute = Object.assign(wetterFuer(tagNr), t); }, wetter: () => wj, get w() { return w; }, setStunde: h => { stunde = h; }, startWahl, bauTal };
+window.__tal3d = { listen: () => ({ baeume, straeucher, haeuser, hindernis, pilze: pilzwelt.liste(), totholz, jung: jungBaeume, baumInfo: baumwelt.info ? baumwelt.info() : null, jungR: baumwelt.jungRadius() }), pflListe: () => pflListe, pilzwelt: () => pilzwelt, griff: () => griff, spurAt: (x, z) => spurAt(x, z), bauTal: () => bauTal(), pflBlick: () => { camera.getWorldDirection(_f3); const b = pflanzeImBlick(0); return b && { ...b, cam: camera.position.toArray(), f: _f3.toArray() }; }, S, scene, camera, renderer, ich, bild, betreten, hud: () => w && hud(), klang, tierwelt: () => tierwelt, kraeuter: () => kraeuter, strauchwelt: () => strauchwelt, baumwelt: () => baumwelt, baeume: () => baeume, straeucher: () => straeucher, hoeheAt: hoehe, gaerten: () => gaerten, glas: () => $('bGlas').click(), setRuhe: v => { ruhe = v; }, setHeute: t => { heute = Object.assign(wetterFuer(tagNr), t); }, wetter: () => wj, get w() { return w; }, setStunde: h => { stunde = h; }, startWahl, bauTal };
 startWahl();
 if (!window.__test3d) requestAnimationFrame(schleife);

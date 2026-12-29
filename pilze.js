@@ -101,8 +101,12 @@ export function machPilze(env) {
         const quelle = P.strauch ? straeucher : baeume, wirt = (P.wirte ? quelle.filter(b => P.wirte.includes(b.id)) : quelle).sort((a, b) => Math.hypot(a.x - cx, a.z - cz) - Math.hypot(b.x - cx, b.z - cz))[0];
         const nahWirt = wirt && Math.hypot(wirt.x - cx, wirt.z - cz) < 12 ? wirt : null;
         if (P.konsole) { // am Stamm
-          if (!nahWirt) {   // kein Wirt in der Nähe: dann auf einem toten Ast am Boden (nur die neuen Holzpilze, der Zunderschwamm bleibt am Stamm)
-            if (!P.zeit || (env.frei && !env.frei(cx, cz))) return;
+          if (!nahWirt) {   // kein Wirt in der Nähe: dann an einem liegenden Stamm dieser Fläche, sonst auf einem toten Ast am Boden (nur die neuen Holzpilze, der Zunderschwamm bleibt am Stamm)
+            if (!P.zeit) return;
+            const st = (env.totholz ? env.totholz() : []).filter(o => o.i === i && o.typ === 'stamm').sort((a, b) => Math.hypot(a.x - cx, a.z - cz) - Math.hypot(b.x - cx, b.z - cz))[0];
+            if (st && Math.hypot(st.x - cx, st.z - cz) < 10) { const u = (r() - 0.5) * st.len * 0.7, sx = st.x + Math.cos(st.rot) * u, sz = st.z - Math.sin(st.rot) * u, a = -st.rot + (r() < 0.5 ? Math.PI / 2 : -Math.PI / 2);
+              L.push({ art: c.pilz, i, k, x: sx + Math.cos(a) * st.dick * 0.95, y: st.y + (r() - 0.3) * st.dick * 0.6, z: sz + Math.sin(a) * st.dick * 0.95, yaw: -a, gr: 0.8 + r() * 0.3, h: 0.1 }); return; }
+            if (env.frei && !env.frei(cx, cz)) return;
             L.push({ art: c.pilz, i, k, x: cx, y: env.hoehe(cx, cz) + 0.05, z: cz, yaw: r() * 6.283, gr: 0.8 + r() * 0.3, h: 0.1 }); return; }
           const a = r() * 6.283, dick = P.strauch ? 0.05 : 0.07 + nahWirt.hoch * 0.012, y = nahWirt.y + (P.strauch ? 0.3 + r() * 0.6 : 0.6 + r() * 0.9);
           L.push({ art: c.pilz, i, k, x: nahWirt.x + Math.cos(a) * dick, y, z: nahWirt.z + Math.sin(a) * dick, yaw: -a, gr: 0.9 + r() * 0.4, h: 0.1 }); return;

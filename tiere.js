@@ -797,16 +797,7 @@ export function machTierwelt(env) {
       if ((pops.ameise || 0) > 50 && ['wald', 'brache', 'hecke', 'wiese'].includes(t.t) && r() < su('ameise') * (t.t === 'wiese' ? 0.3 : 0.8)) { const p = pt(); if (ok(p)) W.st.huegel.push({ art: 'ameise', ...p, gr: t.t === 'wald' ? 0.5 + r() * 0.4 : 0.2 + r() * 0.15, wald: t.t === 'wald' }); }
       if ((pops.wildschwein || 0) > 0.5 && ['wald', 'wiese', 'brache', 'feucht'].includes(t.t) && r() < su('wildschwein') * 0.8) { const p = pt(); if (ok(p)) W.st.huegel.push({ art: 'wildschwein', ...p, gr: 0.6 + r() * 0.8, yaw: r() * 6.28 }); }
       if (s === 2) {
-        const baeume = kr.filter(c => c.h > 5 && c.x >= tx && c.x < tx + T && c.z >= tz && c.z < tz + T);
-        if ((pops.mykorrhiza || 0) > 2 && baeume.length) {
-          const n = Math.round(su('mykorrhiza') * 6 * Math.min(1, pops.mykorrhiza / 50)), sh = t.sh || {}, nadel = (sh.fichte || 0) + (sh.kiefer || 0) + (sh.birke || 0), laub = (sh.buche || 0) + (sh.eiche || 0);
-          for (let k = 0; k < n; k++) { const b = baeume[Math.floor(r() * baeume.length)], a = r() * 6.28, d = 1.5 + r() * 3, art = r() < nadel / (nadel + laub + 0.2) ? (r() < 0.5 ? 'fliegen' : 'stein') : (r() < 0.5 ? 'stein' : 'pfiffer');
-            for (let j = 0, c = 1 + Math.floor(r() * 3); j < c; j++) { const x = b.x + Math.cos(a) * d + (r() - 0.5) * 0.6, zz = b.z + Math.sin(a) * d + (r() - 0.5) * 0.6; W.st.pilze.push({ id: 'mykorrhiza', art, x, z: zz, y: env.hoehe(x, zz), gr: 0.7 + r() * 0.6 }); } }
-        }
-        if ((pops.pilze || 0) > 5 && (t.dead || 0) > 0.03 && ['wald', 'hecke', 'brache'].includes(t.t)) {
-          for (const b of baeume.slice(0, 3)) if (r() < 0.5) { const a = r() * 6.28, rad = 0.12 + b.h * 0.012; for (let j = 0, c = 2 + Math.floor(r() * 3); j < c; j++) W.st.pilze.push({ id: 'pilze', art: 'konsole', x: b.x + Math.cos(a) * rad, z: b.z + Math.sin(a) * rad, y: env.hoehe(b.x, b.z) + 0.4 + j * 0.14 + r() * 0.1, yaw: Math.atan2(Math.cos(a), Math.sin(a)), gr: 0.7 + r() * 0.5 }); }
-          if ((t.dead || 0) > 0.12) { const p = pt(); if (ok(p)) { const L = 3 + r() * 3, yaw = r() * 6.28; W.st.holz.push({ ...p, L, yaw, r: 0.14 + r() * 0.1 }); for (let j = 0; j < 4; j++) { const u = (r() - 0.5) * L * 0.8; W.st.pilze.push({ id: 'pilze', art: r() < 0.5 ? 'konsole' : 'schwefel', x: p.x + Math.sin(yaw) * u, z: p.z + Math.cos(yaw) * u, y: p.y + 0.22 + r() * 0.08, yaw: yaw + Math.PI / 2 * (r() < 0.5 ? 1 : -1), gr: 0.6 + r() * 0.5 }); } } }
-        }
+        // Pilze an Bäumen und auf Holz zeigt das 3D dort, wo der Kern sie wachsen lässt (pilze.js), und das Totholz liegt in den Zellen, die der Kern dafür hat (tal3d.js). Hier bleiben nur die Saftlinge im Gras.
         if ((pops.saftlinge || 0) > 1 && ['wiese', 'brache'].includes(t.t) && su('saftlinge') > 0.05) { const n = Math.round(su('saftlinge') * 5); for (let k = 0; k < n; k++) { const p = pt(), farbe = ['#d8301e', '#e8782a', '#e8c030', '#6a9a3a'][Math.floor(r() * 4)]; for (let j = 0, c = 3 + Math.floor(r() * 5); j < c; j++) { const x = p.x + (r() - 0.5) * 0.8, zz = p.z + (r() - 0.5) * 0.8; W.st.pilze.push({ id: 'saftlinge', art: 'saft', farbe, x, z: zz, y: env.hoehe(x, zz), gr: 0.6 + r() * 0.6 }); } } }
       }
       if ((s === 1 || s === 2) && (pops.kreuzspinne || 0) > 10 && su('kreuzspinne') > 0.05) {
