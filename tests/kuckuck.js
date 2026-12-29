@@ -1,5 +1,5 @@
 // Kuckuck (v0.77): lebt von Raupen (die Falter stehen für ihre Raupen), Heuschrecken und Käfern, nicht mehr nur von Laufkäfern
-require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.80.js')); const S = globalThis.TalSim; const fs = require('fs');
+require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.81.js')); const S = globalThis.TalSim; const fs = require('fs');
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const basis = JSON.parse(fs.readFileSync(process.env.TAL_BEISPIEL || require('path').join(__dirname, 'fixtures', 'tal_beispiel.json'))).tal;
 const K = S.SPECIES.find(s => s.id === 'kuckuck');

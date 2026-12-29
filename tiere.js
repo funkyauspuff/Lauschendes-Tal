@@ -99,6 +99,7 @@ const AUSSEHEN = {
   laufkaefer: 'ein schwarz glänzender Käfer, der schnell läuft', marienkaefer: 'ein roter Käfer mit schwarzen Punkten', ameise: 'Ameisen', blattlaus: 'winzige grüne Tiere an einem Stängel', regenwurm: 'ein Wurm',
   zecke: 'ein winziges dunkles Tier an einer Grasspitze', schnecke: 'eine Schnecke mit Gehäuse', feldmaus: 'eine kleine Maus', kreuzspinne: 'eine Spinne in ihrem Netz', maulwurf: 'frisch aufgeworfene Erde',
   bachforelle: 'ein Fisch, der aus dem Wasser springt', rotfeder: 'ein Fisch, der aus dem Wasser springt', schleie: 'ein Fisch, der aus dem Wasser springt', barsch: 'ein Fisch, der aus dem Wasser springt', hecht: 'ein großer Fisch, der aus dem Wasser springt',
+  bodenmoos: 'ein weiches grünes Polster am Boden', baummoos: 'grüner Pelz aus Moos auf Holz und Stein', bartflechte: 'ein graugrüner Bart an einem Ast', gelbflechte: 'leuchtend gelbe Flecken auf der Rinde',
   pilze: 'Pilze, die aus totem Holz wachsen', mykorrhiza: 'Pilze am Fuß der Bäume', saftlinge: 'kleine bunte Pilze im Gras', heuschrecke: 'eine Heuschrecke', sumpfschrecke: 'eine Heuschrecke im nassen Gras'
 };
 const SPURNAME = { maulwurf: 'Maulwurfshügel', ameise: 'Ameisenhaufen', wildschwein: 'Wühlstelle der Wildschweine' };
@@ -782,11 +783,11 @@ export function machTierwelt(env) {
   const tropfTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'), r = g.createRadialGradient(13, 13, 0, 16, 16, 16); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.45, 'rgba(220,235,245,0.85)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); })();
   const tauGeo = new THREE.BufferGeometry(), tauMat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.012, map: tropfTex, transparent: true, opacity: 0, depthWrite: false });
   const tau = new THREE.Points(tauGeo, tauMat); tau.frustumCulled = false; gruppe.add(tau);
-  W.st = { mitte: null, schl: '', pilze: [], netze: [], netzPlan: [], huegel: [], holz: [] }; let ankerMitte = null, ankerStand = ''; W.klein = []; W.spruenge = [];
+  W.st = { mitte: null, schl: '', pilze: [], netze: [], netzPlan: [], huegel: [], holz: [], moos: [] }; let ankerMitte = null, ankerStand = ''; W.klein = []; W.spruenge = [];
   function statisch(z) {
     const w = env.w(), s = w.season, hier = z.hier, schl = w.year + ':' + s;
     if (W.st.mitte && W.st.schl === schl && Math.hypot(hier.x - W.st.mitte.x, hier.z - W.st.mitte.z) < 12) return;
-    W.st = { mitte: { x: hier.x, z: hier.z }, schl, pilze: [], netze: [], netzPlan: [], huegel: [], holz: [] }; ankerMitte = null;
+    W.st = { mitte: { x: hier.x, z: hier.z }, schl, pilze: [], netze: [], netzPlan: [], huegel: [], holz: [], moos: [] }; ankerMitte = null;
     const m = env.eignung(), pops = w.pops || {}, T = env.T, kr = kronen(), net = [], tauP = [];
     for (let i = 0; i < w.tiles.length; i++) {
       const cx = (i % env.W + 0.5) * T, cz = (Math.floor(i / env.W) + 0.5) * T; if (Math.hypot(cx - hier.x, cz - hier.z) > 60) continue;
@@ -796,6 +797,19 @@ export function machTierwelt(env) {
       if ((pops.maulwurf || 0) > 1 && ['wiese', 'brache', 'feucht'].includes(t.t)) { const n = Math.floor(su('maulwurf') * 7 * Math.min(1, pops.maulwurf / 30)); for (let k = 0; k < n; k++) { const p = pt(); if (ok(p)) W.st.huegel.push({ art: 'maulwurf', ...p, gr: 0.2 + r() * 0.15 }); } }
       if ((pops.ameise || 0) > 50 && ['wald', 'brache', 'hecke', 'wiese'].includes(t.t) && r() < su('ameise') * (t.t === 'wiese' ? 0.3 : 0.8)) { const p = pt(); if (ok(p)) W.st.huegel.push({ art: 'ameise', ...p, gr: t.t === 'wald' ? 0.5 + r() * 0.4 : 0.2 + r() * 0.15, wald: t.t === 'wald' }); }
       if ((pops.wildschwein || 0) > 0.5 && ['wald', 'wiese', 'brache', 'feucht'].includes(t.t) && r() < su('wildschwein') * 0.8) { const p = pt(); if (ok(p)) W.st.huegel.push({ art: 'wildschwein', ...p, gr: 0.6 + r() * 0.8, yaw: r() * 6.28 }); }
+      // Moose und Flechten (Kern 0.81): so viele, wie der Kern hier wachsen lässt, fest an ihrem Platz über die Jahreszeiten
+      const mf = env.S.moosFlechten ? env.S.moosFlechten(w, i) : null;
+      if (mf) { const rm = rng(((w.seed || 1) % 1e6) * 13 + i * 977 + 4242), ptM = () => { const x = tx + 1 + rm() * (T - 2), zz = tz + 1 + rm() * (T - 2); return { x, z: zz, y: env.hoehe(x, zz) }; };
+        const gruen = () => ['#56762a', '#4a6a26', '#668a32', '#5e7e2c'][Math.floor(rm() * 4)], imFeld = c => c.x >= tx && c.x < tx + T && c.z >= tz && c.z < tz + T;
+        if (mf.bodenmoos > 0.12) for (let k = 0, n = Math.round(mf.bodenmoos * 12); k < n; k++) { const p = ptM(), gr = 0.35 + rm() * 0.8, f = gruen(), yaw = rm() * 6.28; if (ok(p)) W.st.moos.push({ id: 'bodenmoos', art: 'teppich', ...p, gr, f, yaw }); }
+        if (mf.baummoos > 0.25) {
+          for (const o of (env.totholz ? env.totholz() : []).filter(o => o.i === i && o.typ === 'stamm')) for (let k = 0, n = Math.round(mf.baummoos * 6); k < n; k++) { const u = (rm() - 0.5) * o.len * 0.85, x = o.x + Math.cos(o.rot) * u, zz = o.z - Math.sin(o.rot) * u, gr = o.dick * (1 + rm() * 0.8), f = gruen(); W.st.moos.push({ id: 'baummoos', art: 'polster', x, z: zz, y: (o.y || env.hoehe(x, zz) + o.dick) + o.dick * 0.7, gr, f, yaw: -o.rot }); }
+          if (mf.baummoos > 0.4) for (const b of kr.filter(c => c.h > 5 && imFeld(c))) { const ja = rm() < mf.baummoos * 0.6, a = rm() * 6.28, rad = 0.14 + b.h * 0.011, hh = rm(), gr = 0.18 + rm() * 0.12, f = gruen(); if (ja) W.st.moos.push({ id: 'baummoos', art: 'fuss', x: b.x + Math.cos(a) * rad, z: b.z + Math.sin(a) * rad, y: env.hoehe(b.x, b.z) + 0.25 + hh * 0.6 * mf.baummoos, gr, f, yaw: -a }); }
+          if (t.t === 'bach') for (let k = 0, n = Math.round(mf.baummoos * 7); k < n; k++) { const p = ptM(), gr = 0.25 + rm() * 0.35, f = gruen(), yaw = rm() * 6.28, bp = env.bachPunkt(p.x, p.z), d = Math.hypot(bp.x - p.x, bp.z - p.z); if (d < 1.6 || d > 4.5 || imHaus(p.x, p.z, 0.5)) continue; W.st.moos.push({ id: 'baummoos', art: 'stein', ...p, gr, f, yaw }); }   // bemooste Steine am Ufer
+        }
+        if (mf.bartflechte > 0.3) for (const b of kr.filter(c => c.h > 6 && imFeld(c))) { const ja = rm() < mf.bartflechte * 0.5, n = 1 + Math.floor(rm() * 2); for (let k = 0; k < n; k++) { const a = rm() * 6.28, d = 0.6 + rm() * 1.2, hh = rm(), gr = 0.18 + rm() * 0.14; if (ja) W.st.moos.push({ id: 'bartflechte', art: 'bart', x: b.x + Math.cos(a) * d, z: b.z + Math.sin(a) * d, y: env.hoehe(b.x, b.z) + b.h * (0.35 + hh * 0.2), gr, f: '#b4c09c', yaw: a }); } }
+        if (mf.gelbflechte > 0.22) for (const b of kr.filter(c => c.h > 2 && imFeld(c))) { const ja = rm() < mf.gelbflechte, n = 2 + Math.floor(rm() * 3); for (let k = 0; k < n; k++) { const a = rm() * 6.28, rad = 0.1 + b.h * 0.011, hh = rm(), gr = 0.05 + rm() * 0.05; if (ja) W.st.moos.push({ id: 'gelbflechte', art: 'scheibe', x: b.x + Math.cos(a) * rad, z: b.z + Math.sin(a) * rad, y: env.hoehe(b.x, b.z) + 0.7 + hh * 1.3, gr, f: '#e0b024', yaw: -a }); } }
+      }
       if (s === 2) {
         // Pilze an Bäumen und auf Holz zeigt das 3D dort, wo der Kern sie wachsen lässt (pilze.js), und das Totholz liegt in den Zellen, die der Kern dafür hat (tal3d.js). Hier bleiben nur die Saftlinge im Gras.
         if ((pops.saftlinge || 0) > 1 && ['wiese', 'brache'].includes(t.t) && su('saftlinge') > 0.05) { const n = Math.round(su('saftlinge') * 5); for (let k = 0; k < n; k++) { const p = pt(), farbe = ['#d8301e', '#e8782a', '#e8c030', '#6a9a3a'][Math.floor(r() * 4)]; for (let j = 0, c = 3 + Math.floor(r() * 5); j < c; j++) { const x = p.x + (r() - 0.5) * 0.8, zz = p.z + (r() - 0.5) * 0.8; W.st.pilze.push({ id: 'saftlinge', art: 'saft', farbe, x, z: zz, y: env.hoehe(x, zz), gr: 0.6 + r() * 0.6 }); } } }
@@ -870,6 +884,15 @@ export function machTierwelt(env) {
         default: teil('kugel', p.art === 'schwefel' ? '#e8c030' : '#b89870', null, p.x, p.y, p.z, 0, p.yaw || 0, 0, 0.09 * g, 0.022 * g, 0.06 * g);
       }
     }
+    for (const m of W.st.moos) {   // Moose und Flechten
+      if (Math.hypot(m.x - hier.x, m.z - hier.z) > ({ teppich: 35, stein: 35, polster: 28, fuss: 25, bart: 18, scheibe: 15 }[m.art] || 25)) continue; const g = m.gr;
+      if (m.art === 'teppich') teil('kugel', m.f, null, m.x, m.y - 0.02, m.z, 0, m.yaw, 0, g, 0.06, g * 0.75);
+      else if (m.art === 'stein') { teil('kugel', '#7c7a72', null, m.x, m.y + g * 0.2, m.z, 0, m.yaw, 0, g, g * 0.6, g * 0.8); teil('kugel', m.f, null, m.x, m.y + g * 0.45, m.z, 0, m.yaw, 0, g * 0.95, g * 0.4, g * 0.75); }
+      else if (m.art === 'polster') teil('kugel', m.f, null, m.x, m.y, m.z, 0, m.yaw, 0, g * 0.9, g * 0.35, g * 0.8);
+      else if (m.art === 'fuss') teil('kugel', m.f, null, m.x, m.y, m.z, 0, m.yaw, 0, g * 0.6, g, g * 0.6);
+      else if (m.art === 'bart') teil('stab', m.f, null, m.x, m.y - g * 0.5, m.z, 0.08, m.yaw, 0, 0.018, g, 0.012);
+      else if (m.art === 'scheibe') teil('kugel', m.f, null, m.x, m.y, m.z, 0, m.yaw, 0, 0.012, g, g);
+    }
     for (const nz of W.st.netze) { if (Math.hypot(nz.x - hier.x, nz.z - hier.z) > 12) continue; const wu = rahmen(null, nz.x, nz.y, nz.z, 0, nz.yaw, 0); teil('kugel', '#8a6a3a', wu, 0, -0.006, 0.002, 0, 0, 0, 0.006, 0.008, 0.005); teil('kugel', '#6a4a2a', wu, 0, 0.004, 0.002, 0, 0, 0, 0.003, 0.003, 0.003); for (let k = 0; k < 8; k++) teil('stab', '#5a3a1a', wu, 0, 0, 0.002, 0, 0, (k < 4 ? 1 : -1) * (0.6 + (k % 4) * 0.45), 0.0006, 0.014, 0.0006); }
     const morgen = z.h < 10.5 && z.h > 5 && (z.s === 2 || z.s === 1), nass = z.regen > 0.05 || z.nebel > 0.2 || morgen;
     tau.visible = netzLinien.visible = W.st.netze.length > 0; tauMat.opacity = nass ? 0.9 : 0; netzMat.opacity = nass ? 0.55 : 0.3;
@@ -937,6 +960,7 @@ export function machTierwelt(env) {
     for (const h of W.hupfer) if (jetzt >= h.t0) out.push({ ref: h, id: h.art || (h.feucht ? 'sumpfschrecke' : 'heuschrecke'), x: h.x, y: h.y, z: h.z, gr: h.art === 'heupferd' ? 0.1 : 0.07 });
     for (const k of W.klein) if (!k.fort && !(k.t0 && jetzt < k.t0)) out.push({ ref: k, id: k.id, x: k.x, y: k.y + (k.stengel ? k.stengel * 0.7 : 0.01), z: k.z, gr: k.id === 'feldmaus' ? 0.09 : k.id === 'blattlaus' ? 0.03 : 0.025 });
     for (const p of W.st.pilze) out.push({ ref: p, id: p.id, x: p.x, y: p.y + 0.05, z: p.z, gr: p.art === 'konsole' || p.art === 'schwefel' ? 0.15 : 0.1 });
+    for (const m of W.st.moos) out.push({ ref: m, id: m.id, x: m.x, y: m.y + (m.art === 'bart' ? -m.gr * 0.4 : 0.03), z: m.z, gr: m.art === 'teppich' || m.art === 'stein' ? m.gr * 0.9 : m.art === 'scheibe' ? 0.12 : m.art === 'bart' ? 0.2 : m.gr });
     for (const nz of W.st.netze) out.push({ ref: nz, id: 'kreuzspinne', x: nz.x, y: nz.y, z: nz.z, gr: nz.rad * 1.5 });
     for (const h of W.st.huegel) out.push({ ref: h, id: h.art, x: h.x, y: h.y + 0.05, z: h.z, gr: h.gr * 1.4, spur: true });
     for (const sp of W.spruenge) if (jetzt >= sp.t0) out.push({ ref: sp, id: sp.id, x: sp.x, y: sp.y + 0.2, z: sp.z, gr: 0.3 });

@@ -179,10 +179,10 @@ details.zus p{margin:4px 0 0;font-size:15px;color:var(--muted)}
 <div class="ov" id="zoom"><div class="sheet" id="zs"></div></div>
 <div class="ov" id="review"><div class="sheet" id="revs"></div></div>
 
-<script src="sim-0.80.js"></script>
+<script src="sim-0.81.js"></script>
 <script>
 {
-const S = window.TalSim, KEY = 'lauschendes-tal-v4', SIM_V = '0.80';
+const S = window.TalSim, KEY = 'lauschendes-tal-v4', SIM_V = '0.81';
 // Wenn der Browser eine ältere Fassung des Talkerns aus dem Zwischenspeicher lädt, passt sie nicht zur Seite
 const problems = [];
 function problem(text) {
@@ -802,6 +802,15 @@ function renderZoom() {
     { const si = S.stammInfo ? S.stammInfo(w, zi, zsel) : null;   // liegende Stämme und was an ihnen wächst
       if (si && si.name) h += `<p class="hint" style="margin:6px 0 0">Hier liegt ein Stamm (${esc(si.name)}), ${si.alter ? `seit etwa ${si.alter} Jahr${si.alter === 1 ? '' : 'en'}` : 'erst seit diesem Jahr'}.${si.dauer ? ` ${esc(S.PILZE[si.dauer].name)} wächst an ihm, Jahr für Jahr.` : ''}</p>`;
       else if (si && si.dauer) h += `<p class="hint" style="margin:6px 0 0">${esc(S.PILZE[si.dauer].name)} wächst an diesem Baum, Jahr für Jahr.</p>`; }
+    { const mf = S.moosFlechten ? S.moosFlechten(w, zi) : null, baum = S.PLANTS[c.c] && S.PLANTS[c.c].form === 'baum', st = c.c === 'stamm' || c.u === 'stamm' || (S.stammInfo && S.stammInfo(w, zi, zsel) && S.stammInfo(w, zi, zsel).name), L = [];   // Moose und Flechten, wo sie hier wachsen
+      if (mf) {
+        if (st && mf.baummoos > 0.35) L.push(mf.baummoos > 0.7 ? 'Der liegende Stamm ist ganz von Moos überzogen.' : 'Auf dem liegenden Stamm wachsen Moospolster.');
+        if (baum && mf.baummoos > 0.45) L.push('Moos am Stammfuß und auf den Ästen.');
+        if (!baum && !st && mf.bodenmoos > 0.35) L.push(mf.bodenmoos > 0.65 ? 'Der Boden ist ein weicher Moosteppich.' : 'Zwischen der Streu Moospolster.');
+        if ((baum || S.PLANTS[c.c] && S.PLANTS[c.c].form === 'strauch') && mf.bartflechte > 0.35) L.push('In den Ästen hängen Bartflechten.');
+        if ((baum || S.PLANTS[c.c] && S.PLANTS[c.c].form === 'strauch' || c.c === 'haus') && mf.gelbflechte > 0.3) L.push(c.c === 'haus' ? 'Auf Mauern und Dach leuchten Gelbflechten.' : 'Auf der Rinde leuchten Gelbflechten.');
+      }
+      if (L.length) h += `<p class="hint" style="margin:6px 0 0">${esc(L.join(' '))}</p>`; }
     if (c.u) { const U = S.PLANTS[c.u]; h += `<p class="hint" style="margin:6px 0 0"><b>Darunter:</b> ${esc(U ? U.name + '. ' + U.info : CNAME[c.u] || c.u)}</p>`; }
     const auch = S.zellArten ? S.zellArten(w, zi, zsel).filter(a => a !== c.c && a !== c.u && S.PLANTS[a]) : [];
     if (auch.length) { // was sonst noch in dieser Zelle wächst

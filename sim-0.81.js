@@ -1,4 +1,4 @@
-/* Lauschendes Tal – Simulationskern v0.80 (jeder liegende Stamm trägt eigene Holzpilze nach Alter, Baumart und Feuchte; mehrjährige Konsolen bleiben am Stamm; davor v0.79 Risse nennen, wer es war; die Hochrechnung fragt, ob ein Tal wie deins einer Art passt, nicht ob sie gerade da ist; davor v0.78 Wolf als Habitatgeneralist: Beute und ruhige Rückzugsorte statt nur Wald; davor v0.77 Kuckuck lebt von Raupen, Heuschrecken und Käfern; davor v0.76 eine ganze Herde oder alle Hühner auf einmal abgeben; davor v0.75 Rothirsch als Tier halboffener Landschaften: Einstand in Wald, Dickicht und Hecke, Äsung auf Wiesen am Waldrand; Mäusebussard brütet auch tiefer im Wald; davor v0.74 „Nicht mehr mähen“ zählt als Lassen wie „Acker aufgeben“; davor v0.73 Winterpilze: Austernseitling, Judasohr, Samtfußrübling, Zitterzahn, Schmetterlingstramete und Porlinge, Pilze in jeder Jahreszeit; davor v0.72 essbare Kräuter: Rohrkolben, Schilf, Wiesenknopf, Sauerampfer, Wilde Möhre und andere; davor v0.71 Fuchs und Mäusebussard leben auch ohne Feldmäuse, der Fuchs auch im geschlossenen Wald; davor v0.70 Wege: Trampelpfade und Wildwechsel aus dem Gehen von Mensch und Tier; davor v0.69 Erlen und Weiden am Bach fällen, sie schlagen wieder aus; davor v0.68 Bach mit Zellen, Ufern und Gumpen, Angeln in der Gumpe, Insekten trinken vom Blattwasser; davor v0.67 Wasserkreislauf mit Bilanz: Regen, Blätter, Boden, Pflanzen, Grundwasser, Quellen, Bach, Teichpegel, Tiere; davor v0.66 der Fuchs wird häufiger; davor v0.65 weitere Räuber: Luchs, Baummarder, Wildkatze, Dachs, Habicht, Sperber, Rotmilan, Waldkauz; davor v0.64 Flugjahr der Maikäfer ausdrücklich; davor v0.63 Altersklassen der Wirbeltiere; Maikäfer mit Engerling-Jahrgängen und Flugjahren, Feldgrille, Grünes Heupferd; davor v0.62 Ufer- und Wasserpflanzen: Röhricht, Seerose, Wasserlinse, Laichkraut, Hornblatt, Bachbunge, Brunnenkresse; davor v0.61 Schatten am Waldrand, Licht für Hecke und Hof, Hirschkäfer an warmen Rändern mit alten Eichen) – davor v0.60 (Artgruppen in den Kohorten, Licht für Kräuter und Sträucher, Ränder) – davor v0.59 (Kohorten: alte und junge Bäume, Licht durch die Schichten, Ausdünnung, Verbiss der Jungen) – davor v0.58 (Nester statt Sperre: Schneiden, Fällen und Ausgraben in jeder Jahreszeit, im Frühling und Sommer fragt ein Nest) – davor v0.57 (einzelne Gehölze fällen und ausgraben, Heu je Wiese) – davor v0.56 (Acker mit Rand, Hof mit Haus, Pflanzung in Reihen oder durchmischt, alles im Bewuchs) – davor v0.55 (Bewuchs: was wo steht, in Schichten je Zelle, gemeinsam für Nahansicht und 3D; Feldbuch zu Fuß) – davor v0.54 (Kanten aus dem Spielen: Mahdkalender, ferne Weiden, Heu vom abgebenden Hof, Rollen der Arten, mehr Wirkungen, Hinweise; Dünger: was sofort verfügbar ist und was über das Bodenleben geht; Fegen; Streifgebiet der Wisente; Wisente als Gäste der Gegend; Pferch und Lägerfluren; Wald lichtet sich unter Verbiss; Giftpflanzen; Wildkräuter übers Jahr; Lassen ist leichter als Tun; der zweite Schnitt; Mitspieler per Brief)
+/* Lauschendes Tal – Simulationskern v0.81 (Moose am Boden und an Stämmen, Bart- und Gelbflechten; Ammoniak je Fläche; davor v0.80 jeder liegende Stamm trägt eigene Holzpilze nach Alter, Baumart und Feuchte; mehrjährige Konsolen bleiben am Stamm; davor v0.79 Risse nennen, wer es war; die Hochrechnung fragt, ob ein Tal wie deins einer Art passt, nicht ob sie gerade da ist; davor v0.78 Wolf als Habitatgeneralist: Beute und ruhige Rückzugsorte statt nur Wald; davor v0.77 Kuckuck lebt von Raupen, Heuschrecken und Käfern; davor v0.76 eine ganze Herde oder alle Hühner auf einmal abgeben; davor v0.75 Rothirsch als Tier halboffener Landschaften: Einstand in Wald, Dickicht und Hecke, Äsung auf Wiesen am Waldrand; Mäusebussard brütet auch tiefer im Wald; davor v0.74 „Nicht mehr mähen“ zählt als Lassen wie „Acker aufgeben“; davor v0.73 Winterpilze: Austernseitling, Judasohr, Samtfußrübling, Zitterzahn, Schmetterlingstramete und Porlinge, Pilze in jeder Jahreszeit; davor v0.72 essbare Kräuter: Rohrkolben, Schilf, Wiesenknopf, Sauerampfer, Wilde Möhre und andere; davor v0.71 Fuchs und Mäusebussard leben auch ohne Feldmäuse, der Fuchs auch im geschlossenen Wald; davor v0.70 Wege: Trampelpfade und Wildwechsel aus dem Gehen von Mensch und Tier; davor v0.69 Erlen und Weiden am Bach fällen, sie schlagen wieder aus; davor v0.68 Bach mit Zellen, Ufern und Gumpen, Angeln in der Gumpe, Insekten trinken vom Blattwasser; davor v0.67 Wasserkreislauf mit Bilanz: Regen, Blätter, Boden, Pflanzen, Grundwasser, Quellen, Bach, Teichpegel, Tiere; davor v0.66 der Fuchs wird häufiger; davor v0.65 weitere Räuber: Luchs, Baummarder, Wildkatze, Dachs, Habicht, Sperber, Rotmilan, Waldkauz; davor v0.64 Flugjahr der Maikäfer ausdrücklich; davor v0.63 Altersklassen der Wirbeltiere; Maikäfer mit Engerling-Jahrgängen und Flugjahren, Feldgrille, Grünes Heupferd; davor v0.62 Ufer- und Wasserpflanzen: Röhricht, Seerose, Wasserlinse, Laichkraut, Hornblatt, Bachbunge, Brunnenkresse; davor v0.61 Schatten am Waldrand, Licht für Hecke und Hof, Hirschkäfer an warmen Rändern mit alten Eichen) – davor v0.60 (Artgruppen in den Kohorten, Licht für Kräuter und Sträucher, Ränder) – davor v0.59 (Kohorten: alte und junge Bäume, Licht durch die Schichten, Ausdünnung, Verbiss der Jungen) – davor v0.58 (Nester statt Sperre: Schneiden, Fällen und Ausgraben in jeder Jahreszeit, im Frühling und Sommer fragt ein Nest) – davor v0.57 (einzelne Gehölze fällen und ausgraben, Heu je Wiese) – davor v0.56 (Acker mit Rand, Hof mit Haus, Pflanzung in Reihen oder durchmischt, alles im Bewuchs) – davor v0.55 (Bewuchs: was wo steht, in Schichten je Zelle, gemeinsam für Nahansicht und 3D; Feldbuch zu Fuß) – davor v0.54 (Kanten aus dem Spielen: Mahdkalender, ferne Weiden, Heu vom abgebenden Hof, Rollen der Arten, mehr Wirkungen, Hinweise; Dünger: was sofort verfügbar ist und was über das Bodenleben geht; Fegen; Streifgebiet der Wisente; Wisente als Gäste der Gegend; Pferch und Lägerfluren; Wald lichtet sich unter Verbiss; Giftpflanzen; Wildkräuter übers Jahr; Lassen ist leichter als Tun; der zweite Schnitt; Mitspieler per Brief)
  * Reine Logik, keine Darstellung. Alles hier ließe sich 1:1 nach Python übertragen.
  * Ein Jahr = ein Schritt. Populationen sind statistisch (Bestandsindex), nicht einzelne Tiere.
  */
@@ -239,7 +239,7 @@
   }
   // ---------- Mitspieler: ein Nachbartal spielt jemand anderes, Briefe tragen es hin und her ----------
   // Die Gegend rechnet weiter bei dir. Das Tal des Mitspielers wartet, bis seine Antwort kommt; bis dahin zählt es so, wie es zuletzt war.
-  const KERN = '0.80';                                                     // wie VERSION unten
+  const KERN = '0.81';                                                     // wie VERSION unten
   const fuerBrief = (w, kurz) => { const c = JSON.parse(JSON.stringify(w)); delete c.zoomCache; c.chronicle = (c.chronicle || []).slice(0, kurz ? 1 : 3); delete c.gast; return c; };
   function mitspielerGeben(R, k, player, name) {
     const nb = R.nachbarn[k], D = NACHBARN[k]; name = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 30) || 'Claude';
@@ -2049,6 +2049,7 @@
   function nCycle(world) {
     const T = world.tiles, wsum = { G: 0, G0: 0 }, pend = [];
     ledger(world);
+    for (const t of T) t.amm = 0;   // wie viel Ammoniak in diesem Jahr an einer Fläche vorbeiweht (für die Flechten)
     T.forEach((t, i) => {
       if (!isStock(t)) return;
       if (t.fungi == null) t.fungi = fungiTarget(t);
@@ -2069,7 +2070,8 @@
       zufluss(world, F, 'N', fert, 'duenger');
       if (vol) { // Ammoniak: die Hälfte geht in die Luft, die andere weht auf die Nachbarflächen
         abfluss(world, F, 'N', vol * 0.5, 'gas'); world.nh3 = (world.nh3 || 0) + vol * 0.5;   // was in die Luft geht, regnet in der Gegend zum Teil wieder herunter
-        for (const j of NB[i]) { const part = vol * 0.5 / NB[i].length; if (isStock(T[j])) fluss(world, F, { t: T[j], pool: 'frei' }, 'N', part, 'ammoniak'); else { abfluss(world, F, 'N', part, 'gas'); world.nh3 += part; } }
+        t.amm = (t.amm || 0) + vol;
+        for (const j of NB[i]) { const part = vol * 0.5 / NB[i].length; T[j].amm = (T[j].amm || 0) + part; if (isStock(T[j])) fluss(world, F, { t: T[j], pool: 'frei' }, 'N', part, 'ammoniak'); else { abfluss(world, F, 'N', part, 'gas'); world.nh3 += part; } }
       }
       zufluss(world, F, 'N', 0.012 + (world.depo || 0), 'luft');            // Stickstoff aus der Luft: eine Spur von weit her, dazu Ammoniak aus der Gegend
       zufluss(world, F, 'N', fix, 'fixierung');
@@ -2313,6 +2315,12 @@
   // ---------- Arten ----------
   // suit(t, c, w): Eignung einer Kachel 0..1.  cap: Bestandseinheiten je Eignung.
   const S = (o) => o;
+  // Moose und Flechten (v0.81): wie feucht die Luft an einer Stelle bleibt, welcher Anteil der Bäume Nadelbäume sind, wie viel Stickstoff aus der Luft ankommt
+  const NADEL = ['fichte', 'kiefer', 'tanne', 'douglasie', 'laerche', 'eibe'];
+  const nadelAnteil = t => { const sh = t.sh || {}; let n = 0, a = 0; for (const k in sh) { const p = PLANTS[k]; if (!p || p.form !== 'baum') continue; a += sh[k]; if (NADEL.includes(k)) n += sh[k]; } return a > 0 ? n / a : 0; };
+  const luftFeuchte = (t, c) => clamp(0.15 + 0.4 * woodCover(t) + (c.wet || t.t === 'bach' || t.t === 'feucht' ? 0.3 : 0) + ((t.water || 0) > 0.7 ? 0.1 : 0) + 0.15 * clamp(((c.woodNb || 0) - 0.4) / 0.6));
+  const stickLast = (t, w) => 0.012 + (w.depo || 0) + (t.amm || 0);   // eine Spur von weit her, Ammoniak aus der Gegend und von gedüngten Flächen nebenan
+  const trockenJahr = w => { const W = wetter(w); return W.regen < 0.85 ? 0.7 : 1; };
   const alteB = t => t.ko ? (t.ko.some(k => k.al >= 80) ? 1 : t.ko.some(k => k.al >= 40) ? 0.5 : 0.15) : (t.age > 60 ? 0.6 : 0.2);   // alte Bäume mit Höhlen
   const SPECIES = [
     S({ id: 'feldlerche', name: 'Feldlerche', group: 'Vogel', cap: 1.5, r: 0.4, mobile: true,
@@ -2912,6 +2920,51 @@
       suit: (t) => (t.t === 'wald' || (t.t === 'hecke' && t.age >= 5)) ? clamp((t.fungi || 0) * (1.1 - t.n * 0.6)) : 0,
       gain: 'Gehölze, die alt genug sind, und ein Boden ohne viel Dünger: Die Pilze haben sich mit den Wurzeln verbunden.',
       loss: 'Zu viel Stickstoff oder gestörter Boden schwächt die Verbindung von Pilz und Wurzel.' }),
+    // ---- Moose und Flechten (v0.81) ----
+    // Beide sind wechselfeucht: Sie trocknen aus, ohne zu sterben, und wachsen, wenn die Luft feucht ist. Sie verbreiten sich mit Sporen und Bruchstücken über weite Strecken.
+    S({ id: 'bodenmoos', name: 'Moose am Waldboden', group: 'Pflanze', cap: 8, r: 0.3, plant: true, sporen: true,
+      unknown: 'Weiche grüne Polster am Boden, dicht wie ein Teppich zwischen den Stämmen.',
+      known: 'Moose am Waldboden: Etagenmoos, Gabelzahnmoos, Frauenhaarmoos und viele andere.',
+      info: 'Moose haben keine Wurzeln und nehmen Wasser über ihre ganze Oberfläche auf. Ein Polster hält ein Vielfaches seines Gewichts und gibt es langsam wieder ab. In Nadelwäldern bedecken sie oft den ganzen Boden. In Laubwäldern deckt das Laub sie jeden Herbst zu, dort wachsen sie lieber auf Stämmen, Steinen und Kanten. In den Polstern leben Milben, Springschwänze und Fadenwürmer.',
+      suit: (t, c) => { const lf = luftFeuchte(t, c);
+        if (t.t === 'wald') return clamp((0.2 + 0.8 * nadelAnteil(t)) * (0.35 + 0.65 * lf) * (1 - 0.3 * (t.luecke || 0)) * (1 - 2 * clamp(t.weg || 0)));   // Laubstreu deckt sie zu, Schritte treten sie nieder
+        if (t.t === 'feucht') return clamp(0.3 + 0.4 * lf);
+        if (t.t === 'brache' && (t.wood || 0) > 0.4) return 0.25 * lf;
+        return 0; },
+      kmod: trockenJahr,
+      gain: 'Schatten, feuchte Luft und Nadelstreu, die die Moose nicht zudeckt.',
+      loss: 'Zu hell, zu trocken, zu viel Laub oder zu viele Schritte.' }),
+    S({ id: 'baummoos', name: 'Moose an Stämmen und Steinen', group: 'Pflanze', cap: 8, r: 0.25, plant: true, sporen: true,
+      unknown: 'Stämme und Äste mit grünem Pelz, liegendes Holz und Steine wie unter einer weichen Decke.',
+      known: 'Moose an Stämmen, Ästen, liegendem Holz und Steinen: Zypressen-Schlafmoos, Kriechmoose, Lebermoose.',
+      info: 'Wo die Luft feucht bleibt, im Schatten und an Bächen, überziehen Moose Stämme, Äste, liegendes Holz und Steine, manchmal ganz. An Laubbäumen wachsen mehr von ihnen als an Nadelbäumen, deren Rinde saurer ist. Auf bemoostem, morschem Holz keimen junge Bäume leichter als auf dem Boden. Vögel holen sich Moos für ihre Nester: Der Zaunkönig baut sein Kugelnest fast nur daraus, der Buchfink tarnt seins mit Moos und Flechten.',
+      suit: (t, c) => { const f = clamp((luftFeuchte(t, c) - 0.3) / 0.6);
+        if (t.t === 'wald') return clamp((0.25 + 0.75 * f) * (0.7 + 0.3 * (1 - nadelAnteil(t))) * (0.7 + 0.3 * alteB(t)) + 0.25 * clamp(t.dead || 0) * f);
+        if (t.t === 'bach') return clamp((0.3 + 0.7 * clamp((t.wood || 0) / 0.2)) * f);   // Steine im Bach und Wurzeln am Ufer, im Schatten der Erlen
+        if (t.t === 'hecke' || (t.t === 'brache' && (t.wood || 0) > 0.4)) return 0.4 * f;
+        if (t.t === 'hof') return 0.15 * f;   // Mauern und Dächer
+        return 0; },
+      kmod: trockenJahr,
+      gain: 'Feuchte Luft im Schatten der Bäume, am Bach, an liegendem Holz.',
+      loss: 'Zu trocken: zu wenig Schatten oder kein Wasser in der Nähe.' }),
+    S({ id: 'bartflechte', name: 'Bartflechten', group: 'Pilz', cap: 5, r: 0.12, plant: true, sporen: true,
+      unknown: 'An den Ästen hängen graugrüne Bärte, fein verzweigt, die sich im Wind bewegen.',
+      known: 'Bartflechten wie die Hängende Bartflechte. Sie hängen an Ästen in reiner, feuchter Luft.',
+      info: 'Eine Flechte ist ein Pilz, der mit einer Alge oder einem Cyanobakterium zusammenlebt. Sie wachsen nur wenige Millimeter im Jahr. Bartflechten sind an nährstoffarme Bedingungen angepasst: Wo Ammoniak von gedüngten Feldern und aus Ställen herüberweht, verschwinden sie. Sie brauchen Licht und feuchte Luft, an Waldrändern, in Kronen und an alten Bäumen. Vögel polstern ihre Nester mit ihnen.',
+      suit: (t, c, w) => { const rein = clamp(1 - (stickLast(t, w) - 0.016) / 0.02), lf = luftFeuchte(t, c);
+        const baum = t.t === 'wald' ? (c.open >= 1 ? 1 : 0.55) * (0.4 + 0.6 * alteB(t)) : t.t === 'hecke' ? 0.5 * clamp((t.age || 0) / 20) : t.t === 'brache' && (t.wood || 0) > 0.4 ? 0.4 : 0;
+        return clamp(baum * rein * (0.4 + 0.6 * lf)); },
+      gain: 'Reine Luft, Licht und feuchte Luft an alten Bäumen und Waldrändern.',
+      loss: 'Zu viel Stickstoff in der Luft, oder keine alten Bäume im Licht.' }),
+    S({ id: 'gelbflechte', name: 'Gelbflechten', group: 'Pilz', cap: 5, r: 0.15, plant: true, sporen: true,
+      unknown: 'Leuchtend gelbe, gelappte Flecken auf der Rinde, in der Mitte kleine orange Schüsselchen.',
+      known: 'Gelbflechten wie die Gewöhnliche Gelbflechte. Wo viel Stickstoff ankommt, überziehen sie Äste und Stämme.',
+      info: 'Gelbflechten lieben Stickstoff. Wo Ammoniak von gedüngten Feldern, Gülle und Ställen herüberweht, breiten sie sich aus, in manchen Gegenden heißen sie deshalb Gülleflechten. Sie wachsen in der Sonne auf Rinde, Mauern und Dächern. Zusammen mit den Bartflechten zeigen sie, wie viel Stickstoff in der Luft ist: viele Gelbflechten und keine Bartflechten heißt viel Stickstoff.',
+      suit: (t, c, w) => { const satt = clamp((stickLast(t, w) - 0.014) / 0.03);
+        const rinde = t.t === 'hof' ? 0.8 : t.t === 'hecke' ? 0.7 : t.t === 'wald' ? (c.open >= 1 ? 0.6 : 0.15) : t.t === 'brache' && (t.wood || 0) > 0.2 ? 0.5 : (t.t === 'wiese' || t.t === 'acker') && (c.woodNb || 0) > 0.4 ? 0.2 : 0;   // in der Sonne: Bäume am Hof, in Hecken und am Waldrand, Mauern und Dächer
+        return clamp(rinde * (0.1 + 0.9 * satt)); },
+      gain: 'Sonnige Rinde und Stickstoff aus der Luft.',
+      loss: 'Kein Baum, keine Mauer in der Sonne.' }),
     S({ id: 'saftlinge', name: 'Saftlinge', group: 'Pilz', cap: 6, r: 0.5, plant: true,
       unknown: 'Im kurzen Gras leuchten kleine Pilze, rot, orange und gelb, als wären sie aus Wachs.',
       known: 'Saftlinge. Sie wachsen nur auf altem, ungedüngtem Grünland.',
@@ -3804,6 +3857,10 @@
     if (Object.keys(D).length) t.dauerPilz = D; else delete t.dauerPilz;
     if (vorlaeufig && t.staemme) t.staemmeVorl = world.year; else delete t.staemmeVorl;
   }
+  // Moose und Flechten auf einer Fläche: wie gut sie hier wachsen (0 bis 1), und ob sie im Tal leben (für Nahansicht und 3D)
+  function moosFlechten(world, i) { const t = world.tiles[i], c = ctxOf(world, i), o = {};
+    for (const id of ['bodenmoos', 'baummoos', 'bartflechte', 'gelbflechte']) o[id] = world.pops[id] === undefined || world.pops[id] >= 1 ? +SP[id].suit(t, c, world).toFixed(3) : 0;   // noch nicht gezählt: Sporen sind überall
+    return o; }
   // Was an einem liegenden Stamm zu sehen ist (für die Nahansicht)
   function stammInfo(world, i, k) { const t = world.tiles[i], s = t.staemme && t.staemme[k], d = t.dauerPilz && t.dauerPilz[k]; if (!s && !d) return null;
     return { art: s ? s.b : null, name: s ? (PLANTS[s.b] || {}).name || s.b : null, alter: s ? Math.max(0, world.year - s.j) : null, dauer: d ? d.p : null, seit: d ? world.year - d.j : null }; }
@@ -5100,7 +5157,11 @@
     return lines;
   }
 
+  // Moose und Flechten kommen mit Sporen von überall: In einem Tal, das sie noch nicht kannte (neu, oder ein Spielstand von vor 0.81), sind sie schon da, so weit es ihnen passt
+  function sporenStart(world) { const ids = SPECIES.filter(s => s.sporen).map(s => s.id); if (ids.every(id => world.pops[id] !== undefined)) return;
+    const K = capacities(world); for (const id of ids) if (world.pops[id] === undefined) world.pops[id] = K[id] >= 1.5 ? +K[id].toFixed(3) : 0; }
   function stepSeason(world) {
+    sporenStart(world);
     let rec = null, food = null;
     if (world.season < 3) world.season++;
     else {
@@ -5482,7 +5543,7 @@
           if (!silent) events.push({ kind: 'loss', id: s.id, title: `${s.name}: Tod und Verderben`, cause: SE[1] + ' Die Toten werden Futter für andere und Streu.', mag: 6 });
         }
       }
-      const umF = world.umland ? (s.mobile ? 0.15 : 0.05) + (s.mobile ? 0.85 : 0.95) * ((world.umland.t || {})[s.id] || 0) : 1;   // mit Nachbartälern: Wer einwandert, kommt meist von nebenan
+      const umF = s.sporen ? 1 : world.umland ? (s.mobile ? 0.15 : 0.05) + (s.mobile ? 0.85 : 0.95) * ((world.umland.t || {})[s.id] || 0) : 1;   // mit Nachbartälern: Wer einwandert, kommt meist von nebenan; Sporen kommen von überall
       if (P < 1 && k >= (s.selten ? 0.8 : 1.5) && rng(world) < (s.id === 'grasfrosch' || s.id === 'neuntoeter' ? 0.5 : s.selten ? 0.3 : 0.7) * umF) P = Math.max(1, Math.min(k, 1.2 + k * 0.15));
       if (P < 0.5) P = 0;
       alterJahr(world, s, before, P);
@@ -5584,7 +5645,7 @@
   const sideOf = i => { const x = i % W, y = (i / W) | 0, b = bachX(y), g = geoOf(i); return x === b ? 'Talgrund' : g === 'aue' ? 'Talgrund mit Auelehm' : `${x < b ? 'Nordhang' : 'Südhang'} über ${g === 'kalk' ? 'Kalkstein' : 'Sandstein'}, ${x < b ? 'kühl' : 'warm'} und ${g === 'kalk' ? 'trocken' : 'sauer'}`; };
 
   const WIRKUNGEN = { wirkung: 'Erste Wirkung', frosch: 'Froschkonzert', klar: 'Klarer Bach', verbund: 'Verbund', neuntoeter: 'Dornen und Käfer', geflecht: 'Geflecht', insel: 'Insel im Gras', ackerblumen: 'Alte Ackerblumen', hain: 'Lichter Hain', laeger: 'Lägerflur', mager: 'Magere Wiese', teich: 'Klares Wasser', grenze: 'Über die Grenze', heimkehr: 'Heimkehr' };
-  g.TalSim = { schritt, stammInfo,  pfade: pfadListe, wegIntern: { wegKosten, wegSuchen, zelleVon, zellOrt, GX, GZ }, wasser: wasserBericht, wasserIntern: { bodenKap, lebWasser, wasserVorrat }, TIER, alter: alterZahl, maikaefer: w => w.mk ? { c: w.mk.c.slice(), flug: w.mk.flug, flugJahr: !!w.mk.fj } : null, setHeu, bewuchs, zellArten, erkannt, hofGebaeude, gartenLage, gartenAn, setAnordnung, WIRKUNGEN, rolleText, MONATE, MONATNAME, ERSTER, monateOf, wisentStatus, wisentHeim, wisentRaum, kostenOf, lassenFrei, zweitOf, ZWEIT, talVon, nbOrt, mitspielerGeben, mitspielerZurueck, briefSchreiben, antwortLesen, gastAusBrief, antwortSchreiben, WERTE, MUT, PRAXIS, hochrechnung, besuchen, zieheWerte, seeZustand, NACHBARN, gegendNeu, nachbarNeu, gegendJahr, nachbarJahr, gegendAbschluss, gegendText, seeText, umlandAlle, mitTal, hangOf, GARTEN, PFLEGE, setBeet, standort, kornReif, saatDa, setPflege, setEigenSaat, KOST, NAEHR, GEWOHNHEIT, KRANK, kobaltF, setMahd, cutsOf, zeitOf, MAHDZEIT, PILZE, ESSBAR, HERDE, woodFit, zOfW, VERSION: KERN, drawWetter, wetterName, wetterKurz, CN, ZUS, unlockZus, RATIO, BIO, ELEMENTS, stockOf, ledger, closeLedger, lager, deutung, GEO, geoOf, texName, pAvail, fungiTarget, ARMS, learn, canLearn, hintTiles, sk, PLANTS, HERBS, SHRUBS, hedgeInfo, zoomCells, zoomEncounters, startWork, cellOptions, cellAction, seeZoom, plantHedge, trustOf, W, H, SEASONS, SPECIES, SP, ACTIONS, LEVELS, kraftMax, createWorld, applyAction, actionState, listen, stepYear, stepSeason, tileName, sideOf, capacities, suitMap };
+  g.TalSim = { schritt, moosFlechten,  stammInfo,  pfade: pfadListe, wegIntern: { wegKosten, wegSuchen, zelleVon, zellOrt, GX, GZ }, wasser: wasserBericht, wasserIntern: { bodenKap, lebWasser, wasserVorrat }, TIER, alter: alterZahl, maikaefer: w => w.mk ? { c: w.mk.c.slice(), flug: w.mk.flug, flugJahr: !!w.mk.fj } : null, setHeu, bewuchs, zellArten, erkannt, hofGebaeude, gartenLage, gartenAn, setAnordnung, WIRKUNGEN, rolleText, MONATE, MONATNAME, ERSTER, monateOf, wisentStatus, wisentHeim, wisentRaum, kostenOf, lassenFrei, zweitOf, ZWEIT, talVon, nbOrt, mitspielerGeben, mitspielerZurueck, briefSchreiben, antwortLesen, gastAusBrief, antwortSchreiben, WERTE, MUT, PRAXIS, hochrechnung, besuchen, zieheWerte, seeZustand, NACHBARN, gegendNeu, nachbarNeu, gegendJahr, nachbarJahr, gegendAbschluss, gegendText, seeText, umlandAlle, mitTal, hangOf, GARTEN, PFLEGE, setBeet, standort, kornReif, saatDa, setPflege, setEigenSaat, KOST, NAEHR, GEWOHNHEIT, KRANK, kobaltF, setMahd, cutsOf, zeitOf, MAHDZEIT, PILZE, ESSBAR, HERDE, woodFit, zOfW, VERSION: KERN, drawWetter, wetterName, wetterKurz, CN, ZUS, unlockZus, RATIO, BIO, ELEMENTS, stockOf, ledger, closeLedger, lager, deutung, GEO, geoOf, texName, pAvail, fungiTarget, ARMS, learn, canLearn, hintTiles, sk, PLANTS, HERBS, SHRUBS, hedgeInfo, zoomCells, zoomEncounters, startWork, cellOptions, cellAction, seeZoom, plantHedge, trustOf, W, H, SEASONS, SPECIES, SP, ACTIONS, LEVELS, kraftMax, createWorld, applyAction, actionState, listen, stepYear, stepSeason, tileName, sideOf, capacities, suitMap };
   // Wer von außen ruft, ruft für ein bestimmtes Tal: dessen Gestein gilt für den Aufruf
   for (const k in g.TalSim) { const f = g.TalSim[k]; if (typeof f === 'function' && !['mitTal', 'gegendJahr', 'nachbarNeu', 'gegendNeu', 'umlandAlle', 'nachbarJahr', 'gegendAbschluss', 'gegendText', 'seeText', 'hochrechnung', 'besuchen'].includes(k)) g.TalSim[k] = function (a) { if (a && a.tiles) mitTal(a); return f.apply(this, arguments); }; }
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1679,7 +1679,7 @@ const klang = machKlang({
 });
 klang.an(tonGewollt); klang.untertitel = utGewollt;
 tierwelt = machTierwelt({
-  S, T, W, hoehe, tileAt, bachPunkt, wasserY, w: () => w, teiche: () => teicheVoll, kronen: () => kronen, haeuser: () => haeuser, tag: () => tagNr,
+  S, T, W, hoehe, tileAt, bachPunkt, wasserY, w: () => w, teiche: () => teicheVoll, kronen: () => kronen, haeuser: () => haeuser, tag: () => tagNr, totholz: () => totholz,
   // echte Pflanzen in der Nähe: woran Netze hängen und Käfer sitzen
   pflanzen: (x, z, r) => kraeuter.pflanzen(x, z, r), punktAuf: (p, u0, u1, r, nahe) => kraeuter.punktAuf(p, u0, u1, r, nahe), kerne: (x, z, r) => strauchwelt.kerne(x, z, r), pflStand: () => kraeuter.stand() + ':' + strauchwelt.stand(),
   eignung: () => { if (!eignungCache) { try { eignungCache = S.suitMap(w).m || {}; } catch (e) { eignungCache = {}; } } return eignungCache; },
