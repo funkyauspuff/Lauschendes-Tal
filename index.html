@@ -179,10 +179,10 @@ details.zus p{margin:4px 0 0;font-size:15px;color:var(--muted)}
 <div class="ov" id="zoom"><div class="sheet" id="zs"></div></div>
 <div class="ov" id="review"><div class="sheet" id="revs"></div></div>
 
-<script src="sim-0.78.js"></script>
+<script src="sim-0.79.js"></script>
 <script>
 {
-const S = window.TalSim, KEY = 'lauschendes-tal-v4', SIM_V = '0.78';
+const S = window.TalSim, KEY = 'lauschendes-tal-v4', SIM_V = '0.79';
 // Wenn der Browser eine ältere Fassung des Talkerns aus dem Zwischenspeicher lädt, passt sie nicht zur Seite
 const problems = [];
 function problem(text) {
@@ -896,7 +896,9 @@ function renderGegend() {
     h += `<h3 style="margin:12px 0 4px">Wisente</h3>`;
     if (wMsg) { h += `<div class="zmsg">${esc(wMsg)}</div>`; wMsg = null; }
     if (st.herde) { const wege = (st.herde.hist || []).filter((x, i, a) => i === a.length - 1 || x.wo !== a[i + 1].wo).length;
-      h += `<p class="hint" style="margin:0">Eine Herde von ${st.n} Wisenten lebt ${esc(st.wo)}. Sie ist seit Jahr ${st.herde.seit} in der Gegend${wege > 1 ? ` und ist seitdem ${wege - 1}-mal weitergezogen` : ''}. Niemand besitzt oder füttert sie: Sie ziehen dorthin, wo Wald und offene Flächen nebeneinander liegen.</p>`; }
+      h += `<p class="hint" style="margin:0">Eine Herde von ${st.n} Wisenten lebt ${esc(st.wo)}. Sie ist seit Jahr ${st.herde.seit} in der Gegend${wege > 1 ? ` und ist seitdem ${wege - 1}-mal weitergezogen` : ''}. Niemand besitzt oder füttert sie: Sie ziehen dorthin, wo Wald und offene Flächen nebeneinander liegen.</p>`;
+      { const q = x => x >= 0.85 ? 'sehr gut' : x >= 0.6 ? 'gut' : x > 0.3 ? 'mäßig' : 'kaum', r0 = S.wisentRaum(w), rW = S.wisentRaum(V[st.herde.wo] || w);
+        h += `<p class="hint" style="margin:4px 0 0">Wald und offene Flächen nebeneinander: Dein Tal passt ihnen ${q(r0)}${st.herde.wo === 0 ? '' : `, das Tal, in dem sie gerade leben, ${q(rW)}`}. Sie ziehen meist nur dann weiter, wenn ein Nachbartal ihnen deutlich besser passt, und ab und zu einfach so.</p>`; } }
     else {
       h += `<p class="hint" style="margin:0">${st.ende != null ? `Seit Jahr ${st.ende} leben keine Wisente mehr in der Gegend. ` : ''}Wisente gehören keinem Tal, eine Herde zieht durch die ganze Gegend. Zurückkehren können sie erst, wenn du in den letzten drei Jahren mit allen Tälern gesprochen hast. Mit Tälern, die jemand spielt, sprichst du in Briefen.</p>`;
       h += `<p class="hint" style="margin:4px 0 0">${st.g.map(x => `${x.ok ? '✓' : '○'} ${esc(x.name)}`).join(' · ')}</p>`;
@@ -904,12 +906,12 @@ function renderGegend() {
   const HR = S.hochrechnung(R, w);
   if (HR && HR.wenig) h += `<h3 style="margin:12px 0 4px">Was wäre, wenn alle so handelten wie du?</h3><p class="hint" style="margin:0">Für eine Hochrechnung braucht es noch ein paar Jahre Beobachtung.</p>`;
   else if (HR) { const zahl = x => x.toFixed(1).replace('.', ',');
-    h += `<h3 style="margin:12px 0 4px">Was wäre, wenn alle so handelten wie du?</h3><p class="hint" style="margin:0">Eine Hochrechnung: alle sieben Täler wie deins, so wie es in den letzten Jahren war. Sie verändert nichts, sie zeigt nur, wohin es ginge.</p>`;
+    h += `<h3 style="margin:12px 0 4px">Was wäre, wenn alle so handelten wie du?</h3><p class="hint" style="margin:0">Eine Hochrechnung: alle sieben Täler wie deins, so wie es in den letzten Jahren war. Sie verändert nichts, sie zeigt nur, wohin es ginge. Ob eine Art Platz fände, misst sie daran, ob ihr ein Tal wie deins passt, nicht daran, ob sie gerade da ist. Wer wie Wolf und Wisent durch die ganze Gegend zieht, ist immer nur in einem Tal.</p>`;
     h += `<p class="hint" style="margin:6px 0 0"><b>Der See</b> würde auf Dauer ${S.seeZustand(HR.alle.o2)}. So, wie die Täler heute wirtschaften, ginge er auf Dauer dahin: ${S.seeZustand(HR.heute.o2)}.</p>`;
     h += `<p class="hint" style="margin:4px 0 0"><b>Aus der Luft</b> käme ${zahl(HR.depoAlle)}-mal so viel Stickstoff wie von weit her allein, heute ${zahl(HR.depoHeute)}-mal.</p>`;
     h += `<p class="hint" style="margin:4px 0 0"><b>Kohlenstoff:</b> Die Täler würden ${HR.kohle >= 0 ? 'mehr binden als abgeben' : 'mehr abgeben als binden'}${(HR.kohle >= 0) === (HR.kohleHeute >= 0) ? `, ${Math.abs(HR.kohle) > Math.abs(HR.kohleHeute) ? 'stärker' : 'schwächer'} als heute` : ', anders als heute'}.</p>`;
-    if (HR.fehlen.length) h += `<p class="hint" style="margin:4px 0 0"><b>Keinen Platz mehr</b> fänden, weil sie in deinem Tal nicht leben: ${esc(HR.fehlen.slice(0, 12).join(', '))}.</p>`;
-    if (HR.ueberall.length) h += `<p class="hint" style="margin:4px 0 0"><b>Überall leben</b> würden, was heute nur in wenigen Tälern lebt: ${esc(HR.ueberall.join(', '))}.</p>`; }
+    if (HR.fehlen.length) h += `<p class="hint" style="margin:4px 0 0"><b>Keinen Platz mehr</b> fänden, weil ihnen ein Tal wie deins nicht passt: ${esc(HR.fehlen.slice(0, 12).join(', '))}.</p>`;
+    if (HR.ueberall.length) h += `<p class="hint" style="margin:4px 0 0"><b>Überall Platz</b> fänden, was heute nur in wenigen Tälern lebt: ${esc(HR.ueberall.join(', '))}.</p>`; }
   h += `<h3 style="margin:12px 0 0">Die Täler</h3>`;
   const wertTxt = v => { if (!v.werte) return ''; const top = Object.entries(v.werte).filter(([x]) => S.WERTE[x]).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([x]) => S.WERTE[x]); return ` Wichtig sind ihnen ${top.join(' und ')}. Das Tal ${S.MUT[v.mut] ? S.MUT[v.mut][1] : ''}.`; };
   V.forEach((v, j) => { if (j === 0) return; const D = S.NACHBARN[j - 1], arten = Object.values(v.pops).filter(x => x >= 1).length;
