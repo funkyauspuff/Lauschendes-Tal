@@ -239,7 +239,7 @@
   }
   // ---------- Mitspieler: ein Nachbartal spielt jemand anderes, Briefe tragen es hin und her ----------
   // Die Gegend rechnet weiter bei dir. Das Tal des Mitspielers wartet, bis seine Antwort kommt; bis dahin zählt es so, wie es zuletzt war.
-  const KERN = '0.82';                                                     // wie VERSION unten
+  const KERN = '0.83';                                                     // wie VERSION unten
   const fuerBrief = (w, kurz) => { const c = JSON.parse(JSON.stringify(w)); delete c.zoomCache; c.chronicle = (c.chronicle || []).slice(0, kurz ? 1 : 3); delete c.gast; return c; };
   function mitspielerGeben(R, k, player, name) {
     const nb = R.nachbarn[k], D = NACHBARN[k]; name = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 30) || 'Claude';
@@ -3852,6 +3852,19 @@
   const STAMMPILZ = { spaltblaettling: [0, 6], birkenporling: [0, 5], schmetterlingstramete: [1, 12], austernseitling: [1, 10], samtfussruebling: [1, 10],
     druesling: [1, 10, ['eiche', 'buche', 'hasel', 'linde']], hallimasch: [3, 30, null], zitterzahn: [8, 50] };
   const passtWirt = (k, b) => { const w = STAMMPILZ[k] && STAMMPILZ[k].length > 2 ? STAMMPILZ[k][2] : PILZE[k].wirte; return w === null || (!!w && w.includes(b)); };
+  // Pilzgeflecht im Holz (v0.83): Ein liegender Stamm trägt mehrere Arten zugleich. Neben einer mehrjährigen Konsole leben bis zu zwei weitere im Holz,
+  // jede in ihrem Abschnitt der Zersetzung. Frisches Holz besiedeln Spaltblättling und Birkenporling zuerst, später Tramete, Austernseitling, Hallimasch,
+  // im Nadelholz der Zitterzahn. Ist das Holz für eine Art zu weit zersetzt, zieht sie sich zurück und macht Platz für die nächste.
+  const MYZEL_MAX = 2;
+  function myzelJahr(i, k, st, f, y) {
+    const a = y - st.j, m = st.m;
+    for (const p of Object.keys(m)) if (!STAMMPILZ[p] || a > STAMMPILZ[p][1]) delete m[p];
+    const frei = MYZEL_MAX - Object.keys(m).length; if (frei <= 0) return;
+    const A = Object.keys(STAMMPILZ).filter(p => PILZE[p] && !m[p] && passtWirt(p, st.b) && a >= STAMMPILZ[p][0] && a <= STAMMPILZ[p][1]).sort((x, z) => hmix(i, k, y, artNr(x), 97) - hmix(i, k, y, artNr(z), 97));
+    let n = 0; for (const p of A) if (n < frei && hmix(i, k, y, artNr(p), 98) < 0.35 * f) { m[p] = y; n++; }
+  }
+  // bis zum Jahr y fortschreiben; ein Stamm aus einem älteren Spielstand holt seine Jahre nach
+  function myzelBis(i, k, st, f, y) { if (!st.m) { st.m = {}; st.mj = st.j - 1; } for (let x = st.mj + 1; x <= y; x++) myzelJahr(i, k, st, f, x); st.mj = Math.max(st.mj, y); }
   // In welchen Zellen eines Waldes ein Stamm liegt: je mehr Totholz, desto mehr (bis drei), in fester Reihenfolge; wo einer zu Brennholz gesägt wurde, zehn Jahre keiner
   function stammZellen(world, i) {
     const t = world.tiles[i]; if (t.t !== 'wald') return [];
@@ -3878,6 +3891,7 @@
       const jahre = erst ? Math.max(1, Math.min(alter, 30) - Math.min(...A.map(p => DAUERPILZ[p].ab)) + 1) : 1;   // beim ersten Mal: Stämme, die schon lange liegen, hatten mehrere Jahre Zeit
       if (hmix(i, k, 93, world.year) < 1 - Math.pow(1 - rate * f, jahre)) D[k] = { p: A[Math.floor(hmix(i, k, 94, world.year) * A.length)], j: world.year }; };
     for (const k of L) ansiedeln(k, neu[k].b, world.year - neu[k].j, 0.18);
+    for (const k of L) myzelBis(i, k, neu[k], f, vorlaeufig ? world.year : world.year + 1);   // das Geflecht im Holz, Jahr für Jahr (der Jahresschritt bereitet das neue Jahr vor)
     for (const k of hb) ansiedeln(k, t.cells[k].hbA || stammBaumart(t, i, k, 0), 10, 0.06);   // ein Habitatbaum wird langsam schwächer
     if (L.length) t.staemme = neu; else delete t.staemme;
     if (Object.keys(D).length) t.dauerPilz = D; else delete t.dauerPilz;
@@ -3893,7 +3907,7 @@
     return 1 + 0.06 * nS * SP.baummoos.suit(t, ctxOf(world, i), world) * (0.3 + 0.7 * nadelAnteil(t)); }
   // Was an einem liegenden Stamm zu sehen ist (für die Nahansicht)
   function stammInfo(world, i, k) { const t = world.tiles[i], s = t.staemme && t.staemme[k], d = t.dauerPilz && t.dauerPilz[k]; if (!s && !d) return null;
-    return { art: s ? s.b : null, name: s ? (PLANTS[s.b] || {}).name || s.b : null, alter: s ? Math.max(0, world.year - s.j) : null, dauer: d ? d.p : null, seit: d ? world.year - d.j : null }; }
+    return { art: s ? s.b : null, name: s ? (PLANTS[s.b] || {}).name || s.b : null, alter: s ? Math.max(0, world.year - s.j) : null, dauer: d ? d.p : null, seit: d ? world.year - d.j : null, myzel: s && s.m ? Object.keys(s.m) : [] }; }
   function pilzFit(k, t, i, world) {
     const P = PILZE[k], sh = t.sh || {}, cov = woodCover(t), ph = t.ph || 6.5;
     if (P.rolle === 'Mykorrhiza') { let h = 0; for (const w of P.wirte) h += sh[w] || 0;
@@ -3919,17 +3933,24 @@
   // Im Herbst stehen Pilze in der Nahansicht, nach Wirt, Boden und Regen
   function pilzeSetzen(world, i, cells) {
     const t = world.tiles[i], s = world.season, key = world.year * 4 + s + 1;   // jede Jahreszeit ihre eigenen Pilze
-    const nachholen = t.pilzJ === key && !t.staemme && t.t === 'wald' && stammZellen(world, i).length > 0;   // ein Spielstand von vor 0.80, mitten in der Jahreszeit
+    const ohneM = !!t.staemme && Object.values(t.staemme).some(st => !st.m);   // ein Spielstand von vor 0.83: die Stämme kennen ihr Geflecht noch nicht
+    const nachholen = t.pilzJ === key && ((!t.staemme && t.t === 'wald' && stammZellen(world, i).length > 0) || ohneM);   // ein Spielstand von vor 0.80 oder 0.83, mitten in der Jahreszeit
     if (t.pilzJ === key && !nachholen) return;
-    if (t.pilzJ && !nachholen) cells.forEach(c => { delete c.pilz; delete c.pilzH; });
+    if (t.pilzJ && !nachholen) cells.forEach(c => { delete c.pilz; delete c.pilzH; delete c.pilzMehr; delete c.pilzMehrH; });
     t.pilzJ = key;
     const W = wetter(world), nass = W.regen > 1.1 ? 1.4 : W.regen < 0.85 ? 0.4 : 1, zeitF = s === 2 ? 1 : 0.7;   // der Herbst ist die Pilzzeit
     if (!t.staemme && t.t === 'wald' && stammZellen(world, i).length) staemmeFuehren(world, i, true);           // die Stämme liegen schon da: vorläufig bis zum Jahresende
     for (const [k, d] of Object.entries(t.dauerPilz || {})) if (cells[k]) cells[k].pilz = d.p;          // mehrjährige Konsolen: in jeder Jahreszeit, Jahr für Jahr am selben Stamm
     if (t.staemme) { const f = holzFeuchte(world, i), L = stammZellen(world, i);
-      for (const k of L) { const st = t.staemme[k]; if (!st || !cells[k] || cells[k].pilz) continue; const alter = world.year - st.j;
-        const A = Object.keys(STAMMPILZ).filter(p => PILZE[p] && (PILZE[p].zeit || [2]).includes(s) && passtWirt(p, st.b) && alter >= STAMMPILZ[p][0] && alter <= STAMMPILZ[p][1]);
-        if (A.length && hmix(i, k, 95, key) < 0.6 * nass * zeitF * f) cells[k].pilz = A[Math.floor(hmix(i, k, 96, key) * A.length)]; } }
+      // Was im Holz lebt, trägt Fruchtkörper, wenn es feucht genug ist. Konsolen, die das ganze Jahr stehen (Tramete, Spaltblättling, Birkenporling),
+      // bleiben das ganze Jahr sichtbar; die anderen kommen und gehen mit der Jahreszeit.
+      for (const k of L) { const st = t.staemme[k], c = cells[k]; if (!st || !c) continue;
+        if (!st.m) myzelBis(i, k, st, f, world.year);
+        if (nachholen && c.pilz && STAMMPILZ[c.pilz]) { delete c.pilz; delete c.pilzH; delete c.pilzMehr; delete c.pilzMehrH; }
+        const alter = world.year - st.j, da = Object.keys(st.m).filter(p => PILZE[p] && STAMMPILZ[p] && (PILZE[p].zeit || [2]).includes(s) && passtWirt(p, st.b) && alter >= STAMMPILZ[p][0] && alter <= STAMMPILZ[p][1]).sort((x, z) => hmix(i, k, artNr(x), 96, key) - hmix(i, k, artNr(z), 96, key));
+        for (const p of da) { const jahrsueber = PILZE[p].konsole && (PILZE[p].zeit || []).length >= 4;
+          if (hmix(i, k, artNr(p), 95, jahrsueber ? world.year : key) >= (jahrsueber ? 0.6 : 0.6 * zeitF) * nass * f) continue;
+          if (!c.pilz) c.pilz = p; else if (c.pilz !== p && !(c.pilzMehr || []).includes(p)) c.pilzMehr = (c.pilzMehr || []).concat([p]); } } }
     if (nachholen) return;   // die übrigen Pilze dieser Jahreszeit bleiben, wie sie waren
     const arten = Object.keys(PILZE).filter(k => !DAUERPILZ[k] && (PILZE[k].zeit || [2]).includes(s)); if (!arten.length) return;
     // fest je Fläche und Jahreszeit, ohne den Zufall des Tals zu verbrauchen: ob jemand in die Nahansicht schaut, ändert nichts am Tal
@@ -4357,6 +4378,10 @@
     if (cell.pilz) { const P = PILZE[cell.pilz], known = (world.pilze || {})[cell.pilz]; world.pilzGesehen = true;
       if (!known) out.push({ id: 'pilz_bestimmen', label: 'Pilz bestimmen' });
       else if ((P.essbar === 'ja' || P.essbar === 'gegart' || P.essbar === 'tee') && !cell.pilzH) out.push({ id: 'pilz_sammeln', label: P.essbar === 'tee' ? `${P.name} für Tee sammeln` : `${P.name} sammeln` }); }
+    if (cell.pilz) for (const o of out) if (o.id.startsWith('pilz_')) o.pilz = cell.pilz;
+    (cell.pilzMehr || []).forEach((pz, n) => { const P = PILZE[pz]; if (!P) return;   // weitere Arten am selben Stamm
+      if (!(world.pilze || {})[pz]) out.push({ id: 'pilz_bestimmen_p' + (n + 1), label: `${['Zweiten', 'Dritten'][n] || 'Noch einen'} Pilz am Stamm bestimmen`, pilz: pz });
+      else if ((P.essbar === 'ja' || P.essbar === 'gegart' || P.essbar === 'tee') && !(cell.pilzMehrH || []).includes(pz)) out.push({ id: 'pilz_sammeln_p' + (n + 1), label: P.essbar === 'tee' ? `${P.name} für Tee sammeln` : `${P.name} sammeln`, pilz: pz }); });
     if (p && p.kind === 'herb') {
       if ((s === 1 || s === 2) && p.flower > 0.3 && (t.pl[cell.c] || 0) >= 0.04 && !cell.seedT && t.seedTaken !== `${world.year}:${cell.c}`) out.push({ id: 'samen', label: 'Samen sammeln' });
       if (p.edible && p.edible.includes(s) && !cell.h) out.push({ id: 'ernten', label: p.teile && p.teile[s] ? p.teile[s].label : p.bluete ? 'Blüten ernten' : 'Junge Blätter ernten' });
@@ -4399,14 +4424,14 @@
     const art = (opt && opt.art) || (unten ? cell.u : cell.c), z = bewuchs(world, i).zellen[k];
     const ind = z.b.concat(z.s).find(x => x.a === art && (!opt || opt.j == null || x.j === opt.j)) || z.b.concat(z.s).find(x => x.a === art);
     const x = (cell.x && cell.x[art]) || {}, haupt = art === cell.c;
-    const V = { hbA: cell.hbA, gef: cell.gef, gs: cell.gs, raus: cell.raus, stammWeg: cell.stammWeg, c: art, h: x.h, seedT: x.seedT, cut: x.cut, sown: cell.sown, hb: haupt && cell.hb, alt: haupt && cell.alt, pilz: cell.pilz, pilzH: cell.pilzH }; // die Merkzeichen mitnehmen, damit die Zelle nicht neu gelegt wird
+    const V = { hbA: cell.hbA, gef: cell.gef, gs: cell.gs, raus: cell.raus, stammWeg: cell.stammWeg, c: art, h: x.h, seedT: x.seedT, cut: x.cut, sown: cell.sown, hb: haupt && cell.hb, alt: haupt && cell.alt, pilz: cell.pilz, pilzH: cell.pilzH, pilzMehr: cell.pilzMehr, pilzMehrH: cell.pilzMehrH }; // die Merkzeichen mitnehmen, damit die Zelle nicht neu gelegt wird
     for (const f in V) if (V[f] === undefined || V[f] === false) delete V[f];
     cells[k] = V; let res;
     try { res = cellAction1(world, i, k, a0, arg, choice); } finally { cells[k] = cell; }
     if (res && res.ok && !res.kept) {
       const y = world.year;
       if (FLAG.some(f => V[f])) { cell.x = cell.x || {}; const m = cell.x[art] || (cell.x[art] = {}); for (const f of FLAG) if (V[f]) m[f] = 1; }
-      if (V.sown) cell.sown = V.sown; if (V.pilzH) cell.pilzH = true;
+      if (V.sown) cell.sown = V.sown; if (V.pilzH) cell.pilzH = true; if (V.pilzMehrH) cell.pilzMehrH = V.pilzMehrH;
       if (V.hb && !cell.hb) { cell.hb = true; cell.hbA = art; }
       if (a0 === 'ausreissen') cell.raus = Object.assign(cell.raus || {}, { [art]: y });
       if ((a0 === 'faellen' || a0 === 'saemling' || a0 === 'roden') && ind) cell.gef = (cell.gef || []).concat([{ j: ind.j, y, ...(res.dw != null ? { w: +res.dw.toFixed(4), a: art, s: res.ds } : {}) }]);
@@ -4435,6 +4460,15 @@
       const u = { u: nc.c, uh: nc.h, usown: nc.sown, useedT: nc.seedT };
       cells[k] = Object.assign({}, keep, u); for (const x in cells[k]) if (cells[k][x] === undefined || cells[k][x] === false) delete cells[k][x];
       if (istBaum(cells[k].u) && res.ok) { /* gesetzter Baum: wächst unten heran */ }
+      return res;
+    }
+    const pm = act && /^(pilz_(?:bestimmen|sammeln))_p(\d)$/.exec(act);
+    if (pm) {                                                                // ein weiterer Pilz am selben Stamm: kurz an seine Stelle treten
+      const cells = zoomCells(world, i), cell = cells[k], pz = (cell.pilzMehr || [])[+pm[2] - 1]; if (!pz) return { ok: false, why: 'Das geht hier gerade nicht.' };
+      const keep = { pilz: cell.pilz, pilzH: cell.pilzH }; cell.pilz = pz; if ((cell.pilzMehrH || []).includes(pz)) cell.pilzH = true; else delete cell.pilzH;
+      let res; try { res = cellAction1(world, i, k, pm[1], arg, choice); }
+      finally { const c2 = cells[k], geerntet = !!c2.pilzH; c2.pilz = keep.pilz; if (keep.pilzH) c2.pilzH = true; else delete c2.pilzH;
+        if (geerntet && !(c2.pilzMehrH || []).includes(pz)) c2.pilzMehrH = (c2.pilzMehrH || []).concat([pz]); }
       return res;
     }
     if (!working(world, i) && world.kraft < 1) return { ok: false, why: 'Keine Kraft mehr in diesem Jahr.' };

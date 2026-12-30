@@ -112,10 +112,10 @@ export function machPilze(env) {
       const seite = Math.round(Math.sqrt(cells.length)) || 4, cs = T / seite, imFeld = b => b.x > tx - 4 && b.x < tx + T + 4 && b.z > tz - 4 && b.z < tz + T + 4;
       const baeume = env.baeume().filter(imFeld), straeucher = env.straeucher ? env.straeucher().filter(imFeld) : [];
       const holzAlle = (env.totholz ? env.totholz() : []).filter(o => o.i === i && o.typ === 'stamm');
-      cells.forEach((c, k) => {
-        if (!c.pilz || c.pilzH || !S.PILZE[c.pilz]) return;
+      cells.forEach((c0, k) => [[c0.pilz, c0.pilzH], ...(c0.pilzMehr || []).map(p => [p, (c0.pilzMehrH || []).includes(p)])].forEach(([art, weg], m) => {   // am selben Stamm können mehrere Arten wachsen (Kern 0.83)
+        if (!art || weg || !S.PILZE[art]) return; const c = { pilz: art };
         // Der Pilz steht in seiner Zelle, dort, wo ihn auch die Nahansicht zeigt. Ein Wirt zählt, wenn er in dieser Zelle steht.
-        const P = S.PILZE[c.pilz], r = rng(hash(i * 31 + k, w.year * 7, 913)), x0 = tx + (k % seite) * cs, z0 = tz + Math.floor(k / seite) * cs, cx = x0 + cs * (0.5 + (r() - 0.5) * 0.6), cz = z0 + cs * (0.5 + (r() - 0.5) * 0.6);
+        const P = S.PILZE[c.pilz], r = rng(hash(i * 31 + k, w.year * 7, 913 + m * 101)), rb = rng(hash(i * 31 + k, w.year * 7, 917)), seiteB = rb() < 0.5 ? 1 : -1, mitteB = rb() - 0.5, x0 = tx + (k % seite) * cs, z0 = tz + Math.floor(k / seite) * cs, cx = x0 + cs * (0.5 + (r() - 0.5) * 0.6), cz = z0 + cs * (0.5 + (r() - 0.5) * 0.6);
         const inZelle = (x, z, m = 1) => x > x0 - m && x < x0 + cs + m && z > z0 - m && z < z0 + cs + m;
         const quelle = P.strauch ? straeucher : baeume, passend = P.wirte ? quelle.filter(b => P.wirte.includes(b.id)) : quelle, nah = (L, x, z) => L.slice().sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z))[0];
         const wirt = nah(passend.filter(b => inZelle(b.x, b.z)), cx, cz), hier = holzAlle.find(o => o.k === k), stamm = hier || nah(holzAlle.filter(o => inZelle(o.x, o.z, 0.5)), cx, cz);   // liegt in dieser Zelle ein Stamm, wächst ein Holzpilz an ihm
@@ -123,8 +123,8 @@ export function machPilze(env) {
         const amStamm = (b, n0) => { const n = WB ? zahl(0.6) : n0, a0 = r() * 6.283, dick = P.strauch ? 0.05 : 0.07 + b.hoch * 0.012, breit = WB && WB.n[1] > 10 ? 1.6 : 0.9;   // eine Gruppe Konsolen übereinander am Stamm
           for (let j = 0; j < n; j++) { const a = a0 + (r() - 0.5) * breit, y = b.y + (P.strauch ? 0.3 + r() * 0.6 : 0.3 + (n > 6 ? (j / n) * 1.4 : j * 0.16) + r() * 0.3);
             L.push({ art: c.pilz, i, k, x: b.x + Math.cos(a) * dick, y, z: b.z + Math.sin(a) * dick, yaw: -a, gr: groesse() * (j && !WB ? 0.8 : 1), h: 0.1, hell: 0.85 + r() * 0.3, kipp: (r() - 0.5) * 0.25 }); } };
-        const amHolz = (o, n0, seitlich) => {   // eine Kolonie am liegenden Stamm: über einen Abschnitt, in Reihen übereinander, an einer oder beiden Seiten
-          const n = WB ? zahl() : n0, teil = WB ? WB.teil[0] + r() * (WB.teil[1] - WB.teil[0]) : 0.4, mitte = (r() - 0.5) * o.len * (1 - teil) * 0.9, reihen = WB ? WB.reihen : 1, seite0 = r() < 0.5 ? 1 : -1, beide = WB ? r() < WB.beide : false;
+        const amHolz = (o, n0, seitlich) => {   // eine Kolonie am liegenden Stamm: über einen Abschnitt, in Reihen übereinander, an einer oder beiden Seiten; eine zweite Art am anderen Ende und auf der anderen Seite
+          const n = WB ? zahl() : n0, teil = WB ? WB.teil[0] + r() * (WB.teil[1] - WB.teil[0]) : 0.4, mitte = (m === 1 ? -mitteB : m ? r() - 0.5 : mitteB) * o.len * (1 - teil) * 0.9, reihen = WB ? WB.reihen : 1, seite0 = m % 2 ? -seiteB : seiteB, beide = WB ? r() < WB.beide : false;
           for (let j = 0; j < n; j++) { const u = clamp(mitte + (j / Math.max(1, n - 1) - 0.5) * o.len * teil + (r() - 0.5) * 0.12, -o.len * 0.46, o.len * 0.46), sx = o.x + Math.cos(o.rot) * u, sz = o.z - Math.sin(o.rot) * u, sd = beide && j % 2 ? -seite0 : seite0, a = -o.rot + sd * Math.PI / 2;
             const reihe = j % reihen, hoch = reihen > 1 ? (reihe / (reihen - 1) - 0.5) * o.dick * 1.1 : (r() - 0.3) * o.dick * 0.6;   // Etagen übereinander
             if (seitlich) L.push({ art: c.pilz, i, k, x: sx + Math.cos(a) * o.dick * (0.95 - Math.abs(hoch) * 0.6), y: o.y + hoch, z: sz + Math.sin(a) * o.dick * (0.95 - Math.abs(hoch) * 0.6), yaw: -a, gr: groesse() * (WB ? 1 : j ? 0.85 : 1), h: 0.1, hell: 0.85 + r() * 0.3, kipp: (r() - 0.5) * 0.3 });
@@ -143,7 +143,7 @@ export function machPilze(env) {
         const n = P.rolle === 'Parasit' ? 2 + Math.floor(r() * 3) : 1 + Math.floor(r() * 4);
         for (let j = 0; j < n; j++) { const x = bx + (r() - 0.5) * 0.8 * (j > 0), z = bz + (r() - 0.5) * 0.8 * (j > 0); if (env.frei && !env.frei(x, z)) continue;
           L.push({ art: c.pilz, i, k, x, y: env.hoehe(x, z) - 0.005, z, yaw: r() * 6.283, gr: (0.75 + r() * 0.5) * (j ? 0.8 : 1), h: geo(c.pilz).boundingBox.max.y }); }
-      });
+      }));
     }
     for (const p of L) p.gr *= SICHT;   // etwas größer gezeichnet als draußen, damit man sie zwischen dem Laub findet
     for (const p of L) { const m = netz(p.art); if (m.count >= NETZ_MAX) continue; _e.set(p.kipp || 0, p.yaw, 0); _q.setFromEuler(_e); _v.set(p.x, p.y, p.z); _s.setScalar(p.gr); _m.compose(_v, _q, _s); _c.setScalar(p.hell || 1); m.setColorAt(m.count, _c); m.setMatrixAt(m.count++, _m); }

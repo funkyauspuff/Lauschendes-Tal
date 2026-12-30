@@ -179,10 +179,10 @@ details.zus p{margin:4px 0 0;font-size:15px;color:var(--muted)}
 <div class="ov" id="zoom"><div class="sheet" id="zs"></div></div>
 <div class="ov" id="review"><div class="sheet" id="revs"></div></div>
 
-<script src="sim-0.82.js"></script>
+<script src="sim-0.83.js"></script>
 <script>
 {
-const S = window.TalSim, KEY = 'lauschendes-tal-v4', SIM_V = '0.82';
+const S = window.TalSim, KEY = 'lauschendes-tal-v4', SIM_V = '0.83';
 // Wenn der Browser eine ältere Fassung des Talkerns aus dem Zwischenspeicher lädt, passt sie nicht zur Seite
 const problems = [];
 function problem(text) {
@@ -747,12 +747,14 @@ function cellG(c, encs, k) {
     if (e.kind === 'visit') g += `<ellipse cx="62" cy="30" rx="11" ry="8" fill="#f0c23a"/><path d="M57 23 v14 M64 23 v14" stroke="#222" stroke-width="3"/><ellipse cx="60" cy="20" rx="7" ry="4" fill="#fff" opacity=".7"/>`;
     if (e.kind === 'spawn') for (let n = 0; n < 12; n++) g += `<circle cx="${30 + r(n) * 40}" cy="${55 + r(n + 4) * 25}" r="5" fill="#dfe8e0" stroke="#223" stroke-width="1"/>`;
   }
-  if (c.pilz && S.PILZE[c.pilz]) { const Q = S.PILZE[c.pilz]; // ein Pilz im Herbst, unten rechts
+  [c.pilz, ...(c.pilzMehr || [])].forEach((id, m) => { const Q = S.PILZE[id]; if (!Q) return;   // ein Pilz unten rechts; weitere Arten am selben Stamm daneben, etwas kleiner
+    g += `<g transform="${['', 'translate(2 -34) scale(.9)', 'translate(-44 -38) scale(.8)'][m] || ''}">`;
     if (Q.konsole) g += `<path d="M60 70 q18 -16 34 0 q-17 8 -34 0z" fill="${Q.hut}" stroke="#5a5448" stroke-width="2"/>`;
     else { g += `<rect x="70" y="72" width="9" height="22" rx="3" fill="${Q.stiel}"/><path d="M58 76 q16 -26 33 0z" fill="${Q.hut}"/>`;
-      if (Q.punkte) for (let n = 0; n < 5; n++) g += `<circle cx="${64 + r(n + 40) * 20}" cy="${66 + r(n + 50) * 8}" r="${Q.punkte === 2 ? 1.6 : 2.2}" fill="${Q.punkte === 2 ? '#7a6448' : '#ffffff'}"/>`; }
-    if (!(w.pilze || {})[c.pilz]) g += `<text x="74" y="62" font-size="16" fill="#fff" stroke="#3a3020" stroke-width=".6">?</text>`;
-  }
+      if (Q.punkte) for (let n = 0; n < 5; n++) g += `<circle cx="${64 + r(n + 40 + m * 7) * 20}" cy="${66 + r(n + 50 + m * 7) * 8}" r="${Q.punkte === 2 ? 1.6 : 2.2}" fill="${Q.punkte === 2 ? '#7a6448' : '#ffffff'}"/>`; }
+    if (!(w.pilze || {})[id]) g += `<text x="74" y="62" font-size="16" fill="#fff" stroke="#3a3020" stroke-width=".6">?</text>`;
+    g += '</g>';
+  });
   if (c.c === 'nadeln') for (let n = 0; n < 14; n++) g += `<path d="M${10 + r(n) * 80} ${10 + r(n + 3) * 80} l${r(n + 6) * 10 - 5} ${r(n + 9) * 10 - 5}" stroke="#a8825a" stroke-width="2"/>`;
   if (c.c === 'stamm') g += `<rect x="8" y="52" width="84" height="22" rx="11" fill="#7a5a3a" transform="rotate(-12 50 63)"/><ellipse cx="90" cy="54" rx="6" ry="11" fill="#a8865a" transform="rotate(-12 50 63)"/><path d="M20 60 h50" stroke="#4f8a3a" stroke-width="4" opacity=".7" transform="rotate(-12 50 63)"/>`;
   if (c.alt) g += `<ellipse cx="50" cy="80" rx="7" ry="11" fill="#2a1e14"/>`;
@@ -800,8 +802,12 @@ function renderZoom() {
     if (c.alt) h += '<p class="hint" style="margin:6px 0 0">Eine alte, hohle Linde. Im Mulm innen wächst eine Wurzel von oben hinab: Der Baum holt sich die Nährstoffe aus seinem eigenen vermoderten Kern zurück.</p>';
     if (c.hb) h += '<p class="hint" style="margin:6px 0 0">Ein Habitatbaum: Er bleibt stehen, bis er von selbst fällt.</p>';
     { const si = S.stammInfo ? S.stammInfo(w, zi, zsel) : null;   // liegende Stämme und was an ihnen wächst
-      if (si && si.name) h += `<p class="hint" style="margin:6px 0 0">Hier liegt ein Stamm (${esc(si.name)}), ${si.alter ? `seit etwa ${si.alter} Jahr${si.alter === 1 ? '' : 'en'}` : 'erst seit diesem Jahr'}.${si.dauer ? ` ${esc(S.PILZE[si.dauer].name)} wächst an ihm, Jahr für Jahr.` : ''}</p>`;
-      else if (si && si.dauer) h += `<p class="hint" style="margin:6px 0 0">${esc(S.PILZE[si.dauer].name)} wächst an diesem Baum, Jahr für Jahr.</p>`; }
+      const kennt = p => !!(w.pilze || {})[p], dauer = p => kennt(p) ? S.PILZE[p].name : 'Eine Konsole, die du noch nicht kennst,', jetzt = [c.pilz, ...(c.pilzMehr || [])].filter(p => p && S.PILZE[p]);
+      const namen = L => { const k = L.filter(kennt).map(p => S.PILZE[p].name), u = L.length - k.length; if (u) k.push(u === 1 ? 'ein Pilz, den du noch nicht kennst' : `${['', '', 'zwei', 'drei'][u] || u} Pilze, die du noch nicht kennst`); return k.length > 1 ? k.slice(0, -1).join(', ') + ' und ' + k[k.length - 1] : k[0]; };
+      const andere = jetzt.filter(p => !si || p !== si.dauer);   // mehrere Arten leben zugleich im Holz (v0.83)
+      const neben = !(si && si.name) ? '' : si.dauer && andere.length ? ` Daneben ${andere.length > 1 || /Pilze,/.test(namen(andere)) ? 'wachsen' : 'wächst'} gerade ${namen(andere)}.` : jetzt.length >= 2 ? ` Gerade wachsen ${['', '', 'zwei', 'drei'][jetzt.length] || jetzt.length} Pilzarten an ihm: ${namen(jetzt)}.` : '';
+      if (si && si.name) h += `<p class="hint" style="margin:6px 0 0">Hier liegt ein Stamm (${esc(si.name)}), ${si.alter ? `seit etwa ${si.alter} Jahr${si.alter === 1 ? '' : 'en'}` : 'erst seit diesem Jahr'}.${si.dauer ? ` ${esc(dauer(si.dauer))} wächst an ihm, Jahr für Jahr.` : ''}${esc(neben)}</p>`;
+      else if (si && si.dauer) h += `<p class="hint" style="margin:6px 0 0">${esc(dauer(si.dauer))} wächst an diesem Baum, Jahr für Jahr.</p>`; }
     { const mf = S.moosFlechten ? S.moosFlechten(w, zi) : null, baum = S.PLANTS[c.c] && S.PLANTS[c.c].form === 'baum', st = c.c === 'stamm' || c.u === 'stamm' || (S.stammInfo && S.stammInfo(w, zi, zsel) && S.stammInfo(w, zi, zsel).name), L = [];   // Moose und Flechten, wo sie hier wachsen
       if (mf) {
         if (st && mf.baummoos > 0.35) L.push(mf.baummoos > 0.7 ? 'Der liegende Stamm ist ganz von Moos überzogen.' : 'Auf dem liegenden Stamm wachsen Moospolster.');

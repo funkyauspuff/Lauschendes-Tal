@@ -1,6 +1,6 @@
 // Pilze an liegenden Stämmen (v0.80): Jeder Stamm hat ein Alter und eine Baumart, trägt eigene Holzpilze nach Zersetzungsstadium, Baumart und Feuchte,
 // und mehrjährige Konsolen bleiben Jahr für Jahr am selben Stamm.
-require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.82.js')); const S = globalThis.TalSim; const fs = require('fs');
+require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.83.js')); const S = globalThis.TalSim; const fs = require('fs');
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const basis = JSON.parse(fs.readFileSync(process.env.TAL_BEISPIEL || require('path').join(__dirname, 'fixtures', 'tal_beispiel.json'))).tal;
 const kopie = x => JSON.parse(JSON.stringify(x));
@@ -36,7 +36,7 @@ const wetterNormal = w => { if (w.wetter) { w.wetter.regen = 1; w.wetter.art = n
   for (let q = 0; q < 24; q++) {
     for (const i of waelder(w)) { const c = S.zoomCells(w, i), t = w.tiles[i]; if (!t.staemme) continue;
       for (const k of stammZellen(w, i)) { const s = t.staemme[k]; if (!s) continue; const n = (i + k) % 2;
-        s.j = w.year - (n ? 1 : 22); s.b = (i + k) % 3 ? 'buche' : 'birke'; if (t.dauerPilz) delete t.dauerPilz[k];   // feste Alter und Baumarten für den Versuch
+        s.j = w.year - (n ? 1 : 22); s.b = (i + k) % 3 ? 'buche' : 'birke'; delete s.m; delete s.mj; if (t.dauerPilz) delete t.dauerPilz[k];   // feste Alter und Baumarten für den Versuch
         t.pilzJ = -1; const c2 = S.zoomCells(w, i), p = c2[k].pilz; if (!p || !HOLZ.includes(p)) continue; funde[n ? 'jung' : 'alt'].push(p); funde[s.b].push(p); } }
     S.stepSeason(w); }
   pruef(funde.jung.length > 10 && !funde.jung.some(p => spaet.includes(p)), `junge Stämme (1 Jahr): ${funde.jung.length} Pilze, keine Spätzersetzer (${[...new Set(funde.jung)].join(', ')})`);

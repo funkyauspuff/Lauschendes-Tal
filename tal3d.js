@@ -1367,9 +1367,9 @@ function griffOptionen(g) {
     if (g.pilz && k !== g.k) continue; // ein Pilz gehört zu genau einer Zelle
     let ops = []; try { ops = S.cellOptions(w, i, k); } catch (e) {}
     for (const o of ops) {
-      const unten = o.id.endsWith('_u'), basis = unten ? o.id.slice(0, -2) : o.id, art = unten ? c.u : c.c;
-      if (g.boden ? !BODEN_TATEN.includes(basis) : (!PFL_TATEN.includes(basis) || (g.pilz ? c.pilz !== g.pilz || unten || !basis.startsWith('pilz_') : art !== g.pid || basis.startsWith('pilz_')))) continue;
-      if (!out.has(basis)) out.set(basis, { id: o.id, basis, k, label: unten ? o.label.replace(/^Darunter, [^:]*: /, '') : o.label, needs: o.needs });
+      const unten = o.id.endsWith('_u'), basis = unten ? o.id.slice(0, -2) : o.id.replace(/_p\d$/, ''), art = unten ? c.u : c.c;   // _p1, _p2: weitere Pilzarten am selben Stamm
+      if (g.boden ? !BODEN_TATEN.includes(basis) : (!PFL_TATEN.includes(basis) || (g.pilz ? (o.pilz || c.pilz) !== g.pilz || unten || !basis.startsWith('pilz_') : art !== g.pid || basis.startsWith('pilz_')))) continue;
+      if (!out.has(basis)) out.set(basis, { id: o.id, basis, k, label: unten ? o.label.replace(/^Darunter, [^:]*: /, '') : basis === 'pilz_bestimmen' ? 'Pilz bestimmen' : o.label, needs: o.needs });
     }
   }
   return [...out.values()];
@@ -1780,6 +1780,6 @@ function startWahl() {
     catch (er) { $('laden').textContent = 'Die Datei ging nicht: ' + (er.message || er); }
   };
 }
-window.__tal3d = { kamera: () => ({ x: camera.position.x, y: camera.position.y, z: camera.position.z }), listen: () => ({ baeume, straeucher, haeuser, hindernis, pilze: pilzwelt.liste(), totholz, jung: jungBaeume, baumInfo: baumwelt.info ? baumwelt.info() : null, jungR: baumwelt.jungRadius() }), pflListe: () => pflListe, pilzwelt: () => pilzwelt, griff: () => griff, spurAt: (x, z) => spurAt(x, z), bauTal: () => bauTal(), pflBlick: () => { camera.getWorldDirection(_f3); const b = pflanzeImBlick(0); return b && { ...b, cam: camera.position.toArray(), f: _f3.toArray() }; }, S, scene, camera, renderer, ich, bild, betreten, hud: () => w && hud(), klang, tierwelt: () => tierwelt, kraeuter: () => kraeuter, strauchwelt: () => strauchwelt, baumwelt: () => baumwelt, baeume: () => baeume, straeucher: () => straeucher, hoeheAt: hoehe, gaerten: () => gaerten, glas: () => $('bGlas').click(), setRuhe: v => { ruhe = v; }, setHeute: t => { heute = Object.assign(wetterFuer(tagNr), t); }, wetter: () => wj, get w() { return w; }, setStunde: h => { stunde = h; }, startWahl, bauTal };
+window.__tal3d = { kamera: () => ({ x: camera.position.x, y: camera.position.y, z: camera.position.z }), listen: () => ({ baeume, straeucher, haeuser, hindernis, pilze: pilzwelt.liste(), totholz, jung: jungBaeume, baumInfo: baumwelt.info ? baumwelt.info() : null, jungR: baumwelt.jungRadius() }), pflListe: () => pflListe, pilzwelt: () => pilzwelt, griff: () => griff, griffOptionen: g => griffOptionen(g), spurAt: (x, z) => spurAt(x, z), bauTal: () => bauTal(), pflBlick: () => { camera.getWorldDirection(_f3); const b = pflanzeImBlick(0); return b && { ...b, cam: camera.position.toArray(), f: _f3.toArray() }; }, S, scene, camera, renderer, ich, bild, betreten, hud: () => w && hud(), klang, tierwelt: () => tierwelt, kraeuter: () => kraeuter, strauchwelt: () => strauchwelt, baumwelt: () => baumwelt, baeume: () => baeume, straeucher: () => straeucher, hoeheAt: hoehe, gaerten: () => gaerten, glas: () => $('bGlas').click(), setRuhe: v => { ruhe = v; }, setHeute: t => { heute = Object.assign(wetterFuer(tagNr), t); }, wetter: () => wj, get w() { return w; }, setStunde: h => { stunde = h; }, startWahl, bauTal };
 startWahl();
 if (!window.__test3d) requestAnimationFrame(schleife);
