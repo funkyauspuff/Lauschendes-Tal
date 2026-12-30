@@ -1,7 +1,7 @@
 // Mehrere Pilzarten an einem Stamm (v0.83): Im Holz eines liegenden Stamms leben neben einer mehrjährigen Konsole bis zu zwei weitere Arten,
 // jede in ihrem Abschnitt der Zersetzung. Sie bleiben, bis das Holz für sie zu weit zersetzt ist, und tragen nebeneinander Fruchtkörper.
 // Konsolen, die das ganze Jahr stehen, bleiben das ganze Jahr sichtbar. Jede Art am Stamm lässt sich bestimmen und sammeln.
-require(process.argv[2] || require('path').join(__dirname,'..','sim-0.86.js')); const S = globalThis.TalSim; const fs = require('fs');
+require(process.argv[2] || require('path').join(__dirname,'..','sim-0.87.js')); const S = globalThis.TalSim; const fs = require('fs');
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const basis = JSON.parse(fs.readFileSync(process.env.TAL_BEISPIEL || require('path').join(__dirname,'fixtures','tal_beispiel.json'))).tal;
 const kopie = x => JSON.parse(JSON.stringify(x));
