@@ -82,12 +82,27 @@ export function pilzAussehen(art, P) {
 }
 
 const SICHT = 1.5;
+// Wie eine Kolonie am Holz aussieht: wie viele Fruchtkörper, über welchen Teil des Stamms, in wie vielen Reihen übereinander.
+// Die Schmetterlingstramete wächst in Reihen und Etagen, oft über weite Teile eines Stamms; Zunderschwamm und Lackporling sitzen als wenige große Konsolen.
+const WUCHS = {
+  schmetterlingstramete: { n: [14, 34], teil: [0.4, 0.85], reihen: 3, gr: [0.55, 0.95], beide: 0.7 },
+  spaltblaettling: { n: [10, 24], teil: [0.3, 0.7], reihen: 2, gr: [0.7, 1.05], beide: 0.5 },
+  birkenporling: { n: [1, 4], teil: [0.2, 0.6], reihen: 1, gr: [0.9, 1.25], beide: 0.3 },
+  zunderschwamm: { n: [2, 6], teil: [0.2, 0.6], reihen: 2, gr: [0.8, 1.25], beide: 0.3 },
+  lackporling: { n: [1, 4], teil: [0.2, 0.5], reihen: 1, gr: [0.9, 1.3], beide: 0.3 },
+  austernseitling: { n: [2, 5], teil: [0.15, 0.35], reihen: 2, gr: [0.8, 1.15], beide: 0.4 },
+  samtfussruebling: { n: [2, 5], teil: [0.1, 0.3], reihen: 1, gr: [0.8, 1.1], beide: 0.2 },
+  hallimasch: { n: [3, 7], teil: [0.2, 0.5], reihen: 1, gr: [0.8, 1.15], beide: 0.4 },
+  druesling: { n: [6, 14], teil: [0.3, 0.7], reihen: 1, gr: [0.8, 1.2], beide: 0.3 },
+  zitterzahn: { n: [2, 6], teil: [0.2, 0.4], reihen: 1, gr: [0.8, 1.1], beide: 0.3 },
+};
+const NETZ_MAX = 600;
 export function machPilze(env) {
   const gruppe = new THREE.Group(), mat = new THREE.MeshLambertMaterial({ vertexColors: true });
-  const geos = new Map(), netze = new Map(), _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new THREE.Vector3(), _s = new THREE.Vector3();
+  const geos = new Map(), netze = new Map(), _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color();
   let liste = [], mitte = null, schl = '';
   const geo = art => { let g = geos.get(art); if (!g) { g = baue(art, env.S.PILZE[art]); geos.set(art, g); } return g; };
-  function netz(art) { let m = netze.get(art); if (!m) { m = new THREE.InstancedMesh(geo(art), mat, 160); m.count = 0; m.frustumCulled = false; m.receiveShadow = true; gruppe.add(m); netze.set(art, m); } return m; }
+  function netz(art) { let m = netze.get(art); if (!m) { m = new THREE.InstancedMesh(geo(art), mat, NETZ_MAX); m.count = 0; m.frustumCulled = false; m.receiveShadow = true; gruppe.add(m); netze.set(art, m); } return m; }
   function setzen(hier) {
     const w = env.w(), S = env.S, T = env.T, W = env.W, L = [];
     for (const m of netze.values()) m.count = 0;
@@ -104,12 +119,15 @@ export function machPilze(env) {
         const inZelle = (x, z, m = 1) => x > x0 - m && x < x0 + cs + m && z > z0 - m && z < z0 + cs + m;
         const quelle = P.strauch ? straeucher : baeume, passend = P.wirte ? quelle.filter(b => P.wirte.includes(b.id)) : quelle, nah = (L, x, z) => L.slice().sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z))[0];
         const wirt = nah(passend.filter(b => inZelle(b.x, b.z)), cx, cz), hier = holzAlle.find(o => o.k === k), stamm = hier || nah(holzAlle.filter(o => inZelle(o.x, o.z, 0.5)), cx, cz);   // liegt in dieser Zelle ein Stamm, wächst ein Holzpilz an ihm
-        const amStamm = (b, n) => { const a0 = r() * 6.283, dick = P.strauch ? 0.05 : 0.07 + b.hoch * 0.012;   // eine Gruppe Konsolen übereinander am Stamm
-          for (let j = 0; j < n; j++) { const a = a0 + (r() - 0.5) * 0.9, y = b.y + (P.strauch ? 0.3 + r() * 0.6 : 0.4 + j * 0.16 + r() * 0.5);
-            L.push({ art: c.pilz, i, k, x: b.x + Math.cos(a) * dick, y, z: b.z + Math.sin(a) * dick, yaw: -a, gr: (0.9 + r() * 0.4) * (j ? 0.8 : 1), h: 0.1 }); } };
-        const amHolz = (o, n, seitlich) => { const u0 = (r() - 0.5) * o.len * 0.5;   // eine Gruppe am liegenden Stamm, in einem Abschnitt beieinander
-          for (let j = 0; j < n; j++) { const u = clamp(u0 + (r() - 0.5) * o.len * 0.4, -o.len * 0.45, o.len * 0.45), sx = o.x + Math.cos(o.rot) * u, sz = o.z - Math.sin(o.rot) * u, a = -o.rot + (r() < 0.5 ? Math.PI / 2 : -Math.PI / 2);
-            if (seitlich) L.push({ art: c.pilz, i, k, x: sx + Math.cos(a) * o.dick * 0.95, y: o.y + (r() - 0.3) * o.dick * 0.6, z: sz + Math.sin(a) * o.dick * 0.95, yaw: -a, gr: (0.8 + r() * 0.3) * (j ? 0.85 : 1), h: 0.1 });
+        const WB = WUCHS[c.pilz], zahl = (f = 1) => WB ? Math.max(1, Math.round((WB.n[0] + r() * (WB.n[1] - WB.n[0])) * f)) : 0, groesse = () => WB ? WB.gr[0] + r() * (WB.gr[1] - WB.gr[0]) : 0.9 + r() * 0.4;
+        const amStamm = (b, n0) => { const n = WB ? zahl(0.6) : n0, a0 = r() * 6.283, dick = P.strauch ? 0.05 : 0.07 + b.hoch * 0.012, breit = WB && WB.n[1] > 10 ? 1.6 : 0.9;   // eine Gruppe Konsolen übereinander am Stamm
+          for (let j = 0; j < n; j++) { const a = a0 + (r() - 0.5) * breit, y = b.y + (P.strauch ? 0.3 + r() * 0.6 : 0.3 + (n > 6 ? (j / n) * 1.4 : j * 0.16) + r() * 0.3);
+            L.push({ art: c.pilz, i, k, x: b.x + Math.cos(a) * dick, y, z: b.z + Math.sin(a) * dick, yaw: -a, gr: groesse() * (j && !WB ? 0.8 : 1), h: 0.1, hell: 0.85 + r() * 0.3, kipp: (r() - 0.5) * 0.25 }); } };
+        const amHolz = (o, n0, seitlich) => {   // eine Kolonie am liegenden Stamm: über einen Abschnitt, in Reihen übereinander, an einer oder beiden Seiten
+          const n = WB ? zahl() : n0, teil = WB ? WB.teil[0] + r() * (WB.teil[1] - WB.teil[0]) : 0.4, mitte = (r() - 0.5) * o.len * (1 - teil) * 0.9, reihen = WB ? WB.reihen : 1, seite0 = r() < 0.5 ? 1 : -1, beide = WB ? r() < WB.beide : false;
+          for (let j = 0; j < n; j++) { const u = clamp(mitte + (j / Math.max(1, n - 1) - 0.5) * o.len * teil + (r() - 0.5) * 0.12, -o.len * 0.46, o.len * 0.46), sx = o.x + Math.cos(o.rot) * u, sz = o.z - Math.sin(o.rot) * u, sd = beide && j % 2 ? -seite0 : seite0, a = -o.rot + sd * Math.PI / 2;
+            const reihe = j % reihen, hoch = reihen > 1 ? (reihe / (reihen - 1) - 0.5) * o.dick * 1.1 : (r() - 0.3) * o.dick * 0.6;   // Etagen übereinander
+            if (seitlich) L.push({ art: c.pilz, i, k, x: sx + Math.cos(a) * o.dick * (0.95 - Math.abs(hoch) * 0.6), y: o.y + hoch, z: sz + Math.sin(a) * o.dick * (0.95 - Math.abs(hoch) * 0.6), yaw: -a, gr: groesse() * (WB ? 1 : j ? 0.85 : 1), h: 0.1, hell: 0.85 + r() * 0.3, kipp: (r() - 0.5) * 0.3 });
             else L.push({ art: c.pilz, i, k, x: sx + Math.cos(a) * o.dick * 0.5, y: o.y + o.dick * 0.6, z: sz + Math.sin(a) * o.dick * 0.5, yaw: r() * 6.283, gr: (0.75 + r() * 0.4) * (j ? 0.85 : 1), h: geo(c.pilz).boundingBox.max.y }); } };
         if (P.konsole) {   // an einem Stamm: zuerst der liegende Stamm dieser Zelle, dann ein Wirt in der Zelle, dann ein liegender Stamm in der Nähe, dann ein Wirt in der Nähe
           if (hier && !P.strauch) return amHolz(hier, 3 + Math.floor(r() * 5), true);
@@ -128,8 +146,8 @@ export function machPilze(env) {
       });
     }
     for (const p of L) p.gr *= SICHT;   // etwas größer gezeichnet als draußen, damit man sie zwischen dem Laub findet
-    for (const p of L) { const m = netz(p.art); if (m.count >= 160) continue; _e.set(0, p.yaw, 0); _q.setFromEuler(_e); _v.set(p.x, p.y, p.z); _s.setScalar(p.gr); _m.compose(_v, _q, _s); m.setMatrixAt(m.count++, _m); }
-    for (const m of netze.values()) m.instanceMatrix.needsUpdate = true;
+    for (const p of L) { const m = netz(p.art); if (m.count >= NETZ_MAX) continue; _e.set(p.kipp || 0, p.yaw, 0); _q.setFromEuler(_e); _v.set(p.x, p.y, p.z); _s.setScalar(p.gr); _m.compose(_v, _q, _s); _c.setScalar(p.hell || 1); m.setColorAt(m.count, _c); m.setMatrixAt(m.count++, _m); }
+    for (const m of netze.values()) { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
     liste = L;
   }
   function update(z) {
