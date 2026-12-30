@@ -95,7 +95,7 @@ const AUSSEHEN = {
   uhu: 'eine große Eule mit Federohren', waldkauz: 'eine runde braune Eule ohne Federohren, mit dunklen Augen', luchs: 'eine große gefleckte Katze mit Pinselohren und kurzem Schwanz', wildkatze: 'eine grau getigerte Katze mit buschigem, geringeltem Schwanz', baummarder: 'ein schlankes braunes Tier mit gelbem Latz', dachs: 'ein graues, breites Tier mit schwarz-weiß gestreiftem Kopf', habicht: 'ein großer grauer Greifvogel mit gebänderter Brust', sperber: 'ein kleiner Greifvogel mit langem Schwanz', rotmilan: 'ein rostroter Greifvogel mit gegabeltem Schwanz', reh: 'ein schlankes braunes Tier mit hellem Spiegel', feldhase: 'ein Tier mit langen Ohren', igel: 'ein kleines stacheliges Tier', fuchs: 'ein rotes Tier mit buschigem Schwanz',
   wildschwein: 'ein dunkles, borstiges Tier', eichhoernchen: 'ein kleines rotes Tier mit buschigem Schwanz', abendsegler: 'ein flatterndes Tier in der Dämmerung', grasfrosch: 'ein brauner Frosch', ringelnatter: 'eine Schlange mit gelbem Halsfleck',
   steinmarder: 'ein schlankes dunkles Tier mit hellem Latz', wolf: 'ein großes graues Tier, wie ein Hund', rothirsch: 'ein großes rotbraunes Tier', wisent: 'ein mächtiges dunkles Rind mit Buckel', biber: 'ein Tier mit flachem Schwanz im Wasser',
-  aurorafalter: 'ein weißer Falter mit orangen Spitzen', blutbaer: 'ein schwarzer Falter mit roten Flecken', ameisenblaeuling: 'ein kleiner blauer Falter', scheckenfalter: 'ein orange gescheckter Falter',
+  aurorafalter: 'ein weißer Falter mit orangen Spitzen', schwalbenschwanz: 'ein großer gelber Falter mit schwarzen Adern und zwei Schwänzchen', blutbaer: 'ein schwarzer Falter mit roten Flecken', ameisenblaeuling: 'ein kleiner blauer Falter', scheckenfalter: 'ein orange gescheckter Falter',
   hummel: 'eine pelzige, brummende Biene', wildbiene: 'eine kleine Biene', schwebfliege: 'eine gestreifte Fliege, die in der Luft steht', libelle: 'eine Libelle', hirschkaefer: 'ein großer Käfer mit geweihartigen Zangen', maikaefer: 'ein brauner Käfer mit gefächerten Fühlern', feldgrille: 'eine schwarze Grille mit dickem Kopf', heupferd: 'eine große grüne Heuschrecke mit langen Fühlern',
   laufkaefer: 'ein schwarz glänzender Käfer, der schnell läuft', marienkaefer: 'ein roter Käfer mit schwarzen Punkten', ameise: 'Ameisen', blattlaus: 'winzige grüne Tiere an einem Stängel', regenwurm: 'ein Wurm',
   zecke: 'ein winziges dunkles Tier an einer Grasspitze', schnecke: 'eine Schnecke mit Gehäuse', feldmaus: 'eine kleine Maus', kreuzspinne: 'eine Spinne in ihrem Netz', maulwurf: 'frisch aufgeworfene Erde',
@@ -113,6 +113,7 @@ const HERDENTIERE = new Set(Object.values(HERDE));
 const SZ = { steinmarder: 0.5, wolf: 1, rothirsch: 1.5, wisent: 2.5, biber: 0.6, hausschwein: 1, schaf: 1, ziege: 0.9, pferd: 2, reh: 1, feldhase: 0.5, igel: 0.25, fuchs: 0.7, wildschwein: 1, eichhoernchen: 0.2, kuh: 2, abendsegler: 0.3, grasfrosch: 0.07, ringelnatter: 0.4 };
 const FALTER = {
   aurorafalter: { v: '#f4f2ea', h: '#d8e0c8', spitze: '#e86a1a', gr: 0.045 },
+  schwalbenschwanz: { v: '#f0d860', h: '#d8c050', spitze: '#2a2622', gr: 0.06 },
   blutbaer: { v: '#2a2a2e', h: '#c8202a', gr: 0.04 },
   ameisenblaeuling: { v: '#6a8ad0', h: '#7a96d4', gr: 0.038 },
   scheckenfalter: { v: '#d8752a', h: '#c86a24', gr: 0.042 }

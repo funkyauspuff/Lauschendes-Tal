@@ -1,6 +1,6 @@
 // Hochrechnung (v0.79): „Was wäre, wenn alle so handelten wie du?“ fragt für alle Tiere gleich, ob ihnen ein Tal wie deins passt, nicht ob sie gerade da sind.
 // Wer durch die ganze Gegend zieht, Wolf und Wisent, ist immer nur in einem Tal; das sagt nichts darüber, ob dein Tal ihnen passt.
-require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.83.js')); const S = globalThis.TalSim; const fs = require('fs');
+require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.84.js')); const S = globalThis.TalSim; const fs = require('fs');
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const basis = JSON.parse(fs.readFileSync(process.env.TAL_BEISPIEL || require('path').join(__dirname, 'fixtures', 'tal_beispiel.json'))).tal;
 const kopie = x => JSON.parse(JSON.stringify(x));
