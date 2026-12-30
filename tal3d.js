@@ -1264,10 +1264,10 @@ function pflanzeImBlick(dt) {
     const y = clamp(O.y + F.y * Math.max(t, 0), c.y0, c.y1), dy = y - O.y, d = Math.hypot(dh, dy); if (d < 0.2) continue;
     const cos = (dx * F.x + dy * F.y + dz * F.z) / d; if (cos < 0.8) continue;
     const r = c.stamm && y < c.stamm ? c.rs : c.r, tol = Math.max(Math.atan(r / d), fernglas ? 0.006 : 0.02);
-    const vorn = d - r * 0.8; // gemessen bis zur Außenseite: der Strauch vor dem Kraut gewinnt
-    if (Math.acos(Math.min(1, cos)) < tol && vorn < bd) { bd = vorn; best = c; }
+    const ang = Math.acos(Math.min(1, cos)), vorn = d - r * 0.8; // gemessen bis zur Außenseite: der Strauch vor dem Kraut gewinnt
+    const wert = c.art === 'pilz' && ang < tol * 0.9 ? vorn - 0.5 : vorn;   // ein Pilz, auf den du genau zielst, gewinnt vor dem Baum, an dem er wächst
+    if (ang < tol && wert < bd) { bd = wert; best = c; best.dist = vorn; best.q = ang / tol; }
   }
-  if (best) best.dist = bd;
   return best;
 }
 function sichtZeigen(html, ms) { const el = $('sicht'); el.innerHTML = html; el.classList.add('on'); clearTimeout(sichtT); sichtT = setTimeout(() => el.classList.remove('on'), ms); }
@@ -1278,6 +1278,7 @@ function anzeige(c) { if (!c.spur) return textVon(c); const nm = nameVon(c.id); 
 // Der Kern denkt in Zellen einer Fläche: Zu dem Strauch vor dir sucht das 3D eine Zelle mit derselben Art.
 // Eine Kraft gibt fünf Handgriffe an einer Fläche für die Jahreszeit (so ist es im Kern).
 const REICH = { kraut: 2.3, garten: 2.3, strauch: 3.0, baum: 3.2, pilz: 2.3 };
+const FEST = new Set(['bodenmoos', 'baummoos', 'bartflechte', 'gelbflechte']);   // Moos und Flechten: still an ihrem Platz
 const PFL_TATEN = ['ernten', 'samen', 'triebe', 'schneiden', 'ausreissen', 'saemling', 'roden', 'faellen', 'habitatbaum', 'pilz_bestimmen', 'pilz_sammeln'];
 const BODEN_TATEN = ['saeen', 'setzen', 'saemling', 'stamm_holen'];
 let griff = null, bodenT = 0, bodenKey = '';
@@ -1521,9 +1522,10 @@ function beobachten(dt) {
     const ang = Math.acos(Math.min(1, cos)), tol = Math.max(Math.atan(c.gr / d) * 1.6, fernglas ? 0.012 : 0.035), q = ang / tol;
     if (q < bs) { bs = q; best = c; best.__d = d; }
   }
-  // Tiere zuerst, sie bleiben nicht lange. Steht aber eine Pflanze in Reichweite vor dir, gilt sie: der Kleiber am Stamm hindert dich nicht am Ernten
-  const pfl = pflanzeImBlick(dt);
-  if (!best || (pfl && pfl.dist <= (REICH[pfl.art] || 0) && best.__d > pfl.dist - 0.3)) best = pfl;
+  // Tiere zuerst, sie bleiben nicht lange. Steht aber eine Pflanze in Reichweite vor dir, gilt sie: der Kleiber am Stamm hindert dich nicht am Ernten.
+  // Moos und Flechten sitzen auf dem Baum: Zielst du genau auf sie, gelten sie, auch wenn der Baum in Reichweite steht.
+  const pfl = pflanzeImBlick(dt), fest = best && FEST.has(best.id) && bs < 0.9 && pfl && best.__d <= pfl.dist + 0.6 && !(pfl.art === 'pilz' && pfl.q <= bs);   // zwischen Moos und Pilz gilt, worauf du genauer zielst
+  if (!best || (pfl && !fest && pfl.dist <= (REICH[pfl.art] || 0) && best.__d > pfl.dist - 0.3)) best = pfl;
   if (!best) { blickRef = null; blickT = 0; korn.style.opacity = 0.55; korn.style.setProperty('--p', 0); hinschauen(dt, bodenImBlick()); return; }
   const ref = best.key || best.ref;
   if (ref !== blickRef) {
@@ -1778,6 +1780,6 @@ function startWahl() {
     catch (er) { $('laden').textContent = 'Die Datei ging nicht: ' + (er.message || er); }
   };
 }
-window.__tal3d = { listen: () => ({ baeume, straeucher, haeuser, hindernis, pilze: pilzwelt.liste(), totholz, jung: jungBaeume, baumInfo: baumwelt.info ? baumwelt.info() : null, jungR: baumwelt.jungRadius() }), pflListe: () => pflListe, pilzwelt: () => pilzwelt, griff: () => griff, spurAt: (x, z) => spurAt(x, z), bauTal: () => bauTal(), pflBlick: () => { camera.getWorldDirection(_f3); const b = pflanzeImBlick(0); return b && { ...b, cam: camera.position.toArray(), f: _f3.toArray() }; }, S, scene, camera, renderer, ich, bild, betreten, hud: () => w && hud(), klang, tierwelt: () => tierwelt, kraeuter: () => kraeuter, strauchwelt: () => strauchwelt, baumwelt: () => baumwelt, baeume: () => baeume, straeucher: () => straeucher, hoeheAt: hoehe, gaerten: () => gaerten, glas: () => $('bGlas').click(), setRuhe: v => { ruhe = v; }, setHeute: t => { heute = Object.assign(wetterFuer(tagNr), t); }, wetter: () => wj, get w() { return w; }, setStunde: h => { stunde = h; }, startWahl, bauTal };
+window.__tal3d = { kamera: () => ({ x: camera.position.x, y: camera.position.y, z: camera.position.z }), listen: () => ({ baeume, straeucher, haeuser, hindernis, pilze: pilzwelt.liste(), totholz, jung: jungBaeume, baumInfo: baumwelt.info ? baumwelt.info() : null, jungR: baumwelt.jungRadius() }), pflListe: () => pflListe, pilzwelt: () => pilzwelt, griff: () => griff, spurAt: (x, z) => spurAt(x, z), bauTal: () => bauTal(), pflBlick: () => { camera.getWorldDirection(_f3); const b = pflanzeImBlick(0); return b && { ...b, cam: camera.position.toArray(), f: _f3.toArray() }; }, S, scene, camera, renderer, ich, bild, betreten, hud: () => w && hud(), klang, tierwelt: () => tierwelt, kraeuter: () => kraeuter, strauchwelt: () => strauchwelt, baumwelt: () => baumwelt, baeume: () => baeume, straeucher: () => straeucher, hoeheAt: hoehe, gaerten: () => gaerten, glas: () => $('bGlas').click(), setRuhe: v => { ruhe = v; }, setHeute: t => { heute = Object.assign(wetterFuer(tagNr), t); }, wetter: () => wj, get w() { return w; }, setStunde: h => { stunde = h; }, startWahl, bauTal };
 startWahl();
 if (!window.__test3d) requestAnimationFrame(schleife);
