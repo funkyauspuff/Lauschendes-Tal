@@ -1,5 +1,5 @@
 // Wolf (v0.78): ein Habitatgeneralist. Er braucht genug Beute und ruhige Rückzugsorte, jagt auch auf offenem Land; keine harte Grenze bei 20 Deckungsflächen
-require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.85.js')); const S = globalThis.TalSim; const fs = require('fs');
+require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.86.js')); const S = globalThis.TalSim; const fs = require('fs');
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const basis = JSON.parse(fs.readFileSync(process.env.TAL_BEISPIEL || require('path').join(__dirname, 'fixtures', 'tal_beispiel.json'))).tal;
 const W = S.SPECIES.find(s => s.id === 'wolf'), K = w => S.capacities(w).wolf;

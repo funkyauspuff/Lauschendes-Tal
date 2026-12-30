@@ -1,4 +1,4 @@
-/* Lauschendes Tal – Simulationskern v0.85 (gefährdete Arten des offenen Landes: Braunkehlchen, Rebhuhn, Wendehals, Feldhamster, Arnika; Fenchel im Garten; davor v0.84 Schwalbenschwanz an Wilder Möhre und Dill; davor v0.83 mehrere Pilzarten zugleich an einem liegenden Stamm; davor v0.82 Springschwänze und Hornmilben, Flechtenbären, Zaunkönig; bemoostes Holz als Keimbett, Moospolster halten Wasser; davor v0.81 Moose am Boden und an Stämmen, Bart- und Gelbflechten; Ammoniak je Fläche; davor v0.80 jeder liegende Stamm trägt eigene Holzpilze nach Alter, Baumart und Feuchte; mehrjährige Konsolen bleiben am Stamm; davor v0.79 Risse nennen, wer es war; die Hochrechnung fragt, ob ein Tal wie deins einer Art passt, nicht ob sie gerade da ist; davor v0.78 Wolf als Habitatgeneralist: Beute und ruhige Rückzugsorte statt nur Wald; davor v0.77 Kuckuck lebt von Raupen, Heuschrecken und Käfern; davor v0.76 eine ganze Herde oder alle Hühner auf einmal abgeben; davor v0.75 Rothirsch als Tier halboffener Landschaften: Einstand in Wald, Dickicht und Hecke, Äsung auf Wiesen am Waldrand; Mäusebussard brütet auch tiefer im Wald; davor v0.74 „Nicht mehr mähen“ zählt als Lassen wie „Acker aufgeben“; davor v0.73 Winterpilze: Austernseitling, Judasohr, Samtfußrübling, Zitterzahn, Schmetterlingstramete und Porlinge, Pilze in jeder Jahreszeit; davor v0.72 essbare Kräuter: Rohrkolben, Schilf, Wiesenknopf, Sauerampfer, Wilde Möhre und andere; davor v0.71 Fuchs und Mäusebussard leben auch ohne Feldmäuse, der Fuchs auch im geschlossenen Wald; davor v0.70 Wege: Trampelpfade und Wildwechsel aus dem Gehen von Mensch und Tier; davor v0.69 Erlen und Weiden am Bach fällen, sie schlagen wieder aus; davor v0.68 Bach mit Zellen, Ufern und Gumpen, Angeln in der Gumpe, Insekten trinken vom Blattwasser; davor v0.67 Wasserkreislauf mit Bilanz: Regen, Blätter, Boden, Pflanzen, Grundwasser, Quellen, Bach, Teichpegel, Tiere; davor v0.66 der Fuchs wird häufiger; davor v0.65 weitere Räuber: Luchs, Baummarder, Wildkatze, Dachs, Habicht, Sperber, Rotmilan, Waldkauz; davor v0.64 Flugjahr der Maikäfer ausdrücklich; davor v0.63 Altersklassen der Wirbeltiere; Maikäfer mit Engerling-Jahrgängen und Flugjahren, Feldgrille, Grünes Heupferd; davor v0.62 Ufer- und Wasserpflanzen: Röhricht, Seerose, Wasserlinse, Laichkraut, Hornblatt, Bachbunge, Brunnenkresse; davor v0.61 Schatten am Waldrand, Licht für Hecke und Hof, Hirschkäfer an warmen Rändern mit alten Eichen) – davor v0.60 (Artgruppen in den Kohorten, Licht für Kräuter und Sträucher, Ränder) – davor v0.59 (Kohorten: alte und junge Bäume, Licht durch die Schichten, Ausdünnung, Verbiss der Jungen) – davor v0.58 (Nester statt Sperre: Schneiden, Fällen und Ausgraben in jeder Jahreszeit, im Frühling und Sommer fragt ein Nest) – davor v0.57 (einzelne Gehölze fällen und ausgraben, Heu je Wiese) – davor v0.56 (Acker mit Rand, Hof mit Haus, Pflanzung in Reihen oder durchmischt, alles im Bewuchs) – davor v0.55 (Bewuchs: was wo steht, in Schichten je Zelle, gemeinsam für Nahansicht und 3D; Feldbuch zu Fuß) – davor v0.54 (Kanten aus dem Spielen: Mahdkalender, ferne Weiden, Heu vom abgebenden Hof, Rollen der Arten, mehr Wirkungen, Hinweise; Dünger: was sofort verfügbar ist und was über das Bodenleben geht; Fegen; Streifgebiet der Wisente; Wisente als Gäste der Gegend; Pferch und Lägerfluren; Wald lichtet sich unter Verbiss; Giftpflanzen; Wildkräuter übers Jahr; Lassen ist leichter als Tun; der zweite Schnitt; Mitspieler per Brief)
+/* Lauschendes Tal – Simulationskern v0.86 (gefährdete Arten in Wald und Wasser: Laubfrosch, Mopsfledermaus, Ästiger Stachelbart, Lungenflechte; davor v0.85 Braunkehlchen, Rebhuhn, Wendehals, Feldhamster, Arnika, Fenchel; davor v0.84 Schwalbenschwanz an Wilder Möhre und Dill; davor v0.83 mehrere Pilzarten zugleich an einem liegenden Stamm; davor v0.82 Springschwänze und Hornmilben, Flechtenbären, Zaunkönig; bemoostes Holz als Keimbett, Moospolster halten Wasser; davor v0.81 Moose am Boden und an Stämmen, Bart- und Gelbflechten; Ammoniak je Fläche; davor v0.80 jeder liegende Stamm trägt eigene Holzpilze nach Alter, Baumart und Feuchte; mehrjährige Konsolen bleiben am Stamm; davor v0.79 Risse nennen, wer es war; die Hochrechnung fragt, ob ein Tal wie deins einer Art passt, nicht ob sie gerade da ist; davor v0.78 Wolf als Habitatgeneralist: Beute und ruhige Rückzugsorte statt nur Wald; davor v0.77 Kuckuck lebt von Raupen, Heuschrecken und Käfern; davor v0.76 eine ganze Herde oder alle Hühner auf einmal abgeben; davor v0.75 Rothirsch als Tier halboffener Landschaften: Einstand in Wald, Dickicht und Hecke, Äsung auf Wiesen am Waldrand; Mäusebussard brütet auch tiefer im Wald; davor v0.74 „Nicht mehr mähen“ zählt als Lassen wie „Acker aufgeben“; davor v0.73 Winterpilze: Austernseitling, Judasohr, Samtfußrübling, Zitterzahn, Schmetterlingstramete und Porlinge, Pilze in jeder Jahreszeit; davor v0.72 essbare Kräuter: Rohrkolben, Schilf, Wiesenknopf, Sauerampfer, Wilde Möhre und andere; davor v0.71 Fuchs und Mäusebussard leben auch ohne Feldmäuse, der Fuchs auch im geschlossenen Wald; davor v0.70 Wege: Trampelpfade und Wildwechsel aus dem Gehen von Mensch und Tier; davor v0.69 Erlen und Weiden am Bach fällen, sie schlagen wieder aus; davor v0.68 Bach mit Zellen, Ufern und Gumpen, Angeln in der Gumpe, Insekten trinken vom Blattwasser; davor v0.67 Wasserkreislauf mit Bilanz: Regen, Blätter, Boden, Pflanzen, Grundwasser, Quellen, Bach, Teichpegel, Tiere; davor v0.66 der Fuchs wird häufiger; davor v0.65 weitere Räuber: Luchs, Baummarder, Wildkatze, Dachs, Habicht, Sperber, Rotmilan, Waldkauz; davor v0.64 Flugjahr der Maikäfer ausdrücklich; davor v0.63 Altersklassen der Wirbeltiere; Maikäfer mit Engerling-Jahrgängen und Flugjahren, Feldgrille, Grünes Heupferd; davor v0.62 Ufer- und Wasserpflanzen: Röhricht, Seerose, Wasserlinse, Laichkraut, Hornblatt, Bachbunge, Brunnenkresse; davor v0.61 Schatten am Waldrand, Licht für Hecke und Hof, Hirschkäfer an warmen Rändern mit alten Eichen) – davor v0.60 (Artgruppen in den Kohorten, Licht für Kräuter und Sträucher, Ränder) – davor v0.59 (Kohorten: alte und junge Bäume, Licht durch die Schichten, Ausdünnung, Verbiss der Jungen) – davor v0.58 (Nester statt Sperre: Schneiden, Fällen und Ausgraben in jeder Jahreszeit, im Frühling und Sommer fragt ein Nest) – davor v0.57 (einzelne Gehölze fällen und ausgraben, Heu je Wiese) – davor v0.56 (Acker mit Rand, Hof mit Haus, Pflanzung in Reihen oder durchmischt, alles im Bewuchs) – davor v0.55 (Bewuchs: was wo steht, in Schichten je Zelle, gemeinsam für Nahansicht und 3D; Feldbuch zu Fuß) – davor v0.54 (Kanten aus dem Spielen: Mahdkalender, ferne Weiden, Heu vom abgebenden Hof, Rollen der Arten, mehr Wirkungen, Hinweise; Dünger: was sofort verfügbar ist und was über das Bodenleben geht; Fegen; Streifgebiet der Wisente; Wisente als Gäste der Gegend; Pferch und Lägerfluren; Wald lichtet sich unter Verbiss; Giftpflanzen; Wildkräuter übers Jahr; Lassen ist leichter als Tun; der zweite Schnitt; Mitspieler per Brief)
  * Reine Logik, keine Darstellung. Alles hier ließe sich 1:1 nach Python übertragen.
  * Ein Jahr = ein Schritt. Populationen sind statistisch (Bestandsindex), nicht einzelne Tiere.
  */
@@ -239,7 +239,7 @@
   }
   // ---------- Mitspieler: ein Nachbartal spielt jemand anderes, Briefe tragen es hin und her ----------
   // Die Gegend rechnet weiter bei dir. Das Tal des Mitspielers wartet, bis seine Antwort kommt; bis dahin zählt es so, wie es zuletzt war.
-  const KERN = '0.85';                                                     // wie VERSION unten
+  const KERN = '0.86';                                                     // wie VERSION unten
   const fuerBrief = (w, kurz) => { const c = JSON.parse(JSON.stringify(w)); delete c.zoomCache; c.chronicle = (c.chronicle || []).slice(0, kurz ? 1 : 3); delete c.gast; return c; };
   function mitspielerGeben(R, k, player, name) {
     const nb = R.nachbarn[k], D = NACHBARN[k]; name = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 30) || 'Claude';
@@ -460,15 +460,16 @@
   // ---------- Kontext je Kachel ----------
   function ctxOf(world, i) {
     const T = world.tiles, nb = NB[i];
-    let woodNb = 0, wet = false, open = 0, hecke = false;
+    let woodNb = 0, wet = false, open = 0, hecke = false, feucht = false;
     for (const j of nb) {
       const u = T[j];
       woodNb = Math.max(woodNb, u.wood);
       if (u.t === 'bach' || u.t === 'feucht') wet = true;
+      if (u.t === 'feucht') feucht = true;   // v0.86: stehendes, flaches Wasser nebenan
       if (u.wood < 0.2 && u.t !== 'hof' && u.t !== 'bach') open++;
       if (u.t === 'hecke') hecke = true;
     }
-    return { woodNb, wet, open, hecke, geo: geoOf(i) };   // v0.85: der Untergrund, für Tiere, die graben
+    return { woodNb, wet, open, hecke, feucht, geo: geoOf(i) };   // v0.85: der Untergrund, für Tiere, die graben
   }
 
   // ---------- Wasser und Stickstoff im Bach ----------
@@ -2804,6 +2805,40 @@
       suit: (t) => (t.t === 'wald' || t.t === 'hof' || t.t === 'hecke') ? clamp((t.hoehlen || 0) * 1.5) : 0,
       kmod: (w) => clamp(0.3 + (w.pops.muecke || 0) / 150),
       gain: 'Höhlenbäume zum Schlafen, Insekten über Wasser und Wiese.', loss: 'Keine Höhlenbäume, oder zu wenig Insekten.' }),
+    // v0.86: gefährdete Arten in Wald und Wasser (Rote Listen Deutschlands: Laubfrosch gefährdet, Mopsfledermaus stark gefährdet, Lungenflechte vom Aussterben bedroht)
+    S({ id: 'mopsfledermaus', name: 'Mopsfledermaus', group: 'Säugetier', cap: 0.6, r: 0.3, mobile: true, selten: true,
+      unknown: 'In der Dämmerung jagt etwas Dunkles schnell und wendig dicht über den Baumkronen und am Waldrand entlang.',
+      known: 'Eine Mopsfledermaus, fast schwarz, mit kurzer Schnauze wie ein Mops und Ohren, die über der Stirn zusammenstoßen.',
+      info: 'Wohnt im Sommer hinter abstehender Rinde toter und absterbender Bäume und wechselt ihr Versteck fast jeden Tag, deshalb braucht eine Kolonie viele solcher Bäume. Jagt fast nur kleine Nachtfalter, dicht über den Kronen und an Waldrändern. Zieht erst bei Frost in Höhlen, Stollen und Keller. In Deutschland stark gefährdet und sehr selten.',
+      suit: (t, c) => {
+        if (t.t !== 'wald' && t.t !== 'hecke') return 0;
+        const tot = clamp((t.st && t.st.tot ? t.st.tot.N / 0.8 : t.dead || 0) * 1.5), alt = clamp(((t.age || 0) - 60) / 80), rand = c ? 0.5 + 0.5 * clamp(c.open / 3) : 1;   // abstehende Rinde an totem Holz, alte Bäume, Ränder zum Jagen
+        return clamp(tot * (0.4 + 0.6 * alt) * rand * (t.t === 'hecke' ? 0.4 : 1));
+      },
+      kmod: (w) => { const P = w.pops; return clamp(0.2 + ((P.flechtenbaer || 0) + (P.blutbaer || 0) + (P.maikaefer || 0) / 4) / 200, 0.2, 1); },
+      gain: 'Viel stehendes und liegendes Totholz mit abstehender Rinde, alte Bäume, Waldränder und viele Nachtfalter.', loss: 'Totes Holz wird geräumt, es gibt keine alten Bäume oder kaum Nachtfalter.' }),
+    S({ id: 'laubfrosch', name: 'Laubfrosch', group: 'Amphibie', cap: 4, r: 0.4, selten: true,
+      unknown: 'Nach Sonnenuntergang aus dem Tümpel ein lautes, schnelles „äpp-äpp-äpp“, viele Stimmen durcheinander.',
+      known: 'Ein Laubfrosch, blattgrün und kaum daumengroß, mit Haftscheiben an den Zehen. Er sonnt sich auf einem Brombeerblatt.',
+      info: 'Der einzige Frosch hier, der klettert. Laicht in fischfreien, besonnten Kleingewässern mit flachem Ufer. Den Sommer verbringt er in Hecken, Gebüsch und Hochstauden in der Nähe, gern auf breiten Blättern wie denen der Brombeere. Den Winter übersteht er unter Laub, Wurzeln und Reisig. In Deutschland gefährdet.',
+      suit: (t, c) => {
+        if (t.t === 'feucht') return clamp((0.4 + 0.6 * (t.sun == null ? 1 : t.sun)) * (1 - 0.8 * fischLast(t)) * (c && (c.hecke || c.woodNb > 0.2) ? 1 : 0.3));   // Laichgewässer: sonnig, ohne Fische, Gebüsch daneben
+        if ((t.t === 'hecke' || (t.t === 'brache' && (t.wood || 0) > 0.2)) && c && c.feucht) return 0.5;   // Sommer in Hecken und Gebüsch nahe am Laichgewässer
+        return 0;
+      },
+      kmod: (w) => clamp(0.4 + ((w.pops.muecke || 0) + (w.pops.schwebfliege || 0)) / 400, 0.4, 1) / (1 + (w.pops.ringelnatter || 0) / 12),
+      gain: 'Sonnige, fischfreie Tümpel mit Hecken und Gebüsch daneben.', loss: 'Fische im Laichgewässer, Schatten, oder kein Gebüsch in der Nähe.' }),
+    S({ id: 'lungenflechte', name: 'Lungenflechte', group: 'Pilz', cap: 2, r: 0.08, plant: true, selten: true,
+      unknown: 'Am Stamm einer alten Buche hängen große, lappige Blätter, oben grün und netzartig gerippt wie ein Stück Lunge.',
+      known: 'Die Lungenflechte, eine große Blattflechte. Nass leuchtet sie grün, trocken wird sie braun und ledrig.',
+      info: 'Eine Gemeinschaft aus einem Pilz, einer Grünalge und Blaualgen, die Stickstoff aus der Luft binden. Wächst in regenreichen Wäldern auf der Rinde alter Laubbäume, vor allem Buche und Bergahorn, und braucht reine, feuchte Luft. Breitet sich nur sehr langsam aus und braucht Wälder, in denen über lange Zeit alte Bäume stehen. In Deutschland vom Aussterben bedroht.',
+      suit: (t, c, w) => {
+        if (t.t !== 'wald' && t.t !== 'hecke') return 0;
+        const sh = t.sh || {}, laub = clamp((sh.buche || 0) + (sh.bergahorn || 0) + 0.6 * (sh.eiche || 0) + 0.6 * (sh.esche || 0)), alt = clamp(((t.age || 0) - 100) / 80);
+        const rein = clamp(1 - (stickLast(t, w) - 0.014) / 0.012), lf = luftFeuchte(t, c);   // empfindlicher als die Bartflechten
+        return clamp(laub * alt * rein * clamp((lf - 0.3) / 0.5) * (t.t === 'hecke' ? 0.3 : 1));
+      },
+      gain: 'Alte Buchen und Ahorne in feuchtem Wald mit reiner Luft, über viele Jahrzehnte.', loss: 'Stickstoff in der Luft, trockene Luft, oder die alten Bäume fehlen.' }),
     S({ id: 'hirschkaefer', name: 'Hirschkäfer', group: 'Insekt', cap: 2, r: 0.3, selten: true,
       unknown: 'An einem warmen Juniabend brummt etwas Schweres, Ungelenkes durch die Luft und landet am Stamm.', known: 'Ein Hirschkäfer-Männchen hebt sein Geweih, die Oberkiefer, an einem alten Eichenstumpf.',
       info: 'Die Larven leben fünf bis acht Jahre im morschen Holz alter Eichenstümpfe und -wurzeln, an warmen Stellen. Die Käfer leben nur wenige Wochen und trinken Baumsaft. Wo Eichen gefällt und die Stümpfe gerodet werden, fehlt ihnen die Kinderstube.',
@@ -3103,7 +3138,7 @@
       loss: 'Zu viel Nährstoff oder keine Mahd mehr.' })
   ];
   // Wann man eine Art wahrnehmen kann: 0 Frühling, 1 Sommer, 2 Herbst, 3 Winter
-  const WHEN = { flechtenbaer: [1], hirschkaefer: [1], eremit: [1], abendsegler: [0, 1, 2], biber: [0, 1, 2, 3], aurorafalter: [0], schwalbenschwanz: [0, 1], braunkehlchen: [0, 1], wendehals: [0, 1], feldhamster: [0, 1, 2], blutbaer: [1], ameisenblaeuling: [1], scheckenfalter: [0, 1], bekassine: [0, 1], sumpfschrecke: [1, 2], feldlerche: [0, 1], wildbiene: [0, 1], hummel: [0, 1, 2], schwebfliege: [0, 1, 2], laufkaefer: [0, 1, 2], grasfrosch: [0],
+  const WHEN = { flechtenbaer: [1], hirschkaefer: [1], eremit: [1], abendsegler: [0, 1, 2], biber: [0, 1, 2, 3], aurorafalter: [0], schwalbenschwanz: [0, 1], braunkehlchen: [0, 1], mopsfledermaus: [0, 1, 2], laubfrosch: [0, 1, 2], wendehals: [0, 1], feldhamster: [0, 1, 2], blutbaer: [1], ameisenblaeuling: [1], scheckenfalter: [0, 1], bekassine: [0, 1], sumpfschrecke: [1, 2], feldlerche: [0, 1], wildbiene: [0, 1], hummel: [0, 1, 2], schwebfliege: [0, 1, 2], laufkaefer: [0, 1, 2], grasfrosch: [0],
     libelle: [1], muecke: [1], neuntoeter: [1], rotkehlchen: [0, 1, 2, 3], feldmaus: [0, 1, 2, 3], turmfalke: [0, 1, 2, 3], reh: [0, 1, 2, 3],
     zecke: [0, 1, 2], kreuzspinne: [1, 2], pilze: [2], mykorrhiza: [2], saftlinge: [2], schnecke: [0, 1, 2], regenwurm: [0, 2], brennnessel: [0, 1, 2], margerite: [1], blattlaus: [0, 1], marienkaefer: [0, 1, 2], ameise: [0, 1, 2],
     hausrotschwanz: [0, 1, 2], mauersegler: [1], kuckuck: [0, 1], storch: [0, 1], baumfalke: [1], moenchsgrasmuecke: [0, 1, 2], star: [0, 1, 2], lachmoewe: [0, 2, 3], graugans: [0, 2, 3], igel: [0, 1, 2], ringelnatter: [0, 1, 2], wolf: [3], maulwurf: [0, 1, 2, 3] };
@@ -3898,6 +3933,8 @@
     zunderschwamm: { name: 'Zunderschwamm', essbar: 'nein', rolle: 'Zersetzer', hut: '#8a8478', stiel: '#8a8478', konsole: 1,
       stufe: 1, merkmale: 'Hart, grau, hufförmig, wächst Jahr für Jahr in Schichten am Stamm toter Buchen und Birken.', doppel: 'Der Rotrandige Baumschwamm hat einen rötlichen Rand. Beide sind holzig und nicht essbar.', info: 'Wie ein Pferdehuf am Stamm toter Buchen und Birken. Zersetzt das Holz. Ötzi trug ihn bei sich, um Feuer zu machen.' },
     // Winterpilze und Pilze, die das ganze Jahr am Holz sitzen (zeit: in welchen Jahreszeiten sie stehen; ohne zeit nur im Herbst)
+    stachelbart: { name: 'Ästiger Stachelbart', essbar: 'ja', rolle: 'Zersetzer', wirte: ['buche', 'eiche'], konsole: 1, zeit: [2], hut: '#f4f0e6', stiel: '#f4f0e6',   // v0.86
+      stufe: 2, merkmale: 'Ein schneeweißes, korallenartig verzweigtes Gebilde am liegenden Stamm, oft über 20 Zentimeter groß. An jedem Ästchen hängen feine Stacheln wie kleine Eiszapfen. Im Alter wird er cremegelb.', doppel: 'Der Igel-Stachelbart ist ein kompakter Knollen mit langen Stacheln, nicht verzweigt. Der Dornige Stachelbart bildet Konsolen mit kurzen Stacheln.', info: 'Erscheint im Herbst, erst wenn ein dicker Buchen- oder Eichenstamm lange gelegen hat und schon stark zersetzt ist. Ein Zeichen für alte, naturnahe Buchenwälder. Deutschland trägt eine hohe Verantwortung für ihn, denn er wächst nur in Europa und vor allem an Buchen.' },
     austernseitling: { name: 'Austernseitling', essbar: 'ja', rolle: 'Zersetzer', wirte: ['buche', 'pappel', 'weide', 'salweide', 'esche', 'bergahorn', 'spitzahorn', 'linde'], konsole: 1, zeit: [2, 3], hut: '#8e8a82', stiel: '#e8e4da',
       stufe: 1, merkmale: 'Graubraune, muschelförmige Hüte in Etagen am toten Laubholz, darunter weiße Lamellen, die am kurzen, seitlichen Stiel herablaufen. Riecht angenehm pilzig.', doppel: 'Gelbstieliger Muschelseitling und Ohrförmiger Seitling sehen ähnlich aus, sind aber kleiner und bitter. Giftige Doppelgänger hat er an Holz im Winter kaum.', info: 'Wächst nach den ersten Frösten in Etagen an toten Buchen, Pappeln und Weiden und zersetzt das Holz. Seine Fäden fangen sogar winzige Fadenwürmer und verdauen sie.' },
     judasohr: { name: 'Judasohr', essbar: 'gegart', rolle: 'Zersetzer', wirte: ['holunder'], strauch: 1, konsole: 1, zeit: [2, 3, 0], hut: '#6e3e2c', stiel: '#6e3e2c',
@@ -3925,7 +3962,8 @@
   // Mehrjährige Konsolen siedeln sich einmal an und bleiben, bis der Stamm vergeht oder zu Brennholz gesägt wird, auch an Habitatbäumen.
   const DAUERPILZ = { zunderschwamm: { wirte: ['buche', 'birke'], ab: 2, bis: 30 }, lackporling: { wirte: ['buche', 'eiche', 'pappel', 'linde'], ab: 4, bis: 40 } };
   const STAMMPILZ = { spaltblaettling: [0, 6], birkenporling: [0, 5], schmetterlingstramete: [1, 12], austernseitling: [1, 10], samtfussruebling: [1, 10],
-    druesling: [1, 10, ['eiche', 'buche', 'hasel', 'linde']], hallimasch: [3, 30, null], zitterzahn: [8, 50] };
+    druesling: [1, 10, ['eiche', 'buche', 'hasel', 'linde']], hallimasch: [3, 30, null], zitterzahn: [8, 50],
+    stachelbart: [8, 40, ['buche', 'eiche'], 'dick', 0.15] };   // v0.86: nur an dicken Stämmen aus altem Wald, und selten
   const passtWirt = (k, b) => { const w = STAMMPILZ[k] && STAMMPILZ[k].length > 2 ? STAMMPILZ[k][2] : PILZE[k].wirte; return w === null || (!!w && w.includes(b)); };
   // Pilzgeflecht im Holz (v0.83): Ein liegender Stamm trägt mehrere Arten zugleich. Neben einer mehrjährigen Konsole leben bis zu zwei weitere im Holz,
   // jede in ihrem Abschnitt der Zersetzung. Frisches Holz besiedeln Spaltblättling und Birkenporling zuerst, später Tramete, Austernseitling, Hallimasch,
@@ -3935,8 +3973,8 @@
     const a = y - st.j, m = st.m;
     for (const p of Object.keys(m)) if (!STAMMPILZ[p] || a > STAMMPILZ[p][1]) delete m[p];
     const frei = MYZEL_MAX - Object.keys(m).length; if (frei <= 0) return;
-    const A = Object.keys(STAMMPILZ).filter(p => PILZE[p] && !m[p] && passtWirt(p, st.b) && a >= STAMMPILZ[p][0] && a <= STAMMPILZ[p][1]).sort((x, z) => hmix(i, k, y, artNr(x), 97) - hmix(i, k, y, artNr(z), 97));
-    let n = 0; for (const p of A) if (n < frei && hmix(i, k, y, artNr(p), 98) < 0.35 * f) { m[p] = y; n++; }
+    const A = Object.keys(STAMMPILZ).filter(p => PILZE[p] && !m[p] && passtWirt(p, st.b) && a >= STAMMPILZ[p][0] && a <= STAMMPILZ[p][1] && (STAMMPILZ[p][3] !== 'dick' || st.d)).sort((x, z) => hmix(i, k, y, artNr(x), 97) - hmix(i, k, y, artNr(z), 97));
+    let n = 0; for (const p of A) if (n < frei && hmix(i, k, y, artNr(p), 98) < 0.35 * f * (STAMMPILZ[p][4] || 1)) { m[p] = y; n++; }
   }
   // bis zum Jahr y fortschreiben; ein Stamm aus einem älteren Spielstand holt seine Jahre nach
   function myzelBis(i, k, st, f, y) { if (!st.m) { st.m = {}; st.mj = st.j - 1; } for (let x = st.mj + 1; x <= y; x++) myzelJahr(i, k, st, f, x); st.mj = Math.max(st.mj, y); }
@@ -3966,6 +4004,7 @@
       const jahre = erst ? Math.max(1, Math.min(alter, 30) - Math.min(...A.map(p => DAUERPILZ[p].ab)) + 1) : 1;   // beim ersten Mal: Stämme, die schon lange liegen, hatten mehrere Jahre Zeit
       if (hmix(i, k, 93, world.year) < 1 - Math.pow(1 - rate * f, jahre)) D[k] = { p: A[Math.floor(hmix(i, k, 94, world.year) * A.length)], j: world.year }; };
     for (const k of L) ansiedeln(k, neu[k].b, world.year - neu[k].j, 0.18);
+    for (const k of L) if (neu[k].d == null) neu[k].d = (t.age || 0) >= 90 ? 1 : 0;   // v0.86: ein dicker Stamm aus altem Wald
     for (const k of L) myzelBis(i, k, neu[k], f, vorlaeufig ? world.year : world.year + 1);   // das Geflecht im Holz, Jahr für Jahr (der Jahresschritt bereitet das neue Jahr vor)
     for (const k of hb) ansiedeln(k, t.cells[k].hbA || stammBaumart(t, i, k, 0), 10, 0.06);   // ein Habitatbaum wird langsam schwächer
     if (L.length) t.staemme = neu; else delete t.staemme;
@@ -3975,6 +4014,7 @@
   // Moose und Flechten auf einer Fläche: wie gut sie hier wachsen (0 bis 1), und ob sie im Tal leben (für Nahansicht und 3D)
   function moosFlechten(world, i) { const t = world.tiles[i], c = ctxOf(world, i), o = {};
     for (const id of ['bodenmoos', 'baummoos', 'bartflechte', 'gelbflechte']) o[id] = world.pops[id] === undefined || world.pops[id] >= 1 ? +SP[id].suit(t, c, world).toFixed(3) : 0;   // noch nicht gezählt: Sporen sind überall
+    o.lungenflechte = (world.pops.lungenflechte || 0) >= 1 ? +SP.lungenflechte.suit(t, c, world).toFixed(3) : 0;   // v0.86: sie kommt nur langsam
     return o; }
   // Keimbett (v0.82): Auf bemoostem, morschem Holz keimen junge Bäume leichter als auf dem Waldboden, am meisten im Nadelwald (im Bergwald bis zwanzigmal dichter).
   // Ein liegender Stamm bedeckt nur einen kleinen Teil einer Fläche, darum bringen drei bemooste Stämme höchstens etwa ein Fünftel mehr junge Bäume.

@@ -1,7 +1,7 @@
 // Mehrere Pilzarten an einem Stamm (v0.83): Im Holz eines liegenden Stamms leben neben einer mehrjährigen Konsole bis zu zwei weitere Arten,
 // jede in ihrem Abschnitt der Zersetzung. Sie bleiben, bis das Holz für sie zu weit zersetzt ist, und tragen nebeneinander Fruchtkörper.
 // Konsolen, die das ganze Jahr stehen, bleiben das ganze Jahr sichtbar. Jede Art am Stamm lässt sich bestimmen und sammeln.
-require(process.argv[2] || require('path').join(__dirname,'..','sim-0.85.js')); const S = globalThis.TalSim; const fs = require('fs');
+require(process.argv[2] || require('path').join(__dirname,'..','sim-0.86.js')); const S = globalThis.TalSim; const fs = require('fs');
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const basis = JSON.parse(fs.readFileSync(process.env.TAL_BEISPIEL || require('path').join(__dirname,'fixtures','tal_beispiel.json'))).tal;
 const kopie = x => JSON.parse(JSON.stringify(x));
@@ -13,7 +13,7 @@ const waelder = w => w.tiles.map((t, i) => t.t === 'wald' ? i : -1).filter(i => 
 const bisJahreszeit = (w, s) => { while (w.season !== s) S.stepSeason(w); };
 const wetterNormal = w => { if (w.wetter) { w.wetter.regen = 1; w.wetter.art = null; } };
 const arten = c => [c.pilz, ...(c.pilzMehr || [])].filter(Boolean);
-const FENSTER = { spaltblaettling: [0, 6], birkenporling: [0, 5], schmetterlingstramete: [1, 12], austernseitling: [1, 10], samtfussruebling: [1, 10], druesling: [1, 10], hallimasch: [3, 30], zitterzahn: [8, 50] };
+const FENSTER = { spaltblaettling: [0, 6], birkenporling: [0, 5], schmetterlingstramete: [1, 12], austernseitling: [1, 10], samtfussruebling: [1, 10], druesling: [1, 10], hallimasch: [3, 30], zitterzahn: [8, 50], stachelbart: [8, 40] };
 
 // 1. Im Herbst tragen viele Stämme zwei oder drei Arten zugleich, auch neben einer mehrjährigen Konsole
 { const w = bau(); let staemme = 0, mehr = 0, neben = 0, drei = 0;
@@ -39,7 +39,7 @@ const FENSTER = { spaltblaettling: [0, 6], birkenporling: [0, 5], schmetterlings
   for (let y = 0; y < 16; y++) { for (let q = 0; q < 4; q++) S.stepSeason(w);
     for (const i of waelder(w)) { const t = w.tiles[i]; for (const [k, st] of Object.entries(t.staemme || {})) { const m = Object.keys(st.m || {}), a = w.year - st.j; n++;
       if (m.length > 2) zuviel++;
-      for (const p of m) { gesehen.add(p); const F = FENSTER[p]; if (!F || a < F[0] || a > F[1] || (p === 'birkenporling' && st.b !== 'birke') || (p === 'zitterzahn' && !['fichte', 'tanne', 'kiefer', 'douglasie'].includes(st.b))) falsch++; }
+      for (const p of m) { gesehen.add(p); const F = FENSTER[p]; if (!F || a < F[0] || a > F[1] || (p === 'birkenporling' && st.b !== 'birke') || (p === 'zitterzahn' && !['fichte', 'tanne', 'kiefer', 'douglasie'].includes(st.b)) || (p === 'stachelbart' && (!st.d || !['buche', 'eiche'].includes(st.b)))) falsch++; }
       if (a >= 8) { alte++; if (m.some(p => p === 'spaltblaettling' || p === 'birkenporling')) frueheAlt++; } } } }
   pruef(n > 50 && falsch === 0 && zuviel === 0, `${n} Stammjahre: ${falsch} Arten außerhalb ihres Abschnitts oder an falschem Holz, ${zuviel}-mal mehr als zwei im Holz (gesehen: ${[...gesehen].join(', ')})`);
   pruef(alte > 0 && frueheAlt === 0 && gesehen.has('hallimasch'), `an ${alte} Stämmen ab acht Jahren keine Erstbesiedler mehr; Hallimasch kommt später dazu`); }

@@ -47,6 +47,8 @@ function baue(art, P) {
         b.ball([0.06 + k * 0.004, y, z], 0.075 - k * 0.006, H.clone().offsetHSL(0, 0, (k - 1) * 0.04), 0.3, 3, 10); b.ball([0.058, y - 0.014, z], 0.066 - k * 0.006, C('#ece6da'), 0.12, 2, 8); } break;
     case 'schmetterlingstramete': { const Z = ['#5a4e48', '#8a8278', '#4e5a6a', '#a89c8c', '#6a5a50']; for (let k = 0; k < 5; k++) { const z = (r() - 0.5) * 0.06, y = -k * 0.016;
         b.ball([0.034, y, z], 0.045 - (k % 2) * 0.006, C(Z[k]), 0.12, 2, 10); b.ball([0.03, y - 0.006, z], 0.038, C('#f0ece2'), 0.06, 2, 8); } break; }
+    case 'stachelbart': for (let k = 0; k < 7; k++) { const a = (k - 3) * 0.5, y = -0.02 * (k % 3); b.ball([0.05 + 0.02 * (k % 2), y, a * 0.04], 0.03, C('#f4f0e6'), 0.7, 2, 8); }   // v0.86: weiße Koralle, darunter hängende Stacheln
+      for (let k = 0; k < 18; k++) b.ball([0.035 + r() * 0.05, -0.04 - r() * 0.03, (r() - 0.5) * 0.24], 0.007, C('#ece6d6'), 2.6, 2, 5); break;
     case 'birkenporling': b.ball([0.05, 0, 0], 0.07, H, 0.5, 3, 10); b.ball([0.05, -0.022, 0], 0.062, C('#f0ece2'), 0.16, 2, 8); break;
     case 'lackporling': b.ball([0.07, 0, 0], 0.11, H, 0.22, 3, 12); b.ball([0.068, -0.014, 0], 0.1, C('#f2eee4'), 0.08, 2, 10); break;
     case 'spaltblaettling': for (let k = 0; k < 6; k++) b.ball([0.02, ((k % 3) - 1) * 0.03, (Math.floor(k / 3) - 0.5) * 0.04], 0.016 + r() * 0.006, H.clone().offsetHSL(0, 0, (r() - 0.5) * 0.08), 0.35, 2, 8); break;
@@ -70,7 +72,7 @@ export function pilzAussehen(art, P) {
   const W = { austernseitling: 'graubraune Muscheln in Etagen am Stamm', schmetterlingstramete: 'dünne, gestreifte Fächer am Holz, braun, grau und bläulich', birkenporling: 'eine weißliche, dicke Niere am Birkenstamm',
     lackporling: 'eine flache braune Konsole am Stamm, unten weiß', spaltblaettling: 'kleine graue, filzige Fächer am Holz', judasohr: 'braune, gummiartige Ohren an einem Holunderast',
     samtfussruebling: 'ein Büschel kleiner orangefarbener Pilze mit dunklen Stielen am Holz', zitterzahn: 'durchscheinend weiße, gallertige Zungen', riesenporling: 'eine riesige braune Rosette aus Fächern am Fuß des Baums',
-    druesling: 'schwarze, glänzende Polster auf einem toten Ast' };
+    druesling: 'schwarze, glänzende Polster auf einem toten Ast', stachelbart: 'eine schneeweiße Koralle am liegenden Stamm, mit feinen hängenden Stacheln' };
   if (W[art]) return W[art];
   if (P.konsole) return 'ein harter, grauer Pilz, der wie ein Huf am Stamm sitzt';
   if (art === 'hallimasch') return 'Pilze in einem Büschel am Holz, mit honiggelben Hüten';
@@ -95,6 +97,7 @@ const WUCHS = {
   hallimasch: { n: [3, 7], teil: [0.2, 0.5], reihen: 1, gr: [0.8, 1.15], beide: 0.4 },
   druesling: { n: [6, 14], teil: [0.3, 0.7], reihen: 1, gr: [0.8, 1.2], beide: 0.3 },
   zitterzahn: { n: [2, 6], teil: [0.2, 0.4], reihen: 1, gr: [0.8, 1.1], beide: 0.3 },
+  stachelbart: { n: [1, 2], teil: [0.1, 0.3], reihen: 1, gr: [1.1, 1.5], beide: 0.2 },
 };
 const NETZ_MAX = 600;
 export function machPilze(env) {

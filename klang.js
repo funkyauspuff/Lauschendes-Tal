@@ -269,6 +269,11 @@ export function machKlang(env) {
     feldmaus(o, t, e) { let x = t; for (let i = 0, n = 5 + Math.floor(R() * 10); i < n; i++) { rausch(o, x, 0.012, 4500 + R() * 2500, 2, 0.07); x += 0.025 + R() * 0.03; } if (R() < 0.3) ton(o, x + 0.05, 0.03, 9000, 9600, 0.03); return x - t + 0.1; },
     steinmarder(o, t, e) { let x = t; for (let i = 0; i < 8; i++) { rausch(o, x, 0.04, 3000, 1, 0.1); x += 0.07; } x += 0.2; if (R() < 0.6) for (let i = 0; i < 5; i++) { krah(o, x, 0.07, 750 * e.p, 0.15, 1); x += 0.11; } return x - t; },
     wolf(o, t, e) { const s = ctx.createOscillator(); s.frequency.setValueAtTime(380 * e.p, t); s.frequency.linearRampToValueAtTime(560 * e.p, t + 0.8); s.frequency.linearRampToValueAtTime(470 * e.p, t + 3.2); const g = ctx.createGain(); huelle(g, t, 3.4, 0.22, 0.5, 0.4); s.connect(g).connect(o); s.start(t); s.stop(t + 3.5); return 3.5; },
+    laubfrosch(o, t, e) { // ein lautes, schnelles „äpp-äpp-äpp“ im Chor, vor allem im Frühling
+      const n = e.s === 0 ? 8 + Math.floor(R() * 8) : e.s === 1 ? 3 + Math.floor(R() * 3) : 1; let x = t;
+      for (let i = 0; i < n; i++) { ton(o, x, 0.055, 1150 * e.p, 950 * e.p, 0.16, 'sawtooth', 0.2, 60); rausch(o, x, 0.04, 1800, 3, 0.04); x += 0.13 + R() * 0.03; }
+      return x - t + 0.2;
+    },
     grasfrosch(o, t, e) { // leises Knurren aus dem Wasser
       let x = t; for (let i = 0, n = 2 + Math.floor(R() * 3); i < n; i++) { const s = ctx.createOscillator(); s.type = 'square'; s.frequency.value = 34 + R() * 8; const b = bq('bandpass', 450 * e.p, 4), g = ctx.createGain(); huelle(g, x, 0.5, 0.16, 0.05, 0.3); s.connect(b).connect(g).connect(o); s.start(x); s.stop(x + 0.55); x += 0.7; } return x - t;
     },
@@ -367,6 +372,7 @@ export function machKlang(env) {
     steinmarder: { s: 'steinmarder', laut: 0.55, ref: 8, iv: [40, 120], wo: 'hof', zeit: 'nacht', geht: 0.5, text: 'Kratzen und Keckern in der Dunkelheit' },
     wolf: { s: 'wolf', laut: 0.8, ref: 40, iv: [120, 300], wo: 'boden', zeit: 'nacht', text: 'ein langes Heulen' },
     grasfrosch: { s: 'grasfrosch', laut: 0.5, ref: 6, iv: [4, 10], wo: 'wasser', zeit: 'daemmerung', nacht: 1, text: 'leises Knurren aus dem Wasser' },
+    laubfrosch: { s: 'laubfrosch', laut: 0.9, ref: 12, iv: [3, 8], wo: 'wasser', zeit: 'daemmerung', nacht: 1, text: 'ein lautes, schnelles „äpp-äpp-äpp“ aus dem Tümpel' },
     bachforelle: { s: 'fisch', laut: 0.5, ref: 6, iv: [40, 120], wo: 'bach', zeit: 'abendwasser', text: 'ein Platschen im Wasser' },
     rotfeder: { s: 'fisch', laut: 0.45, ref: 5, iv: [30, 90], wo: 'teich', zeit: 'abendwasser', text: 'ein Plopp an der Oberfläche' },
     schleie: { s: 'fisch', laut: 0.45, ref: 5, iv: [40, 120], wo: 'teich', zeit: 'abendwasser', text: 'ein Plopp an der Oberfläche' },

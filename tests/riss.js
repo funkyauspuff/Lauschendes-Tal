@@ -1,5 +1,5 @@
 // Risse im Tal (v0.79): Die Meldung nennt, wer die Tiere geholt hat, Fuchs oder Wolf. Wie viele gerissen werden, bleibt gleich.
-require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.85.js')); const S = globalThis.TalSim; const fs = require('fs');
+require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.86.js')); const S = globalThis.TalSim; const fs = require('fs');
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const basis = JSON.parse(fs.readFileSync(process.env.TAL_BEISPIEL || require('path').join(__dirname, 'fixtures', 'tal_beispiel.json'))).tal;
 const HERDE_NAME = { ziege: 'Ziegen', schaf: 'Schafe', gans: 'Gänse' };

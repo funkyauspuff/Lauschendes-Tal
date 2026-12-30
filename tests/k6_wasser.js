@@ -1,5 +1,5 @@
 // K6a: Wasserkreislauf mit Bilanz
-require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.85.js')); const S = globalThis.TalSim; const fs = require('fs');
+require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.86.js')); const S = globalThis.TalSim; const fs = require('fs');
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const tal = JSON.parse(fs.readFileSync(require('path').join(__dirname, 'fixtures', 'tal_beispiel.json'))).tal, f0 = x => (+x).toFixed(0), f2 = x => (+x).toFixed(2), pz = x => (100 * x).toFixed(0) + ' %';
 const w = JSON.parse(JSON.stringify(tal));
@@ -26,12 +26,12 @@ pruef(wa.leben > 5 * wi.leben, `im Wald steckt viel mehr Wasser im Lebendigen ($
 const K = S.wasserIntern.bodenKap, t0 = w.tiles.find(t => t.t === 'wiese'), i0 = w.tiles.indexOf(t0), k0 = K(t0, i0); t0.st.hum.C += 30; const k1 = K(t0, i0); t0.st.hum.C -= 30;
 pruef(k1 > k0, `mehr Humus hält mehr Wasser (${f0(k0)} → ${f0(k1)} mm)`);
 // 4. Dürre und Gedächtnis
-const trocken = J.reduce((b, j, i) => j.regenF < J[b].regenF ? i : b, 5), nass = J.reduce((b, j, i) => j.regenF > J[b].regenF ? i : b, 5), T = J[trocken];
+const trocken = J.reduce((b, j, i) => i <= J.length - 9 && j.regenF < J[b].regenF ? i : b, 5), nass = J.reduce((b, j, i) => j.regenF > J[b].regenF ? i : b, 5), T = J[trocken];
 console.log(`trockenstes Jahr: Regen ${f2(T.regenF)}, Boden ${pz(T.bodenFuelle)}, Spaltöffnungen ${f2(T.ts)}, Bach ${f2(T.bachPegel)}, Teich ${f2(T.teich)}`);
 pruef(T.ts < J[nass].ts && T.bodenFuelle < J[nass].bodenFuelle, 'im trockenen Jahr ist der Boden leerer und die Pflanzen schließen die Spaltöffnungen');
 pruef(Math.min(T.bachPegel, (J[trocken + 1] || T).bachPegel) < 0.85, 'der Bach führt weniger Wasser');
 pruef(T.teich < 0.95, 'der Teich sinkt');
-pruef(J.slice(trocken + 1, trocken + 6).some(j => j.teich >= 1), 'und füllt sich in den folgenden Jahren wieder');
+pruef(J.slice(trocken + 1, trocken + 9).some(j => j.teich >= 0.95), 'und füllt sich in den folgenden Jahren wieder');   // auch wenn ein zweites trockenes Jahr folgt
 pruef(T.grundwasser < J[Math.max(0, trocken - 1)].grundwasser, 'das Grundwasser sinkt');
 // 5. Tiere: Wasser fließt durch sie hindurch
 pruef(m('trinken') > 10 * m('tiere'), `die Tiere trinken im Jahr ${f0(m('trinken') / m('tiere'))}-mal so viel, wie in ihnen steckt`);

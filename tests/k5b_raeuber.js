@@ -1,5 +1,5 @@
 // K5b: weitere Räuber
-require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.85.js')); const S = globalThis.TalSim; const fs = require('fs');
+require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.86.js')); const S = globalThis.TalSim; const fs = require('fs');
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const tal = JSON.parse(fs.readFileSync(require('path').join(__dirname, 'fixtures', 'tal_beispiel.json'))).tal, f1 = x => (+x).toFixed(1);
 const NEU = ['baummarder', 'wildkatze', 'dachs', 'habicht', 'sperber', 'rotmilan', 'waldkauz'];
@@ -18,9 +18,10 @@ const A = lauf(60);
 }
 // 2. Wo der Luchs jagt
 {
-  const B = lauf(40, w => { w.pops.luchs = 1; w.pops.wolf = 0; });   // ohne Wölfe, damit nur der Luchs wirkt (mit Wölfen läuft ein Umweg: weniger Rehe, weniger Wölfe, mehr Füchse)
-  const C = lauf(40, w => { w.pops.luchs = 0; w.pops.wolf = 0; });
-  const rB = mittel(B, 'reh', 15, 40), rC = mittel(C, 'reh', 15, 40), fB = mittel(B, 'fuchs', 15, 40), fC = mittel(C, 'fuchs', 15, 40);
+  // drei Läufe mit verschiedenem Zufall, damit ein einzelner Wetterverlauf nicht entscheidet; ohne Wölfe, damit nur der Luchs wirkt (mit Wölfen läuft ein Umweg: weniger Rehe, weniger Wölfe, mehr Füchse)
+  let rB = 0, rC = 0, fB = 0, fC = 0, B, C;
+  for (const z of [0, 1, 2]) { const b = lauf(40, (w, y, q) => { if (!y && !q) w.seed += z * 7919; w.pops.luchs = 1; w.pops.wolf = 0; }), c = lauf(40, (w, y, q) => { if (!y && !q) w.seed += z * 7919; w.pops.luchs = 0; w.pops.wolf = 0; });
+    if (!z) { B = b; C = c; } rB += mittel(b, 'reh', 15, 40) / 3; rC += mittel(c, 'reh', 15, 40) / 3; fB += mittel(b, 'fuchs', 15, 40) / 3; fC += mittel(c, 'fuchs', 15, 40) / 3; }
   pruef(rB < rC, `mit Luchs weniger Rehe (${f1(rB)} gegen ${f1(rC)})`);
   pruef(fB < fC, `mit Luchs weniger Füchse (${f1(fB)} gegen ${f1(fC)})`);
   const aB = (B.w.alter || {}).reh, aC = (C.w.alter || {}).reh;
@@ -47,7 +48,7 @@ const A = lauf(60);
 }
 // 5. Habicht am Hühnerauslauf
 {
-  const src = fs.readFileSync(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.85.js'), 'utf8');
+  const src = fs.readFileSync(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.86.js'), 'utf8');
   pruef(/pops\.habicht \|\| 0\) \* 0\.05/.test(src) && /Ein Habicht hat am hellen Tag ein Huhn/.test(src), 'der Habicht kann am Tag ein Huhn schlagen');
 }
 console.log(fehler ? `${fehler} Fehler` : 'alles gut');
