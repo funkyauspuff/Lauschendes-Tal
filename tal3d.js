@@ -1699,7 +1699,7 @@ scene.add(strauchwelt.gruppe);
 const baumwelt = machBaeume({ w: () => w, windZeit: U, liste: () => baeume, jung: () => jungBaeume, hoehe, spur: (x, z) => spurAt(x, z), schnitt: (x, z) => schnittStufe(x, z), radius: () => kraeuter.radius(), schnee: (x, z) => schneeAt(x, z),
   frei: (x, z) => distBach(x, z) > 2.2 && !ponds.some(p => Math.hypot(x - p.x, z - p.z) < 8.2) && !haeuser.some(h => Math.abs(x - h.x) < h.bw / 2 + 0.3 && Math.abs(z - h.z) < h.bw * 0.45 + 0.3) && !imGarten(x, z) });
 scene.add(baumwelt.gruppe);
-const pilzwelt = machPilze({ S, T, W, w: () => w, hoehe, baeume: () => baeume, straeucher: () => straeucher, totholz: () => totholz,
+const pilzwelt = machPilze({ S, T, W, w: () => w, hoehe, stammBei: (b, y) => baumwelt.stammBei ? baumwelt.stammBei(b, y) : null, baeume: () => baeume, straeucher: () => straeucher, totholz: () => totholz,
   frei: (x, z) => distBach(x, z) > 2.4 && !ponds.some(p => Math.hypot(x - p.x, z - p.z) < 8.6) && !haeuser.some(h => Math.abs(x - h.x) < h.bw / 2 + 0.5 && Math.abs(z - h.z) < h.bw * 0.45 + 0.5) && !imGarten(x, z) });
 scene.add(pilzwelt.gruppe);
 // ---------- Die Weitung: wer lange still lauscht, sieht mehr ----------

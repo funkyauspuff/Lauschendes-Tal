@@ -287,7 +287,7 @@ function baueBaum(id, s, v, q, jung, geerntet, schnitt = 0, dicht = false) {
       b.ball(add(p, [0, art === 'steht' ? g * 1.5 : -g * 1.5, 0]), g * 0.45, C(zf), art ? 2.2 : 1.3, 2, 5);
     }
   }
-  return b.geometrie();
+  const g = b.geometrie(); g.userData.stamm = { pts: spts, r0, leit: A.typ === 'leit', top: stammTop, nS }; return g;   // die Achse des Stamms: daran wachsen Konsolen (pilze.js)
 }
 
 // Muster der Borke, im Shader aus der Lage auf dem Stamm berechnet (keine Bilder nötig).
@@ -575,7 +575,17 @@ export function machBaeume(env) {
   }
   function dreiecke() { let n = 0; for (const [k, m] of netze) n += m.count * geo(k).attributes.position.count / 3; return n; }
   function neu() { schl = ''; mitte = null; angewandt = null; warte = null; }
-  return { gruppe, update, neu, schaustueck, jungRadius: () => jungR, nahlaub: () => nahlaub.info(), mitte: () => angewandt, radius: () => R, ARTEN, info: () => ({ dreiecke: dreiecke(), arten: [...netze.entries()].filter(([, m]) => m.count).map(([k, m]) => k + '×' + m.count) }) };
+  // Wo der Stamm eines Baums in der Höhe y steht und wie dick er dort ist: genau wie ihn baueBaum baut, mit Neigung und Krümmung
+  function stammBei(bm, y) {
+    const A = ARTEN[bm.id]; if (!A) return null;
+    const s = env.w().season, jung = bm.hoch < A.Href * 0.45, Hb = jung ? A.Href * 0.4 : A.Href, k = clamp(bm.hoch / Hb, 0.3, 1.6);
+    const fl = (env.spur && env.spur(bm.x, bm.z) === 'geerntet' ? 'e' : '') + (env.schnitt ? env.schnitt(bm.x, bm.z) || '' : '') + (bm.dicht ? 'd' : '');
+    const St = geo(`${bm.id}:${s}:${bm.v % 3}:n:${jung ? 'j' : 'a'}${fl ? ':' + fl : ''}`).userData.stamm; if (!St) return null;
+    const u = clamp(Math.max(0, (y - (bm.y - 0.1)) / k) / St.top, 0, 1), f = u * St.nS, i = Math.min(St.nS - 1, Math.floor(f)), t = f - i, P = St.pts;
+    const px = (P[i][0] * (1 - t) + P[i + 1][0] * t) * k, pz = (P[i][2] * (1 - t) + P[i + 1][2] * t) * k, c = Math.cos(bm.rot || 0), sn = Math.sin(bm.rot || 0);
+    return { x: bm.x + px * c + pz * sn, z: bm.z - px * sn + pz * c, r: St.r0 * (St.leit ? 1 - u * 0.92 : 1 - u * 0.35) * (u < 0.05 ? 1.35 : 1) * k };
+  }
+  return { gruppe, update, neu, schaustueck, stammBei, jungRadius: () => jungR, nahlaub: () => nahlaub.info(), mitte: () => angewandt, radius: () => R, ARTEN, info: () => ({ dreiecke: dreiecke(), arten: [...netze.entries()].filter(([, m]) => m.count).map(([k, m]) => k + '×' + m.count) }) };
 }
 const RINDENWORT = { 1: 'glatter, grauer Rinde', 2: 'fein längsrissiger Rinde', 3: 'weißer Rinde mit dunklen Rissen', 4: 'glänzender Rinde mit Querbändern', 5: 'Rinde, die in Platten abblättert',
   6: 'schuppiger, rötlicher Rinde', 7: 'glatter, silbergrauer Rinde', 8: 'gedreht gefurchter Rinde', 9: 'rautenförmig gefurchter Rinde', 10: 'tief gefurchter Rinde' };
