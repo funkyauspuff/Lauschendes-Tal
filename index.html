@@ -179,10 +179,10 @@ details.zus p{margin:4px 0 0;font-size:15px;color:var(--muted)}
 <div class="ov" id="zoom"><div class="sheet" id="zs"></div></div>
 <div class="ov" id="review"><div class="sheet" id="revs"></div></div>
 
-<script src="sim-0.84.js"></script>
+<script src="sim-0.85.js"></script>
 <script>
 {
-const S = window.TalSim, KEY = 'lauschendes-tal-v4', SIM_V = '0.84';
+const S = window.TalSim, KEY = 'lauschendes-tal-v4', SIM_V = '0.85';
 // Wenn der Browser eine ältere Fassung des Talkerns aus dem Zwischenspeicher lädt, passt sie nicht zur Seite
 const problems = [];
 function problem(text) {
@@ -651,8 +651,8 @@ function cellSVG(c, encs, k) {
   return `<svg viewBox="0 0 100 100" aria-hidden="true">${inner}</svg>`;
 }
 // Ein Beet in der Nahansicht: Korn wird golden und wird geschnitten, Wintergetreide steht grün über den Winter
-const BEETC = { kartoffel: '#4f7a32', bohne: '#4f8a3a', erbse: '#7aa84a', kohl: '#8ab0a8', moehre: '#5f9a3a', kuerbis: '#3f6e2a', lein: '#6f9a5a', leindotter: '#8aa848', mohn: '#7a9a8a', erdbeere: '#3f7a32', rhabarber: '#4f7a2a', topinambur: '#4f7a32', weissklee: '#5f9a4a', kapuzinerkresse: '#5a8a3a', ringelblume: '#5f8a3a', dill: '#6a9a4a', beinwell: '#3f6a32', erbse_leindotter: '#7aa84a', lein_leindotter: '#7a9a50' };
-const BEETB = { lein: '#6a8ae0', leindotter: '#e8d850', mohn: '#e8e0f0', erdbeere: '#f4f2ea', kapuzinerkresse: '#f08a20', ringelblume: '#f0a020', dill: '#e2cc30', beinwell: '#8a5ab0', weissklee: '#f4f0e8', bohne: '#f4f2ea', erbse: '#f4f2ea', erbse_leindotter: '#e8d850', lein_leindotter: '#6a8ae0', topinambur: '#f2c418' };
+const BEETC = { kartoffel: '#4f7a32', bohne: '#4f8a3a', erbse: '#7aa84a', kohl: '#8ab0a8', moehre: '#5f9a3a', kuerbis: '#3f6e2a', lein: '#6f9a5a', leindotter: '#8aa848', mohn: '#7a9a8a', erdbeere: '#3f7a32', rhabarber: '#4f7a2a', topinambur: '#4f7a32', weissklee: '#5f9a4a', kapuzinerkresse: '#5a8a3a', ringelblume: '#5f8a3a', dill: '#6a9a4a', fenchel: '#6a9a5a', beinwell: '#3f6a32', erbse_leindotter: '#7aa84a', lein_leindotter: '#7a9a50' };
+const BEETB = { lein: '#6a8ae0', leindotter: '#e8d850', mohn: '#e8e0f0', erdbeere: '#f4f2ea', kapuzinerkresse: '#f08a20', ringelblume: '#f0a020', dill: '#e2cc30', fenchel: '#d8c430', beinwell: '#8a5ab0', weissklee: '#f4f0e8', bohne: '#f4f2ea', erbse: '#f4f2ea', erbse_leindotter: '#e8d850', lein_leindotter: '#6a8ae0', topinambur: '#f2c418' };
 function beetG(key, s, r) {
   const C = S.GARTEN[key], t = w.tiles[zi], G = t.garten; if (!C || !G) return '';
   const da = S.saatDa(w, G, key) > 0, ernte = G.ernteJ === w.year && G.ernte && G.ernte[key] != null && s >= G.ernte[key];

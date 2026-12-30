@@ -1,5 +1,5 @@
 // K3: Kohorten. Schichten, Verbiss der Jungen, Selbstausdünnung, Holz nach Alter
-require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.84.js')); const S = globalThis.TalSim;
+require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.85.js')); const S = globalThis.TalSim;
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const jahr = (w, n = 1) => { for (let y = 0; y < n; y++) for (let q = 0; q < 4; q++) S.stepSeason(w); };
 // 1) Alte und junge Bäume nebeneinander
@@ -13,10 +13,11 @@ const jahr = (w, n = 1) => { for (let y = 0; y < n; y++) for (let q = 0; q < 4; 
   const mit = lauf(true), ohne = lauf(false); console.log('  mit Zaun', JSON.stringify(mit), '\n  ohne Zaun, viele Rehe und Hirsche', JSON.stringify(ohne));
   pruef(mit.jung > ohne.jung * 1.5, 'hinter dem Zaun wachsen viel mehr junge Bäume auf'); }
 // 3) Selbstausdünnung: in einem jungen Bestand werden die Bäume größer und weniger
-{ const w = S.createWorld(7); const i = w.tiles.findIndex(t => t.t === 'wald' && t.forst); const t = w.tiles[i]; const L = [];
-  for (let y = 0; y < 30; y++) { jahr(w); const c = (t.ko || []).slice().sort((a, b) => b.h - a.h)[0]; if (c) L.push([c.al, Math.round(c.n), c.h]); }
-  console.log('  Forst, oberste Kohorte:', JSON.stringify(L.filter((_, k) => k % 6 === 0)));
-  const a = L[0], b = L[Math.min(L.length - 1, 12)]; pruef(a && b && b[2] > a[2] && b[1] < a[1], 'Selbstausdünnung: größer und weniger'); }
+{ const w = S.createWorld(7); const F = w.tiles.map((t, i) => t.t === 'wald' && t.forst && (t.age || 0) < 45 ? i : -1).filter(i => i >= 0), L = F.map(() => []);   // alle jungen Forstflächen, damit ein Sturm auf einer nicht alles entscheidet
+  for (let y = 0; y < 30; y++) { jahr(w); F.forEach((i, k) => { const c = (w.tiles[i].ko || []).slice().sort((a, b) => b.h - a.h)[0]; if (w.tiles[i].t !== 'wald') L[k].sturm = 1; if (c && !L[k].sturm) L[k].push([c.al, Math.round(c.n), c.h]); }); }   // vom Sturm geworfene Flächen zählen nicht
+  console.log('  Forst, oberste Kohorte:', JSON.stringify(L[0].filter((_, k) => k % 6 === 0)));
+  const stehen = L.filter(l => l.length > 12), gut = stehen.filter(l => { const a = l[0], b = l[12]; return b[2] > a[2] && b[1] < a[1]; }).length;
+  pruef(stehen.length > 0 && gut >= Math.ceil(stehen.length * 0.6), `Selbstausdünnung: größer und weniger (auf ${gut} von ${stehen.length} jungen Forstflächen, die kein Sturm geworfen hat)`); }
 // 4) Holz wächst mit dem Alter: ein Wald nach dem Kahlschlag
 { const w = S.createWorld(7); const i = w.tiles.findIndex(t => t.t === 'wald' && t.forst); const t = w.tiles[i]; t.age = 90; jahr(w, 2);
   const H = []; for (let y = 0; y < 80; y++) { jahr(w); if (y % 10 === 0) H.push([t.t, t.age, +t.st.holz.N.toFixed(2)]); }

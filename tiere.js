@@ -25,6 +25,9 @@ const ARTEN = {
   feldlerche: V(0.18, ['#8c7453', '#d9cbb0', '#8c7453', '#7a6447', '#7a6447', '#6a5a4a'], { wo: 'lerche', haube: 1, flucht: 12 }),
   kuckuck: V(0.33, ['#6d7378', '#d8d6cf', '#6d7378', '#5e6468', '#4d5357', '#3a3a30'], { sf: 1.5, flucht: 25 }),
   kiebitz: V(0.3, ['#2f4a3a', '#f4f2ec', '#1b1d1c', '#2b3b33', '#f4f2ec', '#1a1a1a'], { wo: 'boden', haube: 2, flucht: 30, alarm: 1, beine: 0.3 }),
+  braunkehlchen: V(0.13, ['#7a5a3a', '#e8a060', '#5a4028', '#5e4630', '#4e3c2a', '#1a1a1a'], { wo: 'strauch', flucht: 12 }),   // v0.85: sitzt oben auf Stauden und Büschen
+  rebhuhn: V(0.3, ['#8a8478', '#9a948a', '#c87a4a', '#7a6450', '#a05a3a', '#6a6a60'], { wo: 'boden', flucht: 18, beine: 0.25, alarm: 1 }),
+  wendehals: V(0.17, ['#8a7a68', '#d8c8a0', '#8a7a68', '#7a6a58', '#8a7a68', '#5a5048'], { boden: 0.5, flucht: 8 }),
   star: V(0.21, ['#22262b', '#2a2e33', '#1e2226', '#2a2e33', '#22262b', '#e2c33c'], { sf: 0.7, punkte: '#d8d0b0', boden: 0.5, beine: 0.22, beinF: '#c8806a', jungF: ['#7c7569', '#8a8377', '#7c7569', '#6c665c', '#6c665c', '#3a3a3a'] }),
   haussperling: V(0.15, ['#7d5f43', '#b9b0a2', '#7a7f84', '#6c4e34', '#5e4a36', '#2a2622'], { wo: 'dach', flucht: 6, boden: 0.6, huepft: 1 }),
   hausrotschwanz: V(0.14, ['#3a3b3e', '#2a2a2c', '#3a3b3e', '#343538', '#c4562c', '#1a1a1a'], { wo: 'dach', flucht: 8 }),
@@ -71,7 +74,7 @@ const ARTEN = {
   ringelnatter: { form: 'natter', gr: 1, f: ['#4a5040', '#e8e0c8', '#3a4034', '#4a5040', '#e8d040', '#111'], wo: 'teich', flucht: 5, sicht: 'tag' },
   // nur zu hören: Fische, Mäuse, Marder, Wolf, Sumpfschrecke
   bachforelle: { form: 'unsichtbar', wo: 'bach' }, rotfeder: { form: 'unsichtbar', wo: 'teich' }, schleie: { form: 'unsichtbar', wo: 'teich' }, barsch: { form: 'unsichtbar', wo: 'teich' }, hecht: { form: 'unsichtbar', wo: 'teich' },
-  feldmaus: { form: 'unsichtbar', wo: 'feld', geht: 0.5 }, sumpfschrecke: { form: 'unsichtbar', wo: 'boden' },
+  feldmaus: { form: 'unsichtbar', wo: 'feld', geht: 0.5 }, feldhamster: { form: 'unsichtbar', wo: 'feld', geht: 0.3 }, sumpfschrecke: { form: 'unsichtbar', wo: 'boden' },
   // seltene und große Tiere
   steinmarder: { form: 'fuchs', gr: 1, skal: 0.55, f: ['#4a3a2e', '#e8e0c8', '#4a3a2e', '#2a221c', '#3a2e24', '#1a1a1a'], wo: 'hof', flucht: 10, sicht: 'nacht' },
   luchs: { form: 'fuchs', gr: 1, P: [0.95, 0.62, 0.27, 0.2, 0.16, 0.52, 0.18], f: ['#b08a5a', '#e8dcc4', '#a8824e', '#5a4a38', '#1a1816', '#1a1a1a'], tupfen: '#5a4030', pinsel: 1, schwanz: 'kurz', wo: 'wald', flucht: 60, sicht: 'nacht' },
@@ -95,7 +98,7 @@ const AUSSEHEN = {
   uhu: 'eine große Eule mit Federohren', waldkauz: 'eine runde braune Eule ohne Federohren, mit dunklen Augen', luchs: 'eine große gefleckte Katze mit Pinselohren und kurzem Schwanz', wildkatze: 'eine grau getigerte Katze mit buschigem, geringeltem Schwanz', baummarder: 'ein schlankes braunes Tier mit gelbem Latz', dachs: 'ein graues, breites Tier mit schwarz-weiß gestreiftem Kopf', habicht: 'ein großer grauer Greifvogel mit gebänderter Brust', sperber: 'ein kleiner Greifvogel mit langem Schwanz', rotmilan: 'ein rostroter Greifvogel mit gegabeltem Schwanz', reh: 'ein schlankes braunes Tier mit hellem Spiegel', feldhase: 'ein Tier mit langen Ohren', igel: 'ein kleines stacheliges Tier', fuchs: 'ein rotes Tier mit buschigem Schwanz',
   wildschwein: 'ein dunkles, borstiges Tier', eichhoernchen: 'ein kleines rotes Tier mit buschigem Schwanz', abendsegler: 'ein flatterndes Tier in der Dämmerung', grasfrosch: 'ein brauner Frosch', ringelnatter: 'eine Schlange mit gelbem Halsfleck',
   steinmarder: 'ein schlankes dunkles Tier mit hellem Latz', wolf: 'ein großes graues Tier, wie ein Hund', rothirsch: 'ein großes rotbraunes Tier', wisent: 'ein mächtiges dunkles Rind mit Buckel', biber: 'ein Tier mit flachem Schwanz im Wasser',
-  aurorafalter: 'ein weißer Falter mit orangen Spitzen', schwalbenschwanz: 'ein großer gelber Falter mit schwarzen Adern und zwei Schwänzchen', blutbaer: 'ein schwarzer Falter mit roten Flecken', ameisenblaeuling: 'ein kleiner blauer Falter', scheckenfalter: 'ein orange gescheckter Falter',
+  aurorafalter: 'ein weißer Falter mit orangen Spitzen', braunkehlchen: 'ein kleiner brauner Vogel mit hellem Augenstreif und orange Kehle, oben auf einer Staude', rebhuhn: 'ein rundlicher grauer Vogel mit orange Gesicht, der am Boden läuft', wendehals: 'ein rindenfarbener Vogel, der den Kopf hin und her dreht', feldhamster: 'ein senkrechtes Erdloch mit heller, ausgeworfener Erde', schwalbenschwanz: 'ein großer gelber Falter mit schwarzen Adern und zwei Schwänzchen', blutbaer: 'ein schwarzer Falter mit roten Flecken', ameisenblaeuling: 'ein kleiner blauer Falter', scheckenfalter: 'ein orange gescheckter Falter',
   hummel: 'eine pelzige, brummende Biene', wildbiene: 'eine kleine Biene', schwebfliege: 'eine gestreifte Fliege, die in der Luft steht', libelle: 'eine Libelle', hirschkaefer: 'ein großer Käfer mit geweihartigen Zangen', maikaefer: 'ein brauner Käfer mit gefächerten Fühlern', feldgrille: 'eine schwarze Grille mit dickem Kopf', heupferd: 'eine große grüne Heuschrecke mit langen Fühlern',
   laufkaefer: 'ein schwarz glänzender Käfer, der schnell läuft', marienkaefer: 'ein roter Käfer mit schwarzen Punkten', ameise: 'Ameisen', blattlaus: 'winzige grüne Tiere an einem Stängel', regenwurm: 'ein Wurm',
   zecke: 'ein winziges dunkles Tier an einer Grasspitze', schnecke: 'eine Schnecke mit Gehäuse', feldmaus: 'eine kleine Maus', kreuzspinne: 'eine Spinne in ihrem Netz', maulwurf: 'frisch aufgeworfene Erde',
@@ -104,7 +107,7 @@ const AUSSEHEN = {
   bodenmoos: 'ein weiches grünes Polster am Boden', baummoos: 'grüner Pelz aus Moos auf Holz und Stein', bartflechte: 'ein graugrüner Bart an einem Ast', gelbflechte: 'leuchtend gelbe Flecken auf der Rinde',
   pilze: 'Pilze, die aus totem Holz wachsen', mykorrhiza: 'Pilze am Fuß der Bäume', saftlinge: 'kleine bunte Pilze im Gras', heuschrecke: 'eine Heuschrecke', sumpfschrecke: 'eine Heuschrecke im nassen Gras'
 };
-const SPURNAME = { maulwurf: 'Maulwurfshügel', ameise: 'Ameisenhaufen', wildschwein: 'Wühlstelle der Wildschweine' };
+const SPURNAME = { feldhamster: 'Feldhamsterbau', maulwurf: 'Maulwurfshügel', ameise: 'Ameisenhaufen', wildschwein: 'Wühlstelle der Wildschweine' };
 // Wo Herden fressen und ruhen. Gespiegelt aus dem Kern (herdTiles, depositWeights), weil er diese Gewichte nicht nach außen gibt.
 const FREIW = { pferd: { wiese: 1, brache: 0.9, feucht: 0.7, wald: 0.2, hecke: 0.2, acker: 0.15 }, kuh: { wiese: 1, brache: 0.9, feucht: 0.8, wald: 0.3, hecke: 0.2, acker: 0.15 }, schaf: { wiese: 1, brache: 0.8, feucht: 0.3, hecke: 0.2, wald: 0.1, acker: 0.1 },
   ziege: { hecke: 1, brache: 0.9, wald: 0.5, wiese: 0.4, feucht: 0.2, acker: 0.05 }, schwein: { wald: 1, feucht: 0.8, brache: 0.5, wiese: 0.4, acker: 0.3, hecke: 0.3 }, gans: { wiese: 1, feucht: 1, brache: 0.3, acker: 0.2 } };
@@ -798,6 +801,7 @@ export function machTierwelt(env) {
       const pt = () => { const x = tx + 1 + r() * (T - 2), zz = tz + 1 + r() * (T - 2); return { x, z: zz, y: env.hoehe(x, zz) }; };
       const ok = p => !imHaus(p.x, p.z, 0.5) && Math.hypot(env.bachPunkt(p.x, p.z).x - p.x, env.bachPunkt(p.x, p.z).z - p.z) > 4;
       if ((pops.maulwurf || 0) > 1 && ['wiese', 'brache', 'feucht'].includes(t.t)) { const n = Math.floor(su('maulwurf') * 7 * Math.min(1, pops.maulwurf / 30)); for (let k = 0; k < n; k++) { const p = pt(); if (ok(p)) W.st.huegel.push({ art: 'maulwurf', ...p, gr: 0.2 + r() * 0.15 }); } }
+      if ((pops.feldhamster || 0) > 0.3 && (t.garten || ['acker', 'brache', 'wiese'].includes(t.t))) { const n = Math.floor(su('feldhamster') * 4 * Math.min(1, pops.feldhamster / 3) + r()); for (let k = 0; k < n; k++) { const p = pt(); if (ok(p)) W.st.huegel.push({ art: 'feldhamster', ...p, gr: 0.25 + r() * 0.1 }); } }   // v0.85: Baue mit Erde aus der Tiefe
       if ((pops.ameise || 0) > 50 && ['wald', 'brache', 'hecke', 'wiese'].includes(t.t) && r() < su('ameise') * (t.t === 'wiese' ? 0.3 : 0.8)) { const p = pt(); if (ok(p)) W.st.huegel.push({ art: 'ameise', ...p, gr: t.t === 'wald' ? 0.5 + r() * 0.4 : 0.2 + r() * 0.15, wald: t.t === 'wald' }); }
       if ((pops.wildschwein || 0) > 0.5 && ['wald', 'wiese', 'brache', 'feucht'].includes(t.t) && r() < su('wildschwein') * 0.8) { const p = pt(); if (ok(p)) W.st.huegel.push({ art: 'wildschwein', ...p, gr: 0.6 + r() * 0.8, yaw: r() * 6.28 }); }
       // Moose und Flechten (Kern 0.81): so viele, wie der Kern hier wachsen lässt, fest an ihrem Platz über die Jahreszeiten
@@ -873,6 +877,7 @@ export function machTierwelt(env) {
     for (const h of W.st.huegel) {
       if (Math.hypot(h.x - hier.x, h.z - hier.z) > 55) continue;
       if (h.art === 'maulwurf') teil('kugel', w.season === 3 ? '#e8ecee' : '#4a3a2a', null, h.x, h.y - h.gr * 0.15, h.z, 0, 0, 0, h.gr, h.gr * 0.45, h.gr);
+      else if (h.art === 'feldhamster') { teil('kugel', w.season === 3 ? '#e8ecee' : '#b8a078', null, h.x, h.y - h.gr * 0.2, h.z, 0, 0, 0, h.gr, h.gr * 0.25, h.gr); teil('kugel', '#1a140e', null, h.x + h.gr * 0.45, h.y + 0.004, h.z, 0, 0, 0, 0.05, 0.012, 0.05); }
       else if (h.art === 'ameise') teil('kegel', h.wald ? '#6a5236' : '#7a6a4a', null, h.x, h.y - 0.05, h.z, 0, 0, 0, h.gr * 1.1, h.gr, h.gr * 1.1);
       else teil('kugel', '#3a2a1e', null, h.x, h.y - 0.08, h.z, 0, h.yaw, 0, h.gr, 0.1, h.gr * 0.6);
     }

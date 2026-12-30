@@ -1,7 +1,7 @@
 // Schwalbenschwanz und Dill (v0.84): Der Schwalbenschwanz legt seine Eier an Doldenblütler, an Wilde Möhre draußen und an Dill und Möhren im Garten.
 // Die Raupen fressen im Sommer an den Pflanzen, die Puppe überwintert an einem Stängel. Ein Schnitt im März oder im September nimmt die Puppen mit.
 // Er ist weit verbreitet und kommt aus der Umgebung, wo sein Lebensraum ist. Dill ist ein Beet im Garten, das sich selbst aussät.
-require(process.argv[2] || require('path').join(__dirname,'..','sim-0.84.js')); const S = globalThis.TalSim; const fs = require('fs');
+require(process.argv[2] || require('path').join(__dirname,'..','sim-0.85.js')); const S = globalThis.TalSim; const fs = require('fs');
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const basis = JSON.parse(fs.readFileSync(process.env.TAL_BEISPIEL || require('path').join(__dirname,'fixtures','tal_beispiel.json'))).tal;
 const kopie = x => JSON.parse(JSON.stringify(x));

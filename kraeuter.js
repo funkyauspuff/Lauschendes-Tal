@@ -169,6 +169,7 @@ const ART = {
   fingerhut: { h: [0.8, 1.4], st: [1, 1, 0.03], ros: [8, 'lanzett', 0.25, 0.07, 0.35], sb: [8, 'wechsel', 'lanzett', 0.1, 0.03], bl: ['glocken', '#c0508a', '#f0d0e0', 0.02, 0.4], frucht: 'braun', win: 'rosette', graugruen: 1 },
   wiesenschaumkraut: { h: [0.2, 0.4], st: [1, 2, 0.1], ros: [5, 'fiederrund', 0.07, 0.03, 0.2], sb: [3, 'wechsel', 'fein', 0.04, 0.02], ast: [7, 0.85, 'flach'], bl: ['schale', '#e6d6ee', '#f2e8f4', 0.01, 4], frucht: 'weg' },
   kuckuckslichtnelke: { h: [0.3, 0.7], st: [1, 2, 0.08], ros: [4, 'spatel', 0.07, 0.012, 0.4], sb: [4, 'gegen', 'linear', 0.06, 0.006], ast: [6, 0.6, 'gabel'], bl: ['schale', '#e07aa0', '#f0a8c0', 0.016, 5, 'zerschlitzt'], frucht: 'braun' },
+  arnika: { h: [0.2, 0.5], st: [1, 1, 0.05], ros: [4, 'oval', 0.1, 0.035, 0.3], sb: [2, 'gegen', 'lanzett', 0.05, 0.015], bl: ['korb', '#f2a81a', '#e08a10', 0.03, 14], frucht: 'braun' },
   teufelsabbiss: { h: [0.3, 0.7], st: [1, 2, 0.06], ros: [5, 'oval', 0.1, 0.03, 0.2], sb: [2, 'gegen', 'lanzett', 0.05, 0.01], ast: [3, 0.65, 'gabel'], bl: ['kopf', '#6a5acd', '#8a7ae0', 0.011, 0.85], frucht: 'braun' },
   kohldistel: { h: [0.6, 1.2], st: [1, 2, 0.05], sb: [6, 'wechsel', 'gesaegt', 0.16, 0.07], ast: [3, 0.93, 'flach'], bl: ['distel', '#e6e2a8', '#c8d490', 0.02], frucht: 'braun', win: 'stengel' },
   wiesenknoeterich: { h: [0.3, 0.8], st: [1, 3, 0.05], ros: [4, 'lanzett', 0.16, 0.045, 0.5], sb: [2, 'wechsel', 'lanzett', 0.05, 0.012], bl: ['walze', '#e8a0b8', '#d888a8', 0.012], frucht: 'braun' }
@@ -195,12 +196,13 @@ Object.assign(ART, {
   g_rhabarber: { h: [0.5, 0.7], rhabarber: 1 },
   g_topinambur: { h: [1.5, 2.3], st: [2, 4, 0.05], sb: [6, 'gegen', 'lanzett', 0.14, 0.05], ast: [4, 0.8, 'locker'], bl: ['korb', '#f2c818', '#d8a818', 0.035, 12], frucht: 'braun', win: 'stengel' },
   g_kapuzinerkresse: { h: [0.2, 0.3], st: [4, 7, 0.9], sb: [6, 'wechsel', 'schild', 0.08, 0.035], bl: ['schale', '#f07018', '#e8a020', 0.022, 5, 'rund'], frucht: 'weg' },
+  g_fenchel: { h: [1.0, 1.8], st: [1, 2, 0.04], sb: [4, 'wechsel', 'fein', 0.18, 0.08], ast: [4, 0.7, 'locker'], bl: ['dolde', '#e2cc30', '#b8a020', 0.07], frucht: 'braun', win: 'stengel' },
   g_dill: { h: [0.6, 1.1], st: [1, 2, 0.05], sb: [4, 'wechsel', 'fein', 0.12, 0.05], ast: [3, 0.6, 'locker'], bl: ['dolde', '#e2cc30', '#b8a020', 0.055], frucht: 'braun', win: 'stengel' },
   g_ringelblume: { h: [0.3, 0.5], st: [1, 2, 0.15], sb: [6, 'wechsel', 'spatel', 0.07, 0.02], ast: [3, 0.6, 'locker'], bl: ['korb', '#f08a18', '#c86010', 0.022, 12], frucht: 'braun' },
   g_beinwell: { h: [0.6, 1.0], st: [2, 3, 0.1], ros: [4, 'lanzett', 0.25, 0.08, 0.4], sb: [4, 'wechsel', 'lanzett', 0.15, 0.05], ast: [2, 0.7, 'locker'], bl: ['wickel', '#7a3a8a', '#b07ac0', 0.008, 0.2], frucht: 'braun', wenigAst: 1 }
 });
 // Wie eng die Kulturen stehen: [Reihenabstand, Abstand in der Reihe] in m
-const GSTAND = { g_dill: [0.3, 0.3], g_roggen: [0.24, 0.24], g_dinkel: [0.24, 0.24], g_hafer: [0.24, 0.24], g_hirse: [0.24, 0.24], g_kartoffel: [0.6, 0.45], g_bohne: [9, 0.6], g_erbse: [0.4, 0.3], g_kohl: [0.5, 0.5], g_karotte: [0.25, 0.18], g_mangold: [0.25, 0.35], g_kuerbis: [9, 1.4], g_lein: [0.25, 0.22], g_leindotter: [0.25, 0.25], g_mohn: [0.3, 0.3], g_hanf: [0.4, 0.4], g_sonnenblume: [0.5, 0.5], g_erdbeere: [0.4, 0.35], g_rhabarber: [9, 1.0], g_topinambur: [0.5, 0.5], g_kapuzinerkresse: [0.5, 0.5], g_ringelblume: [0.3, 0.3], g_beinwell: [0.6, 0.6], weissklee: [0.25, 0.25] };
+const GSTAND = { g_fenchel: [0.5, 0.5], g_dill: [0.3, 0.3], g_roggen: [0.24, 0.24], g_dinkel: [0.24, 0.24], g_hafer: [0.24, 0.24], g_hirse: [0.24, 0.24], g_kartoffel: [0.6, 0.45], g_bohne: [9, 0.6], g_erbse: [0.4, 0.3], g_kohl: [0.5, 0.5], g_karotte: [0.25, 0.18], g_mangold: [0.25, 0.35], g_kuerbis: [9, 1.4], g_lein: [0.25, 0.22], g_leindotter: [0.25, 0.25], g_mohn: [0.3, 0.3], g_hanf: [0.4, 0.4], g_sonnenblume: [0.5, 0.5], g_erdbeere: [0.4, 0.35], g_rhabarber: [9, 1.0], g_topinambur: [0.5, 0.5], g_kapuzinerkresse: [0.5, 0.5], g_ringelblume: [0.3, 0.3], g_beinwell: [0.6, 0.6], weissklee: [0.25, 0.25] };
 FORM.spiess = t => (t < 0.25 ? 0.5 - t : Math.pow(1 - (t - 0.25) / 0.75, 1.2) * 0.4);
 FORM.niere = t => Math.pow(Math.sin(Math.PI * Math.min(1, t * 0.85 + 0.15)), 0.6) * 0.62;
 FORM.runzel = t => Math.sin(Math.PI * t) * 0.5 * (1 + 0.1 * Math.sign(Math.sin(t * 26)));

@@ -195,6 +195,17 @@ export function machKlang(env) {
       return x - t;
     },
     kuckucksweibchen(o, t, e) { let x = t; for (let i = 0; i < 18; i++) { ton(o, x, 0.045, 2300 * e.p * (1 - i * 0.008), 2000 * e.p, 0.12, 'triangle'); x += 0.065; } return x - t; },
+    braunkehlchen(o, t, e) { // kurze, kratzige Strophe aus Pfiffen und Schnarrlauten, oft mit Nachgeahmtem
+      let x = t; for (let i = 0, n = 6 + Math.floor(R() * 5); i < n; i++) { const k = R(); if (k < 0.5) { const f = (2400 + R() * 2600) * e.p; ton(o, x, 0.06, f, f * (0.8 + R() * 0.4), 0.11, 'triangle'); x += 0.09; } else if (k < 0.8) { rausch(o, x, 0.07, 4200, 3, 0.07); x += 0.09; } else { pfiff(o, x, 0.12, 3200 * e.p, 2600 * e.p, 0.1); x += 0.15; } }
+      return x - t + 0.2;
+    },
+    rebhuhn(o, t, e) { // ein raues, knarrendes „girrhäk“ in der Dämmerung
+      rausch(o, t, 0.22, 2200, 2, 0.08); ton(o, t, 0.22, 1100 * e.p, 2000 * e.p, 0.12, 'sawtooth', 0.4, 45); ton(o, t + 0.25, 0.16, 1900 * e.p, 1500 * e.p, 0.1, 'sawtooth', 0.3, 45); return 0.5;
+    },
+    wendehals(o, t, e) { // eine Reihe nasaler „gjä“, fast wie ein Falke, leicht abfallend
+      let x = t; const n = 10 + Math.floor(R() * 6); for (let i = 0; i < n; i++) { const f = (1450 - i * 18) * e.p; ton(o, x, 0.11, f * 0.85, f, 0.12, 'triangle', 0.15, 30); x += 0.19; }
+      return x - t + 0.3;
+    },
     kiebitz(o, t, e) { // „kie-witt“, gepresst und gleitend
       ton(o, t, 0.16, 650 * e.p, 1500 * e.p, 0.14, 'triangle', 0.02, 60); rausch(o, t, 0.16, 1400, 2, 0.03); ton(o, t + 0.2, 0.11, 1250 * e.p, 1700 * e.p, 0.13, 'triangle'); return 0.4;
     },
@@ -314,6 +325,9 @@ export function machKlang(env) {
     feldlerche: { s: 'feldlerche', laut: 0.45, ref: 12, iv: [3.4, 4.2], wo: 'himmel', zeit: 'tag', text: 'Trillern hoch über dem Feld' },
     kuckuck: { s: 'kuckuck', laut: 0.55, ref: 20, iv: [25, 70], wo: 'krone', zeit: 'saenger', text: 'zwei Töne, immer wieder' },
     kiebitz: { s: 'kiebitz', laut: 0.6, ref: 14, iv: [12, 35], wo: 'boden', zeit: 'tag', text: 'ein gepresstes „kie-witt“' },
+    braunkehlchen: { s: 'braunkehlchen', laut: 0.5, ref: 10, iv: [6, 14], wo: 'strauch', zeit: 'saenger', text: 'eine kurze, kratzige Strophe von einer Staude' },
+    rebhuhn: { s: 'rebhuhn', laut: 0.75, ref: 14, iv: [8, 25], wo: 'boden', zeit: 'daemmerung', text: 'ein raues, knarrendes „girrhäk“ vom Feldrand' },
+    wendehals: { s: 'wendehals', laut: 0.7, ref: 14, iv: [12, 30], wo: 'krone', zeit: 'tag', text: 'ein lautes, abfallendes „gjä-gjä-gjä“, fast wie ein Falke' },
     star: { s: 'star', laut: 0.5, ref: 9, iv: [8, 18], wo: 'krone', zeit: 'saenger', text: 'Pfeifen, Schnalzen und Knarren durcheinander' },
     haussperling: { s: 'haussperling', laut: 0.5, ref: 8, iv: [5, 12], wo: 'hof', zeit: 'tag', text: 'Tschilpen am Haus' },
     hausrotschwanz: { s: 'hausrotschwanz', laut: 0.5, ref: 9, iv: [10, 20], wo: 'hof', zeit: 'morgen', text: 'ein kratzender Gesang vom Dach' },
@@ -374,11 +388,11 @@ export function machKlang(env) {
   // So teilen sich die Stimmen Zeit und Tonhöhe, wie in einem echten Morgenchor.
   const BAND = {
     amsel: [1300, 2700], singdrossel: [1800, 4600], buchfink: [1900, 5300], rotkehlchen: [2600, 7000], zaunkoenig: [3700, 7000], moenchsgrasmuecke: [1700, 5500],
-    feldlerche: [2600, 6200], kuckuck: [500, 720], kiebitz: [650, 1750], star: [1000, 6000], haussperling: [2900, 3800], hausrotschwanz: [3000, 4600],
+    feldlerche: [2600, 6200], kuckuck: [500, 720], kiebitz: [650, 1750], braunkehlchen: [2300, 5200], rebhuhn: [1000, 2400], wendehals: [1100, 1500], star: [1000, 6000], haussperling: [2900, 3800], hausrotschwanz: [3000, 4600],
     ringeltaube: [380, 470], rabenkraehe: [500, 2400], dohle: [900, 2600], elster: [1000, 3000], eichelhaeher: [700, 2600], stieglitz: [3200, 6200],
     neuntoeter: [2500, 3600], kleiber: [2300, 3400], buntspecht: [800, 2200], maeusebussard: [1800, 2600], turmfalke: [3000, 3400], baumfalke: [2400, 2700], uhu: [260, 320]
   };
-  const REVIER = new Set(['amsel', 'singdrossel', 'buchfink', 'rotkehlchen', 'zaunkoenig', 'moenchsgrasmuecke', 'kuckuck', 'star', 'hausrotschwanz', 'kleiber', 'stieglitz', 'ringeltaube', 'feldlerche']);
+  const REVIER = new Set(['amsel', 'singdrossel', 'buchfink', 'rotkehlchen', 'zaunkoenig', 'moenchsgrasmuecke', 'kuckuck', 'star', 'hausrotschwanz', 'kleiber', 'stieglitz', 'ringeltaube', 'feldlerche', 'braunkehlchen', 'wendehals', 'rebhuhn']);
   let laufend = [];
   const ueberlappt = (e, jetzt) => {
     const b = BAND[e.id]; if (!b) return null;
@@ -400,7 +414,7 @@ export function machKlang(env) {
   // Die Amsel schweigt ab dem Spätsommer, das Rotkehlchen singt auch im Herbst und Winter, der Specht trommelt im Spätwinter.
   const GESANG = {
     amsel: [1, 0.45, 0, 0.03], singdrossel: [1, 0.45, 0.02, 0], buchfink: [1, 0.35, 0, 0.02], rotkehlchen: [1, 0.35, 0.8, 0.55], zaunkoenig: [1, 0.5, 0.35, 0.3],
-    moenchsgrasmuecke: [1, 0.4, 0, 0], feldlerche: [1, 0.6, 0.03, 0.02], kuckuck: [1, 0.25, 0, 0], star: [1, 0.3, 0.5, 0.3],
+    moenchsgrasmuecke: [1, 0.4, 0, 0], feldlerche: [1, 0.6, 0.03, 0.02], braunkehlchen: [1, 0.4, 0, 0], wendehals: [1, 0.3, 0, 0], rebhuhn: [1, 0.5, 0.3, 0.1], kuckuck: [1, 0.25, 0, 0], star: [1, 0.3, 0.5, 0.3],
     hausrotschwanz: [1, 0.6, 0.3, 0], ringeltaube: [1, 0.8, 0.25, 0.04], kleiber: [1, 0.2, 0.15, 0.4], stieglitz: [1, 0.7, 0.3, 0.2],
     buntspecht: [1, 0.15, 0.05, 0.5], rothirsch: [0, 0, 1, 0],
     luchs: [0.25, 0, 0.05, 1], waldkauz: [0.6, 0.3, 1, 0.8], habicht: [1, 0.4, 0.2, 0.5], sperber: [0.8, 0.4, 0.3, 0.2], rotmilan: [1, 0.6, 0.3, 0.05], dachs: [0.7, 1, 0.8, 0.1], baummarder: [0.5, 1, 0.6, 0.3]
@@ -413,6 +427,9 @@ export function machKlang(env) {
     zaunkoenig: { f: (o, t, e) => { let x = t; for (let i = 0, n = 2 + Math.floor(R() * 3); i < n; i++) { klick(o, x, 4300 * e.p, 0.22, 0.014); x += 0.16; } if (R() < 0.5) { for (let i = 0; i < 9; i++) { ton(o, x, 0.02, 4200 * e.p, 3900 * e.p, 0.14); x += 0.026; } } return x - t; }, text: 'ein hartes „teck-teck“ und ein schnarrendes „zerrr“ aus dem Unterholz' },
     moenchsgrasmuecke: { f: (o, t, e) => { klick(o, t, 3500, 0.2, 0.015); klick(o, t + 0.25, 3500, 0.2, 0.015); return 0.3; }, text: 'ein hartes „tack“' },
     feldlerche: { f: (o, t, e) => { for (let i = 0; i < 5; i++) ton(o, t + i * 0.03, 0.025, 3600 * e.p, 4200 * e.p, 0.1); return 0.2; }, text: 'ein rollendes „trrli“' },
+    braunkehlchen: { f: (o, t, e) => { pfiff(o, t, 0.12, 2700 * e.p, 2300 * e.p, 0.11); klick(o, t + 0.2, 3800, 0.18); klick(o, t + 0.3, 3800, 0.16); return 0.4; }, text: 'ein kurzes „jü-teck-teck“' },
+    rebhuhn: { f: (o, t, e) => { rausch(o, t, 0.35, 1800, 2, 0.1); return 0.4; }, text: 'ein schnarrendes „kerrr“ beim Auffliegen' },
+    wendehals: { f: (o, t, e) => { klick(o, t, 3000, 0.2); return 0.15; }, text: 'ein hartes „teck“' },
     star: { f: (o, t, e) => { rausch(o, t, 0.18, 3000, 1.5, 0.12); return 0.2; }, text: 'ein Schnarren' },
     hausrotschwanz: { f: (o, t, e) => { ton(o, t, 0.08, 2800 * e.p, 3600 * e.p, 0.12); klick(o, t + 0.12, 4000, 0.15, 0.012); return 0.2; }, text: 'ein „hüid-teck“ vom Dach' },
     kleiber: { f: (o, t, e) => { pfiff(o, t, 0.08, 2400 * e.p, 3200 * e.p, 0.18); return 0.1; }, text: 'ein lautes „twit“' },

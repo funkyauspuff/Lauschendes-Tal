@@ -1,4 +1,4 @@
-/* Lauschendes Tal – Simulationskern v0.84 (Schwalbenschwanz an Wilder Möhre und Dill, Dill im Garten; davor v0.83 mehrere Pilzarten zugleich an einem liegenden Stamm; davor v0.82 Springschwänze und Hornmilben, Flechtenbären, Zaunkönig; bemoostes Holz als Keimbett, Moospolster halten Wasser; davor v0.81 Moose am Boden und an Stämmen, Bart- und Gelbflechten; Ammoniak je Fläche; davor v0.80 jeder liegende Stamm trägt eigene Holzpilze nach Alter, Baumart und Feuchte; mehrjährige Konsolen bleiben am Stamm; davor v0.79 Risse nennen, wer es war; die Hochrechnung fragt, ob ein Tal wie deins einer Art passt, nicht ob sie gerade da ist; davor v0.78 Wolf als Habitatgeneralist: Beute und ruhige Rückzugsorte statt nur Wald; davor v0.77 Kuckuck lebt von Raupen, Heuschrecken und Käfern; davor v0.76 eine ganze Herde oder alle Hühner auf einmal abgeben; davor v0.75 Rothirsch als Tier halboffener Landschaften: Einstand in Wald, Dickicht und Hecke, Äsung auf Wiesen am Waldrand; Mäusebussard brütet auch tiefer im Wald; davor v0.74 „Nicht mehr mähen“ zählt als Lassen wie „Acker aufgeben“; davor v0.73 Winterpilze: Austernseitling, Judasohr, Samtfußrübling, Zitterzahn, Schmetterlingstramete und Porlinge, Pilze in jeder Jahreszeit; davor v0.72 essbare Kräuter: Rohrkolben, Schilf, Wiesenknopf, Sauerampfer, Wilde Möhre und andere; davor v0.71 Fuchs und Mäusebussard leben auch ohne Feldmäuse, der Fuchs auch im geschlossenen Wald; davor v0.70 Wege: Trampelpfade und Wildwechsel aus dem Gehen von Mensch und Tier; davor v0.69 Erlen und Weiden am Bach fällen, sie schlagen wieder aus; davor v0.68 Bach mit Zellen, Ufern und Gumpen, Angeln in der Gumpe, Insekten trinken vom Blattwasser; davor v0.67 Wasserkreislauf mit Bilanz: Regen, Blätter, Boden, Pflanzen, Grundwasser, Quellen, Bach, Teichpegel, Tiere; davor v0.66 der Fuchs wird häufiger; davor v0.65 weitere Räuber: Luchs, Baummarder, Wildkatze, Dachs, Habicht, Sperber, Rotmilan, Waldkauz; davor v0.64 Flugjahr der Maikäfer ausdrücklich; davor v0.63 Altersklassen der Wirbeltiere; Maikäfer mit Engerling-Jahrgängen und Flugjahren, Feldgrille, Grünes Heupferd; davor v0.62 Ufer- und Wasserpflanzen: Röhricht, Seerose, Wasserlinse, Laichkraut, Hornblatt, Bachbunge, Brunnenkresse; davor v0.61 Schatten am Waldrand, Licht für Hecke und Hof, Hirschkäfer an warmen Rändern mit alten Eichen) – davor v0.60 (Artgruppen in den Kohorten, Licht für Kräuter und Sträucher, Ränder) – davor v0.59 (Kohorten: alte und junge Bäume, Licht durch die Schichten, Ausdünnung, Verbiss der Jungen) – davor v0.58 (Nester statt Sperre: Schneiden, Fällen und Ausgraben in jeder Jahreszeit, im Frühling und Sommer fragt ein Nest) – davor v0.57 (einzelne Gehölze fällen und ausgraben, Heu je Wiese) – davor v0.56 (Acker mit Rand, Hof mit Haus, Pflanzung in Reihen oder durchmischt, alles im Bewuchs) – davor v0.55 (Bewuchs: was wo steht, in Schichten je Zelle, gemeinsam für Nahansicht und 3D; Feldbuch zu Fuß) – davor v0.54 (Kanten aus dem Spielen: Mahdkalender, ferne Weiden, Heu vom abgebenden Hof, Rollen der Arten, mehr Wirkungen, Hinweise; Dünger: was sofort verfügbar ist und was über das Bodenleben geht; Fegen; Streifgebiet der Wisente; Wisente als Gäste der Gegend; Pferch und Lägerfluren; Wald lichtet sich unter Verbiss; Giftpflanzen; Wildkräuter übers Jahr; Lassen ist leichter als Tun; der zweite Schnitt; Mitspieler per Brief)
+/* Lauschendes Tal – Simulationskern v0.85 (gefährdete Arten des offenen Landes: Braunkehlchen, Rebhuhn, Wendehals, Feldhamster, Arnika; Fenchel im Garten; davor v0.84 Schwalbenschwanz an Wilder Möhre und Dill; davor v0.83 mehrere Pilzarten zugleich an einem liegenden Stamm; davor v0.82 Springschwänze und Hornmilben, Flechtenbären, Zaunkönig; bemoostes Holz als Keimbett, Moospolster halten Wasser; davor v0.81 Moose am Boden und an Stämmen, Bart- und Gelbflechten; Ammoniak je Fläche; davor v0.80 jeder liegende Stamm trägt eigene Holzpilze nach Alter, Baumart und Feuchte; mehrjährige Konsolen bleiben am Stamm; davor v0.79 Risse nennen, wer es war; die Hochrechnung fragt, ob ein Tal wie deins einer Art passt, nicht ob sie gerade da ist; davor v0.78 Wolf als Habitatgeneralist: Beute und ruhige Rückzugsorte statt nur Wald; davor v0.77 Kuckuck lebt von Raupen, Heuschrecken und Käfern; davor v0.76 eine ganze Herde oder alle Hühner auf einmal abgeben; davor v0.75 Rothirsch als Tier halboffener Landschaften: Einstand in Wald, Dickicht und Hecke, Äsung auf Wiesen am Waldrand; Mäusebussard brütet auch tiefer im Wald; davor v0.74 „Nicht mehr mähen“ zählt als Lassen wie „Acker aufgeben“; davor v0.73 Winterpilze: Austernseitling, Judasohr, Samtfußrübling, Zitterzahn, Schmetterlingstramete und Porlinge, Pilze in jeder Jahreszeit; davor v0.72 essbare Kräuter: Rohrkolben, Schilf, Wiesenknopf, Sauerampfer, Wilde Möhre und andere; davor v0.71 Fuchs und Mäusebussard leben auch ohne Feldmäuse, der Fuchs auch im geschlossenen Wald; davor v0.70 Wege: Trampelpfade und Wildwechsel aus dem Gehen von Mensch und Tier; davor v0.69 Erlen und Weiden am Bach fällen, sie schlagen wieder aus; davor v0.68 Bach mit Zellen, Ufern und Gumpen, Angeln in der Gumpe, Insekten trinken vom Blattwasser; davor v0.67 Wasserkreislauf mit Bilanz: Regen, Blätter, Boden, Pflanzen, Grundwasser, Quellen, Bach, Teichpegel, Tiere; davor v0.66 der Fuchs wird häufiger; davor v0.65 weitere Räuber: Luchs, Baummarder, Wildkatze, Dachs, Habicht, Sperber, Rotmilan, Waldkauz; davor v0.64 Flugjahr der Maikäfer ausdrücklich; davor v0.63 Altersklassen der Wirbeltiere; Maikäfer mit Engerling-Jahrgängen und Flugjahren, Feldgrille, Grünes Heupferd; davor v0.62 Ufer- und Wasserpflanzen: Röhricht, Seerose, Wasserlinse, Laichkraut, Hornblatt, Bachbunge, Brunnenkresse; davor v0.61 Schatten am Waldrand, Licht für Hecke und Hof, Hirschkäfer an warmen Rändern mit alten Eichen) – davor v0.60 (Artgruppen in den Kohorten, Licht für Kräuter und Sträucher, Ränder) – davor v0.59 (Kohorten: alte und junge Bäume, Licht durch die Schichten, Ausdünnung, Verbiss der Jungen) – davor v0.58 (Nester statt Sperre: Schneiden, Fällen und Ausgraben in jeder Jahreszeit, im Frühling und Sommer fragt ein Nest) – davor v0.57 (einzelne Gehölze fällen und ausgraben, Heu je Wiese) – davor v0.56 (Acker mit Rand, Hof mit Haus, Pflanzung in Reihen oder durchmischt, alles im Bewuchs) – davor v0.55 (Bewuchs: was wo steht, in Schichten je Zelle, gemeinsam für Nahansicht und 3D; Feldbuch zu Fuß) – davor v0.54 (Kanten aus dem Spielen: Mahdkalender, ferne Weiden, Heu vom abgebenden Hof, Rollen der Arten, mehr Wirkungen, Hinweise; Dünger: was sofort verfügbar ist und was über das Bodenleben geht; Fegen; Streifgebiet der Wisente; Wisente als Gäste der Gegend; Pferch und Lägerfluren; Wald lichtet sich unter Verbiss; Giftpflanzen; Wildkräuter übers Jahr; Lassen ist leichter als Tun; der zweite Schnitt; Mitspieler per Brief)
  * Reine Logik, keine Darstellung. Alles hier ließe sich 1:1 nach Python übertragen.
  * Ein Jahr = ein Schritt. Populationen sind statistisch (Bestandsindex), nicht einzelne Tiere.
  */
@@ -239,7 +239,7 @@
   }
   // ---------- Mitspieler: ein Nachbartal spielt jemand anderes, Briefe tragen es hin und her ----------
   // Die Gegend rechnet weiter bei dir. Das Tal des Mitspielers wartet, bis seine Antwort kommt; bis dahin zählt es so, wie es zuletzt war.
-  const KERN = '0.84';                                                     // wie VERSION unten
+  const KERN = '0.85';                                                     // wie VERSION unten
   const fuerBrief = (w, kurz) => { const c = JSON.parse(JSON.stringify(w)); delete c.zoomCache; c.chronicle = (c.chronicle || []).slice(0, kurz ? 1 : 3); delete c.gast; return c; };
   function mitspielerGeben(R, k, player, name) {
     const nb = R.nachbarn[k], D = NACHBARN[k]; name = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 30) || 'Claude';
@@ -468,7 +468,7 @@
       if (u.wood < 0.2 && u.t !== 'hof' && u.t !== 'bach') open++;
       if (u.t === 'hecke') hecke = true;
     }
-    return { woodNb, wet, open, hecke };
+    return { woodNb, wet, open, hecke, geo: geoOf(i) };   // v0.85: der Untergrund, für Tiere, die graben
   }
 
   // ---------- Wasser und Stickstoff im Bach ----------
@@ -658,6 +658,8 @@
       info: 'Weinrote Köpfchen im Hochsommer auf wechselfeuchten Wiesen. In den Köpfchen legt der Wiesenknopf-Ameisenbläuling seine Eier. Die Wiese darf zwischen Mitte Juni und September nicht gemäht werden.' },
     teufelsabbiss: { z: { N: 2, R: null, F: 7 }, zfit: 1, mown: 1, lean: 1, name: 'Teufelsabbiss', kind: 'herb', bs: [1, 2], flower: 0.7, col: '#6a5acd',
       info: 'Blauviolette Köpfchen im Spätsommer auf mageren, feuchten Wiesen. Die kurze Wurzel sieht aus wie abgebissen, daher der Name. Futterpflanze des Goldenen Scheckenfalters. Verträgt nur einen späten Schnitt.' },
+    arnika: { z: { N: 2, R: 3, F: 5 }, zfit: 1, mown: 1, lean: 1, rain: 0.006, name: 'Arnika', kind: 'herb', bs: [1], flower: 0.8, col: '#f2a81a',   // v0.85
+      info: 'Leuchtend gelborange Köpfe im Juni und Juli, auf mageren, sauren Wiesen und Weiden. Verträgt keinen Dünger und keinen Kalk und verschwindet schon bei wenig Düngung. Braucht einen Schnitt im Jahr oder leichte Beweidung, sonst wachsen höhere Gräser über sie. In Deutschland gefährdet und besonders geschützt.' },
     kohldistel: { z: { N: 6, R: 7, F: 7 }, zfit: 1, mown: 1, name: 'Kohldistel', kind: 'herb', bs: [1], flower: 0.8, edible: [0], col: '#e6e2a8',
       info: 'Blassgelbe Distel ohne harte Stacheln auf nassen, nährstoffreichen Wiesen. Hummeln lieben sie. Früher kochte man die jungen Blätter wie Kohl.' },
     wiesenknoeterich: { z: { N: 5, R: 5, F: 7 }, zfit: 1, mown: 1, name: 'Schlangen-Knöterich', kind: 'herb', bs: [0, 1], flower: 0.7, edible: [0], col: '#e8a0b8',
@@ -702,8 +704,8 @@
   const HERBS = Object.keys(PLANTS).filter(k => PLANTS[k].kind === 'herb');
   // Wie oft im Jahr eine Art gemäht werden kann, ohne zu verschwinden, und wie gut sie Tritt und Fraß verträgt (Weidetiere meiden Brennnessel und Rainfarn)
   const MAHD = { gras: 4, weissklee: 4, loewenzahn: 4, gaensebluemchen: 4, breitwegerich: 4, spitzwegerich: 3, hahnenfuss: 2, milchstern: 4, herbstzeitlose: 2, jakobskreuzkraut: 1, fingerhut: 0, schafgarbe: 3, luzerne: 3, rotklee: 2, margerite: 2, hornklee: 2, wiesensalbei: 2, wiesenknopf: 2, sauerampfer: 2, vogelwicke: 2,
-    sumpfdotterblume: 2, schachtelhalm: 2, wiesenschaumkraut: 2, kuckuckslichtnelke: 2, wiesenknopf_gross: 2, kohldistel: 2, wiesenknoeterich: 2, teufelsabbiss: 1, maedesuess: 0, brennnessel: 0, rainfarn: 0 };
-  const TRITT = { breitwegerich: 1, spitzwegerich: 0.7, hahnenfuss: 0.85, jakobskreuzkraut: 0.9, herbstzeitlose: 0.9, fingerhut: 0.9, milchstern: 0.75, weissklee: 0.9, gaensebluemchen: 0.9, gras: 0.8, loewenzahn: 0.7, schafgarbe: 0.6, brennnessel: 0.9, rainfarn: 0.7 };
+    sumpfdotterblume: 2, schachtelhalm: 2, wiesenschaumkraut: 2, kuckuckslichtnelke: 2, wiesenknopf_gross: 2, kohldistel: 2, wiesenknoeterich: 2, teufelsabbiss: 1, arnika: 1, maedesuess: 0, brennnessel: 0, rainfarn: 0 };
+  const TRITT = { arnika: 0.6, breitwegerich: 1, spitzwegerich: 0.7, hahnenfuss: 0.85, jakobskreuzkraut: 0.9, herbstzeitlose: 0.9, fingerhut: 0.9, milchstern: 0.75, weissklee: 0.9, gaensebluemchen: 0.9, gras: 0.8, loewenzahn: 0.7, schafgarbe: 0.6, brennnessel: 0.9, rainfarn: 0.7 };
   Object.assign(MAHD, { schilf: 1, rohrkolben: 1, schwertlilie: 1, wasserminze: 2, froschloeffel: 1, bachbunge: 2, brunnenkresse: 2, seerose: 9, wasserlinse: 9, laichkraut: 9, hornblatt: 9 });   // im Wasser mäht niemand
   Object.assign(TRITT, { seerose: 1, wasserlinse: 1, laichkraut: 1, hornblatt: 1, froschloeffel: 0.5, bachbunge: 0.5 });
   for (const k of HERBS) { PLANTS[k].mahd = MAHD[k] != null ? MAHD[k] : 1; PLANTS[k].tritt = TRITT[k] != null ? TRITT[k] : 0.3; }
@@ -2352,6 +2354,62 @@
       },
       kmod: (w) => clamp(0.35 + ((w.pops.regenwurm || 0) + (w.pops.laufkaefer || 0)) / 3000, 0.35, 1.1) * (1 - clamp((w.pops.fuchs || 0) / 16 + (w.pops.rabenkraehe || 0) / 30, 0, 0.7)),
       gain: 'Offene, nasse Flächen mit kurzem Bewuchs, weit weg von Gehölzen, und Ruhe zur Brutzeit.', loss: 'Gehölze rücken heran, der Boden ist zu trocken oder der Bewuchs zu hoch, oder zur Brutzeit wird gemäht oder umgebrochen. Füchse und Krähen holen Gelege.' }),
+    // v0.85: gefährdete Arten des offenen Landes (Rote Listen Deutschlands: Braunkehlchen und Rebhuhn stark gefährdet, Wendehals gefährdet, Feldhamster vom Aussterben bedroht)
+    S({ id: 'braunkehlchen', name: 'Braunkehlchen', group: 'Vogel', cap: 0.5, r: 0.4, mobile: true, selten: true,
+      unknown: 'Auf einer hohen Staude am Wiesenrand sitzt ein kleiner Vogel und ruft ein kurzes „jü-teck-teck“. Dann fliegt er auf, schnappt etwas aus der Luft und landet wieder.',
+      known: 'Ein Braunkehlchen auf seiner Sitzwarte, mit hellem Streif über dem Auge und orange Kehle.',
+      info: 'Kommt im April aus Afrika südlich der Sahara zurück. Brütet am Boden in Wiesen und Brachen, von Ende April bis in den Juli. Jagt von Sitzwarten aus Insekten und Spinnen: hohe Stauden, alte Stängel vom Vorjahr, Zaunpfähle, einzelne Büsche. Wird vor Mitte Juli gemäht, gehen Gelege und Junge verloren. In Deutschland stark gefährdet.',
+      suit: (t, c) => {
+        if (woodCover(t) > 0.3 || t.garten) return 0;
+        let s;
+        if (t.t === 'wiese') { const z = zeitOf(t);
+          s = (t.weide ? 0.4 : ['juli', 'september', 'maerz'].includes(z) ? 1 : z === 'juni' ? 0.25 : 0.08) * (cutsOf(t) >= 3 ? 0.3 : 1) * (1 - 0.6 * fettOf(t)); }   // Brutzeit bis Mitte Juli
+        else if (t.t === 'brache') s = (t.age || 0) >= 1 ? clamp(1 - Math.max(0, (t.age || 0) - 6) / 6) : 0.3;   // Stauden vom Vorjahr; verbuscht die Brache, geht er
+        else if (t.t === 'feucht') s = 0.8;
+        else return 0;
+        const warte = clamp(0.4 + (t.fence ? 0.4 : 0) + (t.t === 'brache' && (t.age || 0) >= 1 ? 0.4 : 0) + (c && c.woodNb > 0 && c.woodNb < 0.5 ? 0.3 : 0));   // Sitzwarten
+        return clamp(s * warte * (1 - 1.2 * (c ? Math.max(0, c.woodNb - 0.4) : 0)));
+      },
+      kmod: (w) => { const P = w.pops; return clamp(0.4 + ((P.feldgrille || 0) + (P.heupferd || 0) + (P.sumpfschrecke || 0) + (P.laufkaefer || 0)) / 1500, 0.4, 1.1) * (1 - clamp((P.fuchs || 0) / 25 + (P.rabenkraehe || 0) / 50, 0, 0.5)); },
+      gain: 'Wiesen, die erst ab Mitte Juli gemäht werden, Brachen mit alten Stängeln, Sitzwarten und viele Insekten.', loss: 'Frühe oder häufige Mahd, Dünger, fehlende Sitzwarten, oder alles wächst zu.' }),
+    S({ id: 'rebhuhn', name: 'Rebhuhn', group: 'Vogel', cap: 0.3, r: 0.5, selten: true,
+      unknown: 'In der Dämmerung ein raues, knarrendes „girrhäk“ vom Feldrand. Dann schwirrt eine kleine Gruppe rundlicher Vögel dicht über dem Boden davon.',
+      known: 'Rebhühner, grau mit orange Gesicht und einem dunklen Fleck auf dem Bauch. Die Familie bleibt bis zum Winter zusammen.',
+      info: 'Ein Hühnervogel, der ursprünglich aus Steppen kommt. Brütet am Boden in Brachen, Säumen und Hecken, die weder gepflügt noch gespritzt werden, und legt bis zu 20 Eier. Die Küken fressen in den ersten Wochen fast nur Insekten, Spinnen und andere Kleintiere. Im Winter braucht die Familie Deckung in altem Bewuchs. Füchse und Marder holen viele Hennen und Gelege, in schmalen Streifen mehr als in breiten Flächen. In Deutschland stark gefährdet.',
+      suit: (t, c) => {
+        if (woodCover(t) > 0.35) return 0;
+        const z = t.t === 'wiese' ? zeitOf(t) : null;
+        const brut = t.t === 'brache' ? ((t.age || 0) >= 1 ? 1 : 0.5) : t.t === 'hecke' ? 0.7 : t.t === 'wiese' ? (t.weide ? 0.2 : ['juli', 'september', 'maerz'].includes(z) ? 0.6 : 0.15) : t.garten ? 0.4 : t.t === 'acker' ? 0.15 : 0;
+        const deckung = clamp(0.3 + (t.t === 'brache' && (t.age || 0) >= 1 ? 0.5 : 0) + (t.t === 'hecke' ? 0.5 : 0) + (c ? 0.6 * Math.min(c.woodNb, 0.5) : 0));   // Winterdeckung in altem Bewuchs und Hecken
+        return clamp(brut * deckung * (c ? clamp(1.2 - c.woodNb) : 1) * (1 - 0.5 * (t.spray || 0)));
+      },
+      kmod: (w) => { const P = w.pops; return clamp(0.35 + ((P.feldgrille || 0) + (P.heupferd || 0) + (P.ameise || 0) / 4 + (P.laufkaefer || 0) + (P.blattlaus || 0) / 10) / 1500, 0.35, 1.1) * (1 - clamp((P.fuchs || 0) / 12 + (P.steinmarder || 0) / 20, 0, 0.75)); },
+      gain: 'Mehrjährige Brachen und Hecken als Deckung, Insekten für die Küken, kein Gift auf dem Feld.', loss: 'Kein alter Bewuchs, keine Insekten, viele Füchse und Marder.' }),
+    S({ id: 'wendehals', name: 'Wendehals', group: 'Vogel', cap: 0.1, r: 0.4, mobile: true, selten: true,
+      unknown: 'Aus einem alten Baum ein lautes, abfallendes „gjä-gjä-gjä-gjä“, fast wie ein Falke. Zu sehen ist nichts, nur rindenfarbenes Gefieder, das sich kaum vom Stamm abhebt.',
+      known: 'Ein Wendehals, ein Specht, der nicht hämmert. Bei Gefahr dreht und windet er den Kopf wie eine Schlange.',
+      info: 'Der einzige Zugvogel unter den Spechten, von Mitte April bis September hier. Er baut keine Höhle selbst, sondern brütet in alten Spechthöhlen. Er frisst fast nur Ameisen und ihre Brut, die er mit seiner langen, klebrigen Zunge vom Boden holt. Dafür braucht er kurzen, lückigen Bewuchs nahe bei alten Bäumen. In Deutschland gefährdet.',
+      suit: (t, c) => {
+        const hoehle = t.t === 'wald' ? 0.6 * clamp(((t.age || 0) - 60) / 60) : t.t === 'hecke' ? clamp(((t.age || 0) - 15) / 30) : t.t === 'hof' ? 0.3 : 0;   // alte Bäume mit Spechthöhlen
+        const kurz = t.weide ? 1 : t.t === 'wiese' ? (fettOf(t) < 0.4 ? 0.7 : 0.3) : t.t === 'brache' && (t.age || 0) < 3 ? 0.6 : 0;   // kurzer, lückiger Bewuchs mit Ameisen
+        const offen = c ? clamp(c.open / 4) : 0, baeume = c ? clamp(c.woodNb * 2) : 0;
+        return clamp(Math.max(hoehle * offen, kurz * baeume) * (0.5 + 0.5 * (t.sun == null ? 1 : t.sun)));
+      },
+      kmod: (w) => clamp((w.pops.ameise || 0) / 300) * clamp(0.3 + (w.pops.buntspecht || 0) / 4, 0.3, 1),
+      gain: 'Alte Bäume mit Spechthöhlen neben kurzem, sonnigem Rasen voller Ameisen.', loss: 'Keine alten Bäume, keine Ameisen, oder alles ist hoch und dicht bewachsen.' }),
+    S({ id: 'feldhamster', name: 'Feldhamster', group: 'Säugetier', cap: 1.5, r: 0.6, selten: true,
+      unknown: 'Im Getreide ein senkrechtes Erdloch, daneben frisch ausgeworfene, helle Erde aus der Tiefe. In der Dämmerung huscht etwas Rundliches mit vollen Backen vorbei.',
+      known: 'Ein Feldhamster, rotbraun mit schwarzem Bauch und weißen Flecken an den Seiten. Er stopft Körner in seine Backentaschen.',
+      info: 'Gräbt Baue bis zwei Meter tief, dafür braucht er tiefgründigen Lehm oder Löss über trockenem Grund. Im Spätsommer sammelt er Körner in seinen Backentaschen, rund zwei Kilo reichen ihm für den Winter, den er von Oktober bis März im Bau verschläft. Früh geerntete, tief gepflügte Felder ohne Stoppeln und liegengebliebene Körner nehmen ihm Deckung und Vorrat. Wo er fast nur Mais findet, fehlt ihm Vitamin B3, und Mütter fressen ihre Jungen. Füchse und Milane jagen ihn, deshalb kommt er meist erst in der Dämmerung heraus. In Deutschland vom Aussterben bedroht.',
+      suit: (t, c) => {
+        const boden = !c || !c.geo ? 0.5 : c.geo === 'aue' ? (t.water > 0.6 ? 0 : 0.7) : c.geo === 'kalk' ? 0.45 : 0.1;   // Sand trägt keine Gänge, nasser Grund läuft voll, über Kalkstein ist der Boden flach
+        const B = t.garten && t.garten.beete;
+        const korn = B ? (B.some(k => GARTEN[k] && GARTEN[k].getreide) ? 1 : B.some(k => GARTEN[k] && (GARTEN[k].fix || k === 'kartoffel')) ? 0.5 : 0.2)   // eigene Körner, spät geerntet, Stoppeln bleiben
+          : t.t === 'acker' ? 0.08 : t.t === 'brache' && (t.age || 0) <= 3 ? 0.3 : t.t === 'wiese' && !t.weide && ((t.pl || {}).luzerne || 0) > 0.1 ? 0.35 : 0;   // draußen wird früh geerntet und tief gepflügt
+        return clamp(boden * korn * (c && c.woodNb > 0.5 ? 0.5 : 1));
+      },
+      kmod: (w) => 1 - clamp((w.pops.fuchs || 0) / 20 + (w.pops.rotmilan || 0) / 6 + (w.pops.uhu || 0) / 4, 0, 0.6),
+      gain: 'Eigenes Getreide auf tiefgründigem, trockenem Lehm, spät geerntet, mit Stoppeln und ein paar Körnern auf dem Feld.', loss: 'Sand oder nasser Grund, kein Getreide, oder alles früh geerntet und umgepflügt.' }),
     S({ id: 'wildbiene', name: 'Wildbienen', group: 'Insekt', cap: 25, r: 0.8,
       unknown: 'Ein feines, eiliges Summen an den Blüten, kleiner als eine Honigbiene.',
       known: 'Wildbienen tragen gelben Pollen an den Beinen.',
@@ -2842,7 +2900,7 @@
       info: 'Fliegt von April bis September, in warmen Jahren in zwei Generationen. Legt einzelne Eier an Doldenblütler, an Wilde Möhre, Dill, Fenchel und Gartenmöhren. Die grün-schwarz geringelten Raupen strecken bei Gefahr eine orange Nackengabel heraus, die streng riecht. Trotzdem werden die meisten Eier und Raupen gefressen, von Vögeln, Spinnen und Wespen. Die Puppe überwintert an einem Stängel, deshalb hilft es, Stängel bis ins späte Frühjahr stehen zu lassen. Die Falter trinken an Rotklee, Disteln und violetten Blüten und treffen sich gern auf Hügelkuppen.',
       suit: (t) => {
         const pl = t.pl || {}, G = t.garten && t.garten.beete;
-        const wirt = Math.max(clamp((pl.moehre || 0) * 6), G ? (G.includes('dill') ? 0.8 : 0) + (G.includes('moehre') ? 0.3 : 0) : 0);   // Wilde Möhre draußen, Dill und Möhren im Garten
+        const wirt = Math.max(clamp((pl.moehre || 0) * 6), G ? (G.includes('dill') || G.includes('fenchel') ? 0.8 : 0) + (G.includes('moehre') ? 0.3 : 0) : 0);   // Wilde Möhre draußen, Dill und Möhren im Garten
         let mahd = 1;
         if (t.t === 'wiese' && !t.weide) { const z = zeitOf(t), c = cutsOf(t);   // Raupen im Sommer an den Pflanzen, Puppen im Winter an den Stängeln
           mahd = (z === 'maerz' ? 0.4 : 1) * (z === 'september' || zweitOf(t) === 'september' ? 0.5 : 1) * (c >= 3 ? 0.3 : 1); }
@@ -3045,7 +3103,7 @@
       loss: 'Zu viel Nährstoff oder keine Mahd mehr.' })
   ];
   // Wann man eine Art wahrnehmen kann: 0 Frühling, 1 Sommer, 2 Herbst, 3 Winter
-  const WHEN = { flechtenbaer: [1], hirschkaefer: [1], eremit: [1], abendsegler: [0, 1, 2], biber: [0, 1, 2, 3], aurorafalter: [0], schwalbenschwanz: [0, 1], blutbaer: [1], ameisenblaeuling: [1], scheckenfalter: [0, 1], bekassine: [0, 1], sumpfschrecke: [1, 2], feldlerche: [0, 1], wildbiene: [0, 1], hummel: [0, 1, 2], schwebfliege: [0, 1, 2], laufkaefer: [0, 1, 2], grasfrosch: [0],
+  const WHEN = { flechtenbaer: [1], hirschkaefer: [1], eremit: [1], abendsegler: [0, 1, 2], biber: [0, 1, 2, 3], aurorafalter: [0], schwalbenschwanz: [0, 1], braunkehlchen: [0, 1], wendehals: [0, 1], feldhamster: [0, 1, 2], blutbaer: [1], ameisenblaeuling: [1], scheckenfalter: [0, 1], bekassine: [0, 1], sumpfschrecke: [1, 2], feldlerche: [0, 1], wildbiene: [0, 1], hummel: [0, 1, 2], schwebfliege: [0, 1, 2], laufkaefer: [0, 1, 2], grasfrosch: [0],
     libelle: [1], muecke: [1], neuntoeter: [1], rotkehlchen: [0, 1, 2, 3], feldmaus: [0, 1, 2, 3], turmfalke: [0, 1, 2, 3], reh: [0, 1, 2, 3],
     zecke: [0, 1, 2], kreuzspinne: [1, 2], pilze: [2], mykorrhiza: [2], saftlinge: [2], schnecke: [0, 1, 2], regenwurm: [0, 2], brennnessel: [0, 1, 2], margerite: [1], blattlaus: [0, 1], marienkaefer: [0, 1, 2], ameise: [0, 1, 2],
     hausrotschwanz: [0, 1, 2], mauersegler: [1], kuckuck: [0, 1], storch: [0, 1], baumfalke: [1], moenchsgrasmuecke: [0, 1, 2], star: [0, 1, 2], lachmoewe: [0, 2, 3], graugans: [0, 2, 3], igel: [0, 1, 2], ringelnatter: [0, 1, 2], wolf: [3], maulwurf: [0, 1, 2, 3] };
@@ -4928,6 +4986,7 @@
     topinambur: { name: 'Topinambur', kost: 'knolle', ertrag: 0.3, n: 0.6, dauer: 1, hoch: 1, info: 'Eine Sonnenblume aus Nordamerika mit essbaren Knollen. Ihr Inulin füttert Darmbakterien. Wird mannshoch und breitet sich mit jeder vergessenen Knolle aus.' },
     weissklee: { name: 'Weißklee als Untersaat', ertrag: 0, decker: 1, fix: 1, dauer: 1, bluete: 1, info: 'Ein lebender Mulch zwischen den Kulturpflanzen: bedeckt den Boden, holt Stickstoff aus der Luft und blüht für Hummeln. Er trinkt in trockenen Jahren aber mit.' },
     kapuzinerkresse: { name: 'Kapuzinerkresse', kost: 'kraut', ertrag: 0.04, n: 0.3, decker: 1, selbst: 0.5, bluete: 1, info: 'Kriecht über den Boden, Blätter und Blüten schmecken scharf. Blattläuse sitzen oft zuerst an ihr.' },
+    fenchel: { name: 'Fenchel', kost: 'kraut', ertrag: 0.03, n: 0.5, dauer: 1, selbst: 0.4, bluete: 1, info: 'Gewürzfenchel aus dem Mittelmeerraum, mehrjährig. Die Samen geben Tee und würzen Brot, die feinen Blätter würzen Fisch und Salat. An seinen gelben Dolden trinken Schwebfliegen, und die Raupen des Schwalbenschwanzes fressen gern an ihm.' },
     dill: { name: 'Dill', kost: 'kraut', ertrag: 0.02, n: 0.3, selbst: 0.6, bluete: 1, info: 'Ein Doldenblütler aus Vorderasien und dem Mittelmeerraum, der sich gern selbst aussät. Blätter und Samen würzen Gurken, Kartoffeln und Fisch. An seinen gelben Dolden trinken Schwebfliegen und kleine Wespen, und der Schwalbenschwanz legt seine Eier daran.' },
     ringelblume: { name: 'Ringelblume', kost: 'kraut', ertrag: 0.02, n: 0.3, selbst: 0.7, bluete: 1, info: 'Sät sich jedes Jahr selbst aus. In ihren Blüten finden Schwebfliegen Nektar, ihre Larven leben von Blattläusen.' },
     beinwell: { name: 'Beinwell', ertrag: 0, dauer: 1, pumpe: 1, schatten: 0.6, bluete: 1, info: 'Holt mit tiefen Wurzeln Kalium nach oben, Hummeln lieben die Blüten. Die Blätter sind guter Mulch, gegessen werden sie besser nicht: Sie enthalten Pyrrolizidin-Alkaloide, die der Leber schaden.' }
