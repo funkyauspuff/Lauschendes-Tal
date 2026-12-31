@@ -1,7 +1,7 @@
 // Gefährdete Arten des offenen Landes (v0.85): Braunkehlchen, Rebhuhn, Wendehals, Feldhamster, Arnika; dazu Fenchel im Garten.
 // Jede Art hängt an dem, was sie draußen braucht: Mahdtermine und Sitzwarten, alte Brachen und wenige Füchse, Ameisen und Spechthöhlen,
 // tiefgründiger trockener Boden und eigenes Getreide, magere saure Wiesen ohne Dünger.
-require(process.argv[2] || require('path').join(__dirname,'..','sim-0.87.js')); const S = globalThis.TalSim; const fs = require('fs');
+require(process.argv[2] || require('path').join(__dirname,'..','sim-0.88.js')); const S = globalThis.TalSim; const fs = require('fs');
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const basis = JSON.parse(fs.readFileSync(process.env.TAL_BEISPIEL || require('path').join(__dirname,'fixtures','tal_beispiel.json'))).tal;
 const kopie = x => JSON.parse(JSON.stringify(x));

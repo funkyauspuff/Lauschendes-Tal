@@ -685,6 +685,13 @@ function bauPflanzen(g) {
       if (!hzl(gx - 1)) kanten.push([tx + 0.3, zm - ab, tx + 0.3, zm + ab]); if (!hzl(gx + 1)) kanten.push([tx + T - 0.3, zm - ab, tx + T - 0.3, zm + ab]);
       for (const [x0, z0, x1, z1] of kanten) zaunLinie(L, x0, z0, x1, z1, 1.7, [0.25, 0.75, 1.25]);
     }
+    // Wildschutzzaun um eine eingezäunte Brache oder Waldfläche: Draht zwischen hohen Pfosten, dort, wo die Nachbarfläche nicht auch drinnen liegt
+    if ((t.t === 'brache' || t.t === 'wald') && t.fence && !t.weide && !t.garten) {
+      const gx = i % W, gz = Math.floor(i / W), drin = (dx, dz) => { const x = gx + dx, z = gz + dz; if (x < 0 || x >= W || z < 0 || z >= H) return false; const u = w.tiles[z * W + x]; return (u.t === 'brache' || u.t === 'wald') && u.fence && !u.weide && !u.garten; };
+      const hz = [0.3, 0.8, 1.3, 1.75];
+      if (!drin(0, -1)) zaunLinie(L, tx, tz + 0.5, tx + T, tz + 0.5, 2.4, hz); if (!drin(0, 1)) zaunLinie(L, tx, tz + T - 0.5, tx + T, tz + T - 0.5, 2.4, hz);
+      if (!drin(-1, 0)) zaunLinie(L, tx + 0.5, tz, tx + 0.5, tz + T, 2.4, hz); if (!drin(1, 0)) zaunLinie(L, tx + T - 0.5, tz, tx + T - 0.5, tz + T, 2.4, hz);
+    }
     if (t.auslauf) { // Hühnerauslauf: Maschendraht, angedeutet durch dünne Latten
       const gx = i % W, gz = Math.floor(i / W), nb = (dx, dz) => { const x = gx + dx, z = gz + dz; if (x < 0 || x >= W || z < 0 || z >= H) return false; const u = w.tiles[z * W + x]; return u.auslauf || u.t === 'hof'; };
       if (!nb(0, -1)) zaunLinie(L, tx, tz + 0.4, tx + T, tz + 0.4, 2, [0.2, 0.6, 1.0]); if (!nb(0, 1)) zaunLinie(L, tx, tz + T - 0.4, tx + T, tz + T - 0.4, 2, [0.2, 0.6, 1.0]);
@@ -1120,7 +1127,7 @@ $('bZeit').onclick = () => {
 // Gehst du weiter, wechselt die Tafel mit dir zur nächsten Fläche. Was du getan hast, baut sich beim Schließen ins Tal.
 const WERKZEUGE = ['Hände', 'Spaten', 'Bauen', 'Sense', 'Sichel', 'Astschere', 'Säge', 'Hühner', 'Herden', 'Jagen', 'Bagger'];
 const MONAT = { maerz: 'März', mai: 'Mai', juni: 'Juni', juli: 'Juli', august: 'Aug.', september: 'Sept.', oktober: 'Okt.' };
-const TIERTAT = ['weide', 'weide_fern', 'auslauf', 'pferch', 'pferch_umsetzen', 'pferch_abbauen', 'teich', 'vernaessen', 'biberrohr', 'zaun'];
+const TIERTAT = ['weide', 'weide_fern', 'auslauf', 'pferch', 'pferch_umsetzen', 'pferch_abbauen', 'teich', 'vernaessen', 'biberrohr', 'zaun', 'zaun_weg'];
 let tafelI = -1, tafelMsg = '', heckeWahl = null, umbau = false, tiereNeu = false;
 const tafelOffen = () => $('tafel').style.display === 'block';
 function tafelHTML() {

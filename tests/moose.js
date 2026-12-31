@@ -1,6 +1,6 @@
 // Moose und Flechten (v0.81): Moose am Waldboden, Moose an Stämmen und Steinen, Bartflechten und Gelbflechten.
 // Laubstreu deckt Bodenmoose zu, feuchte Luft am Bach lässt Stämme bemoosen, Ammoniak von gedüngten Flächen vertreibt Bartflechten und nährt Gelbflechten.
-require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.87.js')); const S = globalThis.TalSim; const fs = require('fs');
+require(process.argv[2] || require('path').join(__dirname, '..', 'sim-0.88.js')); const S = globalThis.TalSim; const fs = require('fs');
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const basis = JSON.parse(fs.readFileSync(process.env.TAL_BEISPIEL || require('path').join(__dirname, 'fixtures', 'tal_beispiel.json'))).tal;
 const kopie = x => JSON.parse(JSON.stringify(x));
