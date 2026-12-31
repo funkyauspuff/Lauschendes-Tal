@@ -697,6 +697,493 @@ function beetG(key, s, r) {
   if (s === 1 && key === 'erdbeere') for (let n = 0; n < 5; n++) g += `<circle cx="${14 + r(n + 40) * 72}" cy="${70 + r(n + 50) * 18}" r="3.5" fill="#d8282a"/>`;
   return g;
 }
+// Pflanzengestalten in der Nahansicht: Jede Pflanze sieht aus wie draußen, durch das Jahr hindurch. Nur Darstellung, der Kern bleibt unberührt.
+const PG = (() => {
+  const f1 = x => Math.round(x * 10) / 10;
+  // Blatt mit Ansatz bei (x, y), Länge l, halbe Breite b, Winkel a (0 = nach oben)
+  const blatt = (x, y, l, b, a, col, art) => {
+    let d;
+    if (art === 'rund') d = `M0 0 C${b * 1.3} ${-l * 0.2} ${b * 1.3} ${-l} 0 ${-l} C${-b * 1.3} ${-l} ${-b * 1.3} ${-l * 0.2} 0 0Z`;
+    else if (art === 'herz') d = `M0 0 C${b * 1.4} ${-l * 0.3} ${b * 1.2} ${-l * 1.1} 0 ${-l * 0.85} C${-b * 1.2} ${-l * 1.1} ${-b * 1.4} ${-l * 0.3} 0 0Z`;
+    else if (art === 'saege') { let p = 'M0 0'; for (let k = 1; k <= 5; k++) p += ` L${f1(b * (1.1 - k * 0.16) * (k % 2 ? 1.25 : 0.9))} ${f1(-l * k / 6)}`; p += ` L0 ${-l}`; for (let k = 5; k >= 1; k--) p += ` L${f1(-b * (1.1 - k * 0.16) * (k % 2 ? 1.25 : 0.9))} ${f1(-l * k / 6)}`; d = p + 'Z'; }
+    else if (art === 'pfeil') d = `M${-b} ${l * 0.12} L0 0 L${b} ${l * 0.12} C${b * 0.9} ${-l * 0.5} ${b * 0.4} ${-l * 0.8} 0 ${-l} C${-b * 0.4} ${-l * 0.8} ${-b * 0.9} ${-l * 0.5} ${-b} ${l * 0.12}Z`;
+    else d = `M0 0 Q${b} ${-l * 0.45} 0 ${-l} Q${-b} ${-l * 0.45} 0 0Z`;   // lanzettlich
+    return `<path d="${d}" fill="${col}" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})"/>`;
+  };
+  const stiel = (x, y, h, col, bg = 0, w = 2.6) => `<path d="M${f1(x)} ${f1(y)} q${f1(bg)} ${f1(-h * 0.55)} ${f1(bg * 0.4)} ${f1(-h)}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+  const fieder = (x, y, l, a, col, paare = 4, lb = 3.2) => {   // Mittelrippe mit Blättchenpaaren
+    let g = `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})"><path d="M0 0 V${-l}" stroke="${col}" stroke-width="1.6"/>`;
+    for (let k = 0; k < paare; k++) { const yy = -l * (0.3 + 0.7 * k / paare), ll = lb * 2.2 * (1 - k / (paare + 2)); g += blatt(0, yy, ll, lb * 0.55, 60, col) + blatt(0, yy, ll, lb * 0.55, -60, col); }
+    return g + blatt(0, -l, lb * 2, lb * 0.55, 0, col) + '</g>';
+  };
+  const fein = (x, y, l, a, col) => {   // fein zerteiltes Blatt: Möhre, Kamille, Schafgarbe, Rainfarn
+    let g = `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})" stroke="${col}" stroke-width="1.3" fill="none" stroke-linecap="round"><path d="M0 0 V${-l}"/>`;
+    for (let k = 1; k < 6; k++) { const yy = -l * k / 6, ll = l * 0.28 * (1 - k / 8); g += `<path d="M0 ${f1(yy)} l${f1(ll)} ${f1(-ll * 0.6)} M0 ${f1(yy)} l${f1(-ll)} ${f1(-ll * 0.6)}"/>`; }
+    return g + '</g>';
+  };
+  const klee = (x, y, z, col) => [0, 120, 240].map(a => blatt(x, y, z, z * 0.48, a - 0, col, 'rund')).join('') + `<path d="M${f1(x)} ${f1(y)} v${f1(z * 1.4)}" stroke="${col}" stroke-width="1.6"/>`;
+  const kreisBl = (x, y, n, rr, br, col, off = 0, art = 'rund') => { let g = ''; for (let k = 0; k < n; k++) g += blatt(x, y, rr, br, off + k * 360 / n, col, art); return g; };
+  // Blüten
+  const B = {
+    korb: (x, y, z, col, mitte = '#f2c418', n = 12) => kreisBl(x, y, n, z, z * 0.22, col) + `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(z * 0.36)}" fill="${mitte}"/>`,
+    schale: (x, y, z, col, mitte = '#e8c030', n = 5) => kreisBl(x, y, n, z, z * 0.55, col, 0, 'rund') + `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(z * 0.28)}" fill="${mitte}"/>`,
+    stern: (x, y, z, col, mitte = '#e8d870', n = 6) => kreisBl(x, y, n, z, z * 0.3, col, 0) + `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(z * 0.2)}" fill="${mitte}"/>`,
+    kreuz: (x, y, z, col, mitte = '#e8d050') => kreisBl(x, y, 4, z, z * 0.5, col, 45, 'rund') + `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(z * 0.18)}" fill="${mitte}"/>`,
+    knopf: (x, y, z, col) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(z)}" fill="${col}" stroke="rgba(0,0,0,.2)" stroke-width="1"/>`,
+    kopf: (x, y, z, col) => { let g = `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(z)}" fill="${col}"/>`; for (let k = 0; k < 7; k++) { const a = k * 0.9; g += `<circle cx="${f1(x + Math.cos(a) * z * 0.55)}" cy="${f1(y + Math.sin(a) * z * 0.55)}" r="${f1(z * 0.28)}" fill="#fff" opacity=".28"/>`; } return g; },
+    dolde: (x, y, z, col, mitte) => { let g = ''; for (let k = 0; k < 7; k++) { const xx = x - z * 0.9 + 1.8 * z * k / 6; g += `<path d="M${f1(x)} ${f1(y + z * 0.9)} L${f1(xx)} ${f1(y)}" stroke="#6a8a4a" stroke-width="1"/>`; }
+      for (let k = 0; k < 26; k++) { const a = (k * 137.5) * Math.PI / 180, rr = Math.sqrt(k / 26); g += `<circle cx="${f1(x + Math.cos(a) * rr * z)}" cy="${f1(y + Math.sin(a) * rr * z * 0.38)}" r="${f1(z * 0.13)}" fill="${col}"/>`; }
+      return g + (mitte ? `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(z * 0.12)}" fill="${mitte}"/>` : ''); },
+    kerze: (x, y, z, col, n = 7) => { let g = ''; for (let k = 0; k < n; k++) { const yy = y + k * z * 0.42, rr = z * (0.18 + 0.05 * k); g += `<circle cx="${f1(x - rr * 0.6)}" cy="${f1(yy)}" r="${f1(rr)}" fill="${col}"/><circle cx="${f1(x + rr * 0.6)}" cy="${f1(yy + z * 0.2)}" r="${f1(rr)}" fill="${col}"/>`; } return g; },
+    glocken: (x, y, z, col, n = 6) => { let g = ''; for (let k = 0; k < n; k++) { const yy = y + k * z * 0.62, sd = k % 2 ? 1 : -1, bx = x + sd * z * 0.35, sc = 1 - k * 0.05;   // hängende Glocken, abwechselnd zu beiden Seiten
+        g += `<ellipse cx="${f1(bx)}" cy="${f1(yy)}" rx="${f1(z * 0.36 * sc)}" ry="${f1(z * 0.5 * sc)}" fill="${col}" transform="rotate(${sd * 18} ${f1(bx)} ${f1(yy)})"/><ellipse cx="${f1(bx + sd * z * 0.08)}" cy="${f1(yy + z * 0.36 * sc)}" rx="${f1(z * 0.22 * sc)}" ry="${f1(z * 0.12)}" fill="#5a2a3a" opacity=".55"/>`; } return g; },
+    rispe: (x, y, z, col) => { let g = ''; for (let k = 0; k < 14; k++) { const a = (k * 137.5) * Math.PI / 180, rr = z * Math.sqrt(k / 14); g += `<circle cx="${f1(x + Math.cos(a) * rr)}" cy="${f1(y + Math.sin(a) * rr * 0.8)}" r="${f1(z * 0.17)}" fill="${col}"/>`; } return g; },
+    lippe: (x, y, z, col, n = 5) => { let g = ''; for (let k = 0; k < n; k++) { const yy = y + k * z * 0.55, s = k % 2 ? 1 : -1; g += `<path d="M${f1(x)} ${f1(yy)} q${f1(s * z * 0.7)} ${f1(-z * 0.3)} ${f1(s * z * 0.8)} ${f1(z * 0.15)} q${f1(-s * z * 0.3)} ${f1(z * 0.2)} ${f1(-s * z * 0.8)} ${f1(-z * 0.1)}Z" fill="${col}"/>`; } return g; },
+    pompon: (x, y, z, col) => kreisBl(x, y, 18, z, z * 0.14, col) + kreisBl(x, y, 12, z * 0.6, z * 0.14, col, 15) + `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(z * 0.25)}" fill="${col}"/>`,
+    puste: (x, y, z) => { let g = `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(z)}" fill="#f4f4f0" opacity=".55"/>`; for (let k = 0; k < 16; k++) { const a = k * Math.PI / 8; g += `<path d="M${f1(x)} ${f1(y)} L${f1(x + Math.cos(a) * z)} ${f1(y + Math.sin(a) * z)}" stroke="#ffffff" stroke-width=".8"/>`; } return g; },
+    schmetterling: (x, y, z, col, n = 4) => { let g = ''; for (let k = 0; k < n; k++) { const a = -60 + k * 40, xx = x + Math.sin(a * Math.PI / 180) * z * 0.9, yy = y - Math.cos(a * Math.PI / 180) * z * 0.6; g += `<ellipse cx="${f1(xx)}" cy="${f1(yy)}" rx="${f1(z * 0.3)}" ry="${f1(z * 0.42)}" fill="${col}" transform="rotate(${a} ${f1(xx)} ${f1(yy)})"/>`; } return g; },
+    nelke: (x, y, z, col) => { let g = ''; for (let k = 0; k < 5; k++) { const a = k * 72; g += `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${a})"><path d="M0 0 L${f1(-z * 0.18)} ${f1(-z)} L${f1(-z * 0.05)} ${f1(-z * 0.75)} L0 ${f1(-z * 1.05)} L${f1(z * 0.05)} ${f1(-z * 0.75)} L${f1(z * 0.18)} ${f1(-z)}Z" fill="${col}"/></g>`; } return g; },
+    krone: (x, y, z, col) => { let g = ''; for (let k = 0; k < 9; k++) { const a = k * 40; g += `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${a})"><path d="M0 0 L${f1(-z * 0.25)} ${f1(-z)} L0 ${f1(-z * 0.8)} L${f1(z * 0.25)} ${f1(-z)}Z" fill="${col}"/></g>`; } return g + `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(z * 0.28)}" fill="#3a3a8a"/>`; },
+    distel: (x, y, z, col) => `<path d="M${f1(x - z)} ${f1(y + z * 0.2)} Q${f1(x)} ${f1(y + z * 1.3)} ${f1(x + z)} ${f1(y + z * 0.2)}Z" fill="#8aa060"/>` + kreisBl(x, y, 9, z * 0.9, z * 0.15, col, -80),
+  };
+  return { blatt, stiel, fieder, fein, klee, kreisBl, B, f1 };
+})();
+
+// Kräuter: Gestalt, Blattform und Blüte. h = Höhe (Anteil der Zelle), n = Stängel
+const KRAUT = {
+  gras: { eigen: 'gras' },
+  rotklee: { h: 0.32, n: 3, b: 'klee', f: 'kopf', fz: 7 },
+  weissklee: { h: 0.2, n: 4, b: 'klee', f: 'kopf', fz: 5.5, fc: '#f4f0e8' },
+  hornklee: { h: 0.26, n: 4, b: 'klee', bz: 4, f: 'schmetterling', fz: 6 },
+  luzerne: { h: 0.45, n: 4, b: 'klee', bz: 4, f: 'kerze', fz: 5, fk: 4 },
+  vogelwicke: { eigen: 'ranke', f: 'glocken', fz: 5 },
+  margerite: { h: 0.6, n: 3, b: 'lanzett', bz: 7, f: 'korb', fz: 9, ros: 1 },
+  kamille: { h: 0.4, n: 4, b: 'fein', f: 'korb', fz: 5, mitte: '#f0c020', viele: 1 },
+  gaensebluemchen: { h: 0.14, n: 4, b: 'rund', bz: 6, f: 'korb', fz: 5, ros: 1, flach: 1 },
+  arnika: { h: 0.5, n: 2, b: 'lanzett', bz: 8, f: 'korb', fz: 9, mitte: '#d07a10', ros: 1, nkorb: 11 },
+  loewenzahn: { eigen: 'loewenzahn' },
+  jakobskreuzkraut: { h: 0.65, n: 3, b: 'fein', f: 'korb', fz: 4.5, mitte: '#d8a010', viele: 1, nkorb: 8 },
+  rainfarn: { h: 0.75, n: 3, b: 'fieder', f: 'knopf', fz: 3.6, viele: 1 },
+  schafgarbe: { h: 0.5, n: 3, b: 'fein', f: 'rispe', fz: 9, flachDolde: 1 },
+  moehre: { eigen: 'moehre' },
+  maedesuess: { h: 0.85, n: 3, b: 'fieder', f: 'rispe', fz: 11 },
+  natternkopf: { h: 0.65, n: 3, b: 'lanzett', bz: 6, schmal: 1, f: 'kerze', fz: 4.2, fk: 12, ros: 1, knospe: '#d880a8' },
+  klatschmohn: { eigen: 'mohn' },
+  kornblume: { h: 0.55, n: 3, b: 'lanzett', bz: 5, schmal: 1, f: 'krone', fz: 7 },
+  kornrade: { h: 0.65, n: 3, b: 'lanzett', bz: 5, schmal: 1, f: 'schale', fz: 7, mitte: '#f4f0f0' },
+  rittersporn: { h: 0.6, n: 3, b: 'fein', f: 'kerze', fz: 5, fk: 5 },
+  johanniskraut: { h: 0.55, n: 3, b: 'lanzett', bz: 4, f: 'stern', fz: 5.5, nst: 5, mitte: '#d8a010', viele: 1 },
+  sumpfdotterblume: { h: 0.3, n: 3, b: 'herz', bz: 9, f: 'schale', fz: 8, mitte: '#e8a010' },
+  blutweiderich: { h: 0.85, n: 3, b: 'lanzett', bz: 5, f: 'kerze', fz: 5.5, fk: 8 },
+  buschwindroeschen: { h: 0.22, n: 3, b: 'fieder', f: 'stern', fz: 7, mitte: '#e8d050', welkt: 1 },
+  baerlauch: { eigen: 'baerlauch' },
+  wiesensalbei: { h: 0.5, n: 3, b: 'lanzett', bz: 8, f: 'lippe', fz: 8, ros: 1 },
+  wiesenknopf: { h: 0.4, n: 3, b: 'fieder', f: 'knopf', fz: 4.5, fc: '#6a7a3a', kopfrot: '#9a3a4a' },
+  wiesenknopf_gross: { h: 0.7, n: 3, b: 'fieder', f: 'oval', fz: 5 },
+  sauerampfer: { h: 0.6, n: 3, b: 'pfeil', bz: 8, f: 'rispe', fz: 8, ros: 1 },
+  heidekraut: { eigen: 'heide' },
+  schoellkraut: { h: 0.45, n: 3, b: 'rund', bz: 7, bc: '#6a8a6a', f: 'kreuz', fz: 6 },
+  walderdbeere: { eigen: 'erdbeere' },
+  schachtelhalm: { eigen: 'schachtelhalm' },
+  breitwegerich: { eigen: 'breitwegerich' },
+  spitzwegerich: { eigen: 'spitzwegerich' },
+  hahnenfuss: { h: 0.5, n: 3, b: 'hand', f: 'schale', fz: 6, mitte: '#d8a010', glanz: 1 },
+  herbstzeitlose: { eigen: 'zeitlose' },
+  milchstern: { h: 0.3, n: 3, b: 'gras', f: 'stern', fz: 6.5, mitte: '#d8e0a0' },
+  fingerhut: { h: 0.92, n: 1, b: 'lanzett', bz: 12, f: 'glocken', fz: 14, fk: 7, ros: 1 },
+  wiesenschaumkraut: { h: 0.38, n: 3, b: 'fieder', f: 'kreuz', fz: 6 },
+  kuckuckslichtnelke: { h: 0.55, n: 3, b: 'lanzett', bz: 5, schmal: 1, f: 'nelke', fz: 7 },
+  teufelsabbiss: { h: 0.6, n: 3, b: 'lanzett', bz: 7, f: 'knopf', fz: 6, ros: 1 },
+  kohldistel: { h: 0.75, n: 2, b: 'saege', bz: 10, f: 'distel', fz: 8 },
+  wiesenknoeterich: { h: 0.55, n: 3, b: 'lanzett', bz: 8, f: 'oval', fz: 5, ros: 1 },
+  schilf: { eigen: 'schilf' },
+  rohrkolben: { eigen: 'rohrkolben' },
+  schwertlilie: { eigen: 'schwertlilie' },
+  wasserminze: { h: 0.45, n: 3, b: 'lanzett', bz: 6, f: 'knopf', fz: 6 },
+  froschloeffel: { h: 0.6, n: 2, b: 'rund', bz: 10, f: 'stern', fz: 3.5, nst: 3, viele: 1 },
+  bachbunge: { h: 0.3, n: 3, b: 'rund', bz: 6, f: 'kreuz', fz: 4, viele: 1 },
+  brunnenkresse: { h: 0.25, n: 3, b: 'fieder', f: 'kreuz', fz: 4, viele: 1 },
+  seerose: { eigen: 'seerose' },
+  wasserlinse: { eigen: 'wasserlinse' },
+  laichkraut: { eigen: 'laichkraut' },
+  hornblatt: { eigen: 'hornblatt' },
+  brennnessel: { eigen: 'brennnessel' },
+};
+
+function krautG(c, P, s, r) {
+  const K = KRAUT[c.c] || { h: 0.5, n: 3, b: 'lanzett', bz: 6, f: 'korb', fz: 6 }, { blatt, stiel, fieder, fein, klee, B, f1 } = PG;
+  const bl = (P.bs || []).includes(s) && !c.h, gr = s === 3 ? '#6d7a52' : s === 2 ? '#7a8a44' : (K.bc || '#4f7a32'), fc = K.fc || P.col;
+  const welk = s === 3 ? '#9b8a66' : '#a8945a';
+  let g = '';
+  const blaetter = (x, y, l, n = 2, spreiz = 50) => {
+    let o = '';
+    for (let k = 0; k < n; k++) { const a = (k % 2 ? 1 : -1) * (spreiz - k * 6), yy = y - k * l * 0.5;
+      if (K.b === 'fieder') o += fieder(x, yy, l, a, gr, 3, 2.6);
+      else if (K.b === 'fein') o += fein(x, yy, l, a, gr);
+      else if (K.b === 'klee') o += klee(x + (k % 2 ? 6 : -6), yy - 4, K.bz || 5, gr);
+      else if (K.b === 'hand') o += [-30, 0, 30].map(d => blatt(x, yy, l * 0.6, l * 0.18, a + d, gr)).join('');
+      else if (K.b === 'gras') o += blatt(x, yy, l * 1.4, 1.6, a * 0.5, gr);
+      else o += blatt(x, yy, (K.bz || 6) * 2.2, (K.bz || 6) * (K.schmal ? 0.25 : 0.45), a, gr, K.b === 'lanzett' ? '' : K.b);
+    }
+    return o;
+  };
+  const rosette = (cx, cy, z) => {
+    let o = ''; const n = K.b === 'rund' ? 6 : 7;
+    if (K.b === 'fein') { for (let a = 0; a < 6; a++) o += fein(cx, cy, z * 2.6, a * 60 + r(a) * 15, gr); return o; }
+    if (K.b === 'fieder') { for (let a = 0; a < 5; a++) o += fieder(cx, cy, z * 2.6, a * 72 + r(a) * 15, gr, 3, 2.4); return o; }
+    if (K.b === 'klee') { for (let a = 0; a < 4; a++) o += klee(cx + (a % 2 ? 8 : -8), cy - (a > 1 ? 8 : 0), 5, gr); return o; }
+    if (K.b === 'gras') { for (let a = 0; a < 7; a++) o += blatt(cx, cy, z * 3.4, 1.6, (a - 3) * 12, gr); return o; }
+    if (K.b === 'hand') { for (let a = 0; a < 5; a++) o += [-25, 0, 25].map(d => blatt(cx, cy, z * 1.8, z * 0.4, a * 72 + d, gr)).join(''); return o; }
+    for (let a = 0; a < n; a++) o += blatt(cx, cy, z * 2.2, z * (K.schmal ? 0.3 : 0.55), a * 360 / n + r(a) * 20, gr, K.b === 'pfeil' ? 'pfeil' : K.b === 'saege' ? 'saege' : K.b === 'rund' || K.b === 'herz' ? 'rund' : K.b === 'herz' ? 'herz' : '');
+    return o; };
+  const bluete = (x, y, z) => {
+    const f = K.f;
+    if (f === 'korb') return B.korb(x, y, z, fc, K.mitte || '#f2c418', K.nkorb || 12);
+    if (f === 'schale') return B.schale(x, y, z, fc, K.mitte) + (K.glanz ? `<circle cx="${f1(x - z * 0.3)}" cy="${f1(y - z * 0.3)}" r="${f1(z * 0.22)}" fill="#fff" opacity=".5"/>` : '');
+    if (f === 'stern') return B.stern(x, y, z, fc, K.mitte, K.nst || 6);
+    if (f === 'kreuz') return B.kreuz(x, y, z, fc);
+    if (f === 'knopf') return B.knopf(x, y, z, K.kopfrot && s === 1 ? K.kopfrot : fc);
+    if (f === 'oval') return `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(z * 0.55)}" ry="${f1(z * 1.2)}" fill="${fc}"/>`;
+    if (f === 'kopf') return B.kopf(x, y, z, fc);
+    if (f === 'rispe') return B.rispe(x, y, z, fc);
+    if (f === 'kerze') return B.kerze(x, y - z * 2, z, fc, K.fk || 6) + (K.knospe ? `<circle cx="${f1(x)}" cy="${f1(y - z * 2.3)}" r="${f1(z * 0.3)}" fill="${K.knospe}"/>` : '');
+    if (f === 'glocken') return B.glocken(x, y + z * 0.4, z, fc, K.fk || 5);
+    if (f === 'lippe') return B.lippe(x, y - z * 1.5, z, fc);
+    if (f === 'schmetterling') return B.schmetterling(x, y, z, fc);
+    if (f === 'nelke') return B.nelke(x, y, z, fc);
+    if (f === 'krone') return B.krone(x, y, z, fc);
+    if (f === 'distel') return B.distel(x, y, z, fc);
+    return B.knopf(x, y, z, fc);
+  };
+  const halm = (col, n = 7, hmax = 0.7) => { let o = ''; for (let k = 0; k < n; k++) { const x = 8 + r(k) * 84, h = (0.35 + r(k + 9) * 0.5) * hmax * 100; o += `<path d="M${f1(x)} 97 q${f1(r(k + 3) * 8 - 4)} ${f1(-h * 0.5)} ${f1(r(k + 5) * 12 - 6)} ${f1(-h)}" stroke="${col}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`; } return o; };
+  // Eigene Gestalten
+  if (['seerose', 'wasserlinse', 'laichkraut', 'hornblatt'].includes(c.c)) g += `<rect width="100" height="100" fill="${s === 3 ? '#a8c0cc' : '#4f8fb8'}"/>`;   // Wasserpflanzen schwimmen oder stehen im Wasser
+  switch (K.eigen) {
+    case 'gras': {
+      g += halm(s === 3 ? '#a8a080' : s === 2 ? '#a8a060' : '#5f8a3a', 11, 0.75);
+      if (s === 1 || s === 2) for (let k = 0; k < 4; k++) { const x = 14 + r(k + 20) * 72, y = 22 + r(k + 30) * 22, col = s === 1 ? '#b8b070' : '#c8b07a'; g += `<path d="M${f1(x)} ${f1(y + 18)} v-18" stroke="${col}" stroke-width="1.4"/>` + [0, 1, 2, 3].map(j => `<ellipse cx="${f1(x + (j % 2 ? 3 : -3))}" cy="${f1(y + j * 4)}" rx="1.8" ry="3.4" fill="${col}" transform="rotate(${j % 2 ? 25 : -25} ${f1(x + (j % 2 ? 3 : -3))} ${f1(y + j * 4)})"/>`).join(''); }
+      return g;
+    }
+    case 'loewenzahn': {
+      for (let a = 0; a < 7; a++) g += blatt(50, 86, 26, 7, a * 52 - 156 + r(a) * 10, s === 3 ? '#6d7a52' : '#4f8a32', 'saege');
+      if (s === 0 && !c.h) for (let k = 0; k < 3; k++) { const x = 28 + k * 22, h = 24 + r(k) * 18; g += stiel(x, 86, h, '#6a9a3a') + B.pompon(x, 86 - h, 7, fc); }
+      if (s === 1) for (let k = 0; k < 2; k++) { const x = 34 + k * 30, h = 40 + r(k) * 14; g += stiel(x, 86, h, '#8aa05a', 0, 1.8) + B.puste(x, 86 - h, 10); }
+      return g;
+    }
+    case 'moehre': {
+      if (s === 3 || (s === 0)) { for (let a = 0; a < 5; a++) g += fein(50, 88, 22, a * 50 - 100, gr); return g; }
+      for (let k = 0; k < 3; k++) { const x = 22 + k * 28, h = 50 + r(k) * 20; g += stiel(x, 97, h, '#6a8a4a', r(k + 4) * 8 - 4) + fein(x, 97 - h * 0.3, 16, -40, gr) + fein(x, 97 - h * 0.5, 14, 40, gr);
+        if (s === 1 && !c.h) g += B.dolde(x, 97 - h, 13, fc, '#3a1a2a');
+        else g += `<path d="M${f1(x - 9)} ${f1(97 - h)} Q${f1(x)} ${f1(97 - h + 12)} ${f1(x + 9)} ${f1(97 - h)} Q${f1(x)} ${f1(97 - h - 6)} ${f1(x - 9)} ${f1(97 - h)}Z" fill="#8a7a50"/>`; }   // im Herbst schließt sich die Dolde zum Vogelnest
+      return g;
+    }
+    case 'mohn': {
+      if (s !== 1 && s !== 2) { for (let a = 0; a < 6; a++) g += fein(50, 88, 18, a * 60, gr); return g; }
+      for (let k = 0; k < 3; k++) { const x = 22 + k * 28, h = 46 + r(k) * 20; g += stiel(x, 97, h, '#5f8a3a', r(k + 4) * 10 - 5, 2) + fein(x, 97 - h * 0.25, 14, k % 2 ? 40 : -40, gr);
+        if (s === 1 && !c.h) g += B.kreuz(x, 97 - h, 11, fc, '#1a1a1a');
+        else g += `<ellipse cx="${f1(x)}" cy="${f1(97 - h)}" rx="5" ry="6.5" fill="#7a8a5a"/><path d="M${f1(x - 5)} ${f1(97 - h - 6)} h10" stroke="#5a5a3a" stroke-width="2"/>`; }
+      return g;
+    }
+    case 'baerlauch': {
+      if (s >= 2) return g + `<ellipse cx="50" cy="90" rx="30" ry="4" fill="#6e5a3c" opacity=".4"/>`;   // zieht sich im Sommer in die Zwiebel zurück
+      for (let k = 0; k < 6; k++) g += blatt(20 + k * 12 + r(k) * 6, 97, 34 + r(k + 3) * 12, 8, r(k + 5) * 30 - 15, s === 1 ? '#7a8a44' : '#3f8a3a');
+      if (s === 0 && !c.h) for (let k = 0; k < 3; k++) { const x = 26 + k * 24, h = 48 + r(k) * 10; g += stiel(x, 97, h, '#5f9a4a', 0, 1.8); for (let j = 0; j < 6; j++) { const a = j * Math.PI / 3; g += B.stern(x + Math.cos(a) * 6, 97 - h + Math.sin(a) * 4, 3.4, fc, '#e8e8c0'); } }
+      return g;
+    }
+    case 'heide': {
+      for (let k = 0; k < 9; k++) { const x = 10 + k * 10 + r(k) * 4, h = 30 + r(k + 2) * 24; g += `<path d="M${f1(x)} 97 l${f1(r(k + 4) * 8 - 4)} ${f1(-h)}" stroke="#6a4a30" stroke-width="2"/>`;
+        for (let j = 0; j < 6; j++) g += `<circle cx="${f1(x + r(k + j) * 4 - 2)}" cy="${f1(97 - h * (0.4 + j * 0.1))}" r="2.6" fill="${bl ? fc : s === 3 ? '#7a6a5a' : '#3f5a3a'}"/>`; }
+      return g;
+    }
+    case 'erdbeere': {
+      for (let k = 0; k < 4; k++) g += klee(18 + k * 22, 80 + r(k) * 8, 7, s === 3 ? '#7a6a4a' : '#3f7a32');
+      if (s === 0 && !c.h) for (let k = 0; k < 3; k++) g += B.schale(24 + k * 24, 64 + r(k + 4) * 8, 5, fc, '#e8d050');
+      if (s === 1 && !c.h) for (let k = 0; k < 4; k++) { const x = 20 + r(k + 6) * 60, y = 80 + r(k + 8) * 12; g += `<path d="M${f1(x)} ${f1(y)} q3 6 0 9 q-3 -3 0 -9Z" fill="#d82a2a"/><path d="M${f1(x)} ${f1(y + 9)}" /><ellipse cx="${f1(x)}" cy="${f1(y + 5)}" rx="3.2" ry="4.4" fill="#d8302a"/>`; }
+      return g;
+    }
+    case 'schachtelhalm': {
+      const col = s === 3 ? '#8a8a5a' : '#5a8a4a';
+      for (let k = 0; k < 5; k++) { const x = 14 + k * 18 + r(k) * 6, h = 50 + r(k + 3) * 28; g += `<path d="M${f1(x)} 97 V${f1(97 - h)}" stroke="${col}" stroke-width="2.4"/>`;
+        for (let j = 1; j < 8; j++) { const y = 97 - h * j / 8; g += `<path d="M${f1(x)} ${f1(y)} l-8 6 M${f1(x)} ${f1(y)} l8 6 M${f1(x)} ${f1(y)} l-5 8 M${f1(x)} ${f1(y)} l5 8" stroke="${col}" stroke-width="1"/>`; } }
+      return g;
+    }
+    case 'breitwegerich': {
+      for (let a = 0; a < 6; a++) { const aa = a * 60 + r(a) * 14; g += blatt(50, 74, 24, 10, aa, gr, 'rund') + `<path d="M50 74 l${f1(Math.sin(aa * Math.PI / 180) * 20)} ${f1(-Math.cos(aa * Math.PI / 180) * 20)}" stroke="#8ab06a" stroke-width="1"/>`; }
+      if (s === 1 || s === 2) for (let k = 0; k < 3; k++) { const x = 38 + k * 12; g += stiel(x, 74, 46, '#6a7a3a', 0, 1.8) + `<rect x="${f1(x - 2)}" y="30" width="4" height="22" rx="2" fill="${s === 1 ? '#8a8a5a' : '#6a5a3a'}"/>`; }
+      return g;
+    }
+    case 'spitzwegerich': {
+      for (let a = 0; a < 8; a++) g += blatt(50, 86, 30, 4, a * 45 - 160 + r(a) * 10, gr);
+      if (bl || s === 1) for (let k = 0; k < 4; k++) { const x = 30 + k * 13, h = 50 + r(k) * 12; g += stiel(x, 86, h, '#6a7a3a', r(k + 2) * 6 - 3, 1.6) + `<ellipse cx="${f1(x)}" cy="${f1(86 - h)}" rx="3.4" ry="6" fill="#4a3a2a"/><ellipse cx="${f1(x)}" cy="${f1(86 - h + 2)}" rx="5.5" ry="2" fill="none" stroke="#f0ecd0" stroke-width="1.4"/>`; }
+      return g;
+    }
+    case 'zeitlose': {
+      if (s === 0 || s === 1) for (let k = 0; k < 4; k++) g += blatt(30 + k * 14, 97, 40 + r(k) * 10, 7, (k - 1.5) * 12, s === 1 ? '#8a9a4a' : '#3f7a32');   // im Frühling breite Blätter, wie bei einer Tulpe
+      if (s === 2 && !c.h) for (let k = 0; k < 4; k++) { const x = 20 + k * 20 + r(k) * 6; g += `<path d="M${f1(x)} 97 V74" stroke="#f0e8f0" stroke-width="3"/>` + [-18, 0, 18].map(a => blatt(x, 76, 18, 5, a, fc)).join(''); }   // im Herbst nackte Blüten, ohne Blätter
+      return g;
+    }
+    case 'schilf': {
+      const col = s === 3 ? '#c8b88a' : s === 2 ? '#b0a060' : '#5f8a3a';
+      for (let k = 0; k < 7; k++) { const x = 8 + k * 13 + r(k) * 4, h = 70 + r(k + 3) * 22; g += `<path d="M${f1(x)} 99 q2 ${f1(-h / 2)} ${f1(r(k) * 6)} ${f1(-h)}" stroke="${col}" stroke-width="2.4" fill="none"/>` + blatt(x, 99 - h * 0.45, 26, 2.4, k % 2 ? 50 : -50, col);
+        if (s >= 1) g += `<path d="M${f1(x + r(k) * 6)} ${f1(99 - h)} q8 6 6 18 q-6 -4 -6 -18Z" fill="${s === 1 ? '#8a6a5a' : '#c8b8a0'}"/>`; }
+      return g;
+    }
+    case 'rohrkolben': {
+      const col = s === 3 ? '#b8a878' : '#4f7a3a';
+      for (let k = 0; k < 6; k++) { const x = 12 + k * 15; g += blatt(x, 99, 70 + r(k) * 20, 3.2, r(k + 2) * 16 - 8, col); }
+      if (s >= 1) for (let k = 0; k < 2; k++) { const x = 34 + k * 30; g += `<path d="M${f1(x)} 99 V${f1(20 - k * 4)}" stroke="#6a7a4a" stroke-width="2"/><rect x="${f1(x - 4)}" y="${f1(28 - k * 4)}" width="8" height="22" rx="4" fill="${s === 3 ? '#a89070' : '#5a3a1e'}"/>`; }
+      return g;
+    }
+    case 'schwertlilie': {
+      for (let k = 0; k < 6; k++) g += blatt(24 + k * 10, 99, 60 + r(k) * 18, 4.5, (k - 2.5) * 6, s === 3 ? '#a8a070' : '#4f7a3a');
+      if (bl) for (let k = 0; k < 2; k++) { const x = 38 + k * 26, y = 30 + r(k) * 8; g += `<path d="M${f1(x)} 99 V${f1(y)}" stroke="#4f7a3a" stroke-width="2.4"/>` + blatt(x, y, 14, 5, -140, fc) + blatt(x, y, 14, 5, 140, fc) + blatt(x, y, 13, 3.4, 0, fc) + `<path d="M${f1(x - 3)} ${f1(y + 4)} l3 3 l3 -3" stroke="#8a5a1a" stroke-width="1"/>`; }
+      return g;
+    }
+    case 'seerose': {
+      for (let k = 0; k < 3; k++) { const x = 25 + k * 26 + r(k) * 8, y = 40 + r(k + 3) * 40; g += `<path d="M${f1(x)} ${f1(y)} m-13 0 a13 9 0 1 0 13 -9 L${f1(x)} ${f1(y)}Z" fill="${s === 3 ? '#6a7a5a' : '#3f7a3a'}"/>`; }
+      if (bl) g += PG.kreisBl(56, 56, 10, 11, 3.8, fc, 0) + PG.kreisBl(56, 56, 7, 7, 3, fc, 20) + `<circle cx="56" cy="56" r="3" fill="#e8c030"/>`;
+      return g;
+    }
+    case 'wasserlinse': { for (let k = 0; k < 40; k++) g += `<ellipse cx="${f1(r(k) * 96 + 2)}" cy="${f1(r(k + 40) * 96 + 2)}" rx="3" ry="2.4" fill="${s === 3 ? '#8a9a6a' : '#7fb83a'}"/>`; return g; }
+    case 'laichkraut': { for (let k = 0; k < 6; k++) { const x = 15 + r(k) * 70, y = 20 + r(k + 6) * 60; g += blatt(x, y + 9, 18, 6, r(k + 3) * 360, '#5f7a3a'); } if (bl) g += `<rect x="58" y="24" width="4" height="14" rx="2" fill="#6a5a3a"/>`; return g; }
+    case 'hornblatt': { for (let k = 0; k < 4; k++) { const x = 15 + k * 22; g += `<path d="M${f1(x)} 99 q6 -40 ${f1(r(k) * 10 - 5)} -80" stroke="#3f5f2f" stroke-width="1.6" fill="none"/>`; for (let j = 0; j < 8; j++) { const y = 92 - j * 10; g += `<path d="M${f1(x + 3)} ${f1(y)} l-7 -4 M${f1(x + 3)} ${f1(y)} l7 -4 M${f1(x + 3)} ${f1(y)} l-5 -7 M${f1(x + 3)} ${f1(y)} l5 -7" stroke="#2f4f24" stroke-width="1"/>`; } } return g; }
+    case 'brennnessel': {
+      const col = s === 3 ? '#7a6a4a' : '#2f5a28';
+      const bc = s === 3 ? '#7a6a4a' : '#4a7a3c';
+      for (let k = 0; k < 4; k++) { const x = 14 + k * 24 + r(k) * 6, h = 58 + r(k + 2) * 30; g += stiel(x, 99, h, col, 0, 2.4);   // dichter Bestand, herabgebogene, gesägte Blätter
+        if (s !== 3) for (let j = 0; j < 4; j++) { const y = 99 - h * (0.18 + j * 0.24), l = 15 - j; g += blatt(x, y, l, l * 0.5, 105 + j * 5, bc, 'saege') + blatt(x, y, l, l * 0.5, -105 - j * 5, bc, 'saege');
+          if (s >= 1 && j > 0) g += `<path d="M${f1(x)} ${f1(y)} q6 4 8 12 M${f1(x)} ${f1(y)} q-6 4 -8 12" stroke="#7a9a5a" stroke-width="1.6" fill="none"/>`; } }   // hängende Blütenstände ab Sommer
+      return g;
+    }
+    case 'ranke': {   // Vogelwicke: rankt an Gräsern hoch
+      g += halm('#7a9a4a', 5, 0.6);
+      for (let k = 0; k < 3; k++) { const x = 20 + k * 28; g += `<path d="M${f1(x)} 97 q10 -20 0 -40 t4 -30" stroke="${gr}" stroke-width="1.8" fill="none"/>` + fieder(x + 2, 70, 16, 55, gr, 4, 2) + fieder(x - 2, 52, 14, -55, gr, 4, 2) + `<path d="M${f1(x + 4)} 30 q6 -6 2 -10" stroke="${gr}" stroke-width="1.2" fill="none"/>`;
+        if (bl) g += B.glocken(x + 2, 26, 4.4, fc, 5); else if (s === 2) g += `<path d="M${f1(x + 2)} 34 l10 -4" stroke="#3a3020" stroke-width="3" stroke-linecap="round"/>`; }
+      return g;
+    }
+  }
+  // Allgemeine Gestalt: Rosette außerhalb der Blüte, sonst Stängel mit Blättern und Blüten
+  const hoch = K.h * 100, nS = K.n || 3, flach = K.flach;
+  if (s === 3 || (!bl && K.ros && s !== 1) || (!bl && s === 0)) {
+    if (K.welkt && s >= 1) return g;   // Frühblüher im Wald ziehen ein
+    if (s === 3 && !K.ros && !flach) { for (let k = 0; k < nS + 1; k++) { const x = 18 + k * 64 / nS + r(k) * 6; g += stiel(x, 97, hoch * 0.8, welk, r(k + 3) * 10 - 5, 1.8); } return g; }   // dürre Stängel im Winter
+    for (let n = 0; n < (flach ? 3 : 2); n++) g += rosette(28 + n * (flach ? 22 : 44) + r(n) * 6, 82 + r(n + 4) * 8, flach ? 5 : 7);
+    return g;
+  }
+  const xs = []; for (let k = 0; k < nS; k++) xs.push(16 + (nS > 1 ? k * 68 / (nS - 1) : 34) + r(k) * 8);
+  xs.forEach((x, k) => {
+    const h = hoch * (0.8 + r(k + 7) * 0.3), top = 97 - h;
+    if (!flach) g += stiel(x, 97, h, s === 2 ? '#7a8a4a' : '#4f7a32', r(k + 2) * 10 - 5, 2.2) + blaetter(x, 97 - h * 0.25, Math.max(10, h * 0.25), 2);
+    else g += rosette(x, 88, 5);
+    if (bl) {
+      const z = K.fz || 6;
+      if (K.viele || K.flachDolde) { const m = K.flachDolde ? 1 : 4; if (K.flachDolde) g += B.rispe(x, top, z, fc); else for (let j = 0; j < m; j++) { const ax = x + (j - 1.5) * z * 1.5, ay = top + Math.abs(j - 1.5) * 3; g += `<path d="M${f1(x)} ${f1(top + 10)} L${f1(ax)} ${f1(ay)}" stroke="#4f7a32" stroke-width="1.2"/>` + bluete(ax, ay, z); } }
+      else g += bluete(x, flach ? 80 : top, z);
+    } else if (s === 2) g += `<circle cx="${f1(x)}" cy="${f1(top)}" r="3.4" fill="#7a6a40"/>`;   // Samenstand
+  });
+  return g;
+}
+
+// Gehölze: Krone, Stamm, Blüte und Früchte
+const GEHOELZ = {
+  schlehe: { form: 'busch', laub: '#3f5e34', herbst: '#8a6a3a', blatt: 'oval', dicht: 1, dorn: 1, bl: 'punkte', fr: 'beeren', frz: 4, blueteVorLaub: 1 },
+  weissdorn: { form: 'busch', laub: '#4a7a34', herbst: '#b06a30', dorn: 1, bl: 'dolden', fr: 'beeren', frz: 3.5, blatt: 'lappen' },
+  hasel: { form: 'busch', ruten: 1, bl: 'kaetzchen', blS: 3, fr: 'nuss', blatt: 'rund' },
+  hundsrose: { form: 'bogen', laub: '#5a8a44', herbst: '#b07a3a', blatt: 'fieder', dorn: 1, bl: 'rose', fr: 'hagebutte' },
+  ginster: { form: 'ginster', bl: 'schmetterling' },
+  holunder: { form: 'busch', laub: '#4a7a3a', herbst: '#8a8a3a', bl: 'teller', fr: 'traube', blatt: 'fieder' },
+  brombeere: { form: 'bogen', blatt: 'hand', dorn: 1, bl: 'rose', blz: 5, fr: 'beeren', frz: 3.6, brombeere: 1 },
+  himbeere: { form: 'ruten', bl: 'punkte', fr: 'beeren', frz: 3.6 },
+  stachelbeere: { form: 'busch', blatt: 'hand', klein: 1, dorn: 1, bl: 'punkte', fr: 'beeren', frz: 4.5 },
+  johannisbeere: { form: 'busch', blatt: 'hand', klein: 1, bl: 'trauben', fr: 'trauben', frz: 2.6 },
+  magnolie: { form: 'busch', bl: 'tulpe', blatt: 'gross' },
+  buche: { form: 'rund', stamm: '#9a9a90', glatt: 1, herbst: '#c0702a', winterLaub: '#a06a3a', fr: 'nuss', blatt: 'oval' },
+  eiche: { form: 'breit', stamm: '#5a4a38', borke: 1, herbst: '#9a7a3a', fr: 'eichel', blatt: 'lappen' },
+  bergahorn: { form: 'rund', stamm: '#8a7a68', herbst: '#d8b040', fr: 'flug', blatt: 'hand' },
+  spitzahorn: { form: 'rund', stamm: '#6a5a48', herbst: '#e07a28', bl: 'dolden', fr: 'flug', blatt: 'hand' },
+  linde: { form: 'herz', stamm: '#6a5a48', herbst: '#d8c050', bl: 'punkte', blS: 1, blatt: 'herz' },
+  esche: { form: 'locker', stamm: '#8a8a78', herbst: '#a8b060', fr: 'flug', blatt: 'fieder' },
+  ulme: { form: 'vase', stamm: '#5a4a3a', herbst: '#c8a840' },
+  kirsche: { form: 'oval', stamm: '#7a3a30', ringel: 1, herbst: '#d0502a', bl: 'wolke', fr: 'beeren', frz: 3.4 },
+  wildapfel: { form: 'breit', niedrig: 1, stamm: '#6a5a48', herbst: '#b8a040', bl: 'wolke', fr: 'apfel' },
+  apfelbaum: { form: 'breit', niedrig: 1, stamm: '#6a5a48', herbst: '#b8a040', bl: 'wolke', fr: 'apfel' },
+  eberesche: { form: 'oval', stamm: '#8a8478', herbst: '#d0602a', bl: 'teller', fr: 'traube', blatt: 'fieder' },
+  salweide: { form: 'busch', blatt: 'oval', stamm: '#7a7a6a', bl: 'kaetzchen', blS: 0, palm: 1 },
+  weide: { form: 'haengend', stamm: '#6a6050', herbst: '#c8c070', bl: 'kaetzchen', blS: 0 },
+  pappel: { form: 'saeule', stamm: '#b8b8a0', herbst: '#e0c840' },
+  birke: { form: 'haengend', locker: 1, stamm: '#ece8e0', birke: 1, herbst: '#e8c838', bl: 'kaetzchen', blS: 0 },
+  erle: { form: 'kegelLaub', stamm: '#4a4038', herbst: '#6a7a3a', zapfen: 1, bl: 'kaetzchen', blS: 0 },
+  kiefer: { form: 'schirm', stamm: '#b0643a', ever: 1, zapfen: 1 },
+  fichte: { form: 'kegel', stamm: '#6a4a32', ever: 1, zapfen: 1, haengZapfen: 1 },
+  tanne: { form: 'kegel', stamm: '#8a8478', ever: 1, flach: 1, zapfen: 1 },
+  douglasie: { form: 'kegel', stamm: '#6a4a3a', ever: 1, weich: 1, zapfen: 1, haengZapfen: 1 },
+  eibe: { form: 'busch', blatt: 'nadel', ever: 1, dicht: 1, stammSichtbar: 1, fr: 'beeren', frz: 3.4 },
+  esskastanie: { form: 'breit', stamm: '#6a5a40', drehborke: 1, herbst: '#c8a040', bl: 'kaetzchen', blS: 1, fr: 'igel' },
+  walnuss: { form: 'breit', stamm: '#9a9488', herbst: '#a89a50', fr: 'walnuss', blatt: 'fieder' },
+  robinie: { form: 'locker', stamm: '#6a5a40', borke: 1, herbst: '#d8d070', bl: 'trauben', blS: 1, blatt: 'fieder' },
+  rosskastanie: { form: 'rund', stamm: '#6a5a48', herbst: '#c87a2a', bl: 'kerzen', blS: 0, fr: 'kastanie', blatt: 'hand' },
+  ginkgo: { form: 'locker', stamm: '#8a7a68', herbst: '#f0d020', blatt: 'faecher' },
+  heidelbeere: { form: 'zwerg' },
+  efeu: { form: 'efeu' },
+  waldrebe: { form: 'ranke', bl: 'punkte', blS: 1, wolle: 1 },
+  geissblatt: { form: 'ranke', bl: 'roehren', blS: 1, fr: 'beeren', frz: 3 },
+  wein: { form: 'ranke', fr: 'trauben', frz: 3.2, blatt: 'hand' },
+};
+
+function gehoelzG(c, P, s, r, bg) {
+  const G = GEHOELZ[c.c] || { form: P.form === 'baum' ? 'rund' : 'busch' }, { blatt, B, f1 } = PG;
+  const ever = G.ever || P.nadel || c.c === 'efeu' || c.c === 'mistel';
+  const gruen = (() => { const h = (P.col || '#4a7536').replace('#', ''), R = parseInt(h.slice(0, 2), 16), Gr = parseInt(h.slice(2, 4), 16), Bl = parseInt(h.slice(4, 6), 16); return Gr > R && Gr >= Bl ? P.col : (G.laub || '#4a7536'); })();   // manche Sträucher tragen im Kern die Farbe ihrer Blüte oder Frucht
+  const laub = ever ? P.col : s === 3 ? null : s === 2 ? (G.herbst || '#a07a32') : gruen;
+  const bloomS = G.blS != null ? G.blS : P.spaet ? 2 : P.early ? 0 : 1;
+  const bluht = P.bloom && s === bloomS && !c.cut, fruchtJ = !c.h && !c.cut && ((P.fruit || []).includes(s) || (s === 3 && (c.c === 'hundsrose' || c.c === 'weissdorn' || c.c === 'eberesche')));
+  const fcol = P.fcol || '#7a2a2a';
+  let g = '';
+  const aeste = (x, y, h, sp = 1, col = '#5a4630') => {   // kahle Äste im Winter
+    let o = '', z = 0; const st = (x0, y0, a, l, d) => { if (d > 4 || l < 3.5) return; z++; const x1 = x0 + Math.sin(a) * l, y1 = y0 - Math.cos(a) * l; o += `<path d="M${f1(x0)} ${f1(y0)} L${f1(x1)} ${f1(y1)}" stroke="${col}" stroke-width="${f1(Math.max(0.9, 4.2 - d))}" stroke-linecap="round"/>`;
+      const v = (r(z + 60) - 0.5) * 0.3; st(x1, y1, a * 0.6 + v, l * 0.72, d + 1); st(x1, y1, a + (z % 2 ? 1 : -1) * (0.7 + r(z + 70) * 0.3) * sp, l * 0.7, d + 1); if (d < 2) st(x1, y1, a - (z % 2 ? 1 : -1) * 0.75 * sp, l * 0.62, d + 1); };
+    st(x, y, 0, h * 0.78, 0); return o;
+  };
+  const wolke = (cx, cy, rx, ry, col, n = 7, k0 = 0) => { let o = ''; for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2 + r(k + k0) * 0.6; o += `<circle cx="${f1(cx + Math.cos(a) * rx * 0.55)}" cy="${f1(cy + Math.sin(a) * ry * 0.55)}" r="${f1(Math.min(rx, ry) * (0.45 + r(k + k0 + 3) * 0.2))}" fill="${col}"/>`; } return o + `<ellipse cx="${f1(cx)}" cy="${f1(cy)}" rx="${f1(rx * 0.7)}" ry="${f1(ry * 0.7)}" fill="${col}"/>`; };
+  const hell = col => `<g opacity=".18" fill="#ffffff">`;
+  const stamm = (x, y0, y1, wd, col) => {
+    let o = `<rect x="${f1(x - wd / 2)}" y="${f1(y1)}" width="${f1(wd)}" height="${f1(y0 - y1)}" fill="${col}"/>`;
+    if (G.birke) for (let k = 0; k < 5; k++) o += `<rect x="${f1(x - wd / 2 + r(k) * 3)}" y="${f1(y1 + 6 + k * (y0 - y1 - 10) / 5)}" width="${f1(wd * (0.4 + r(k + 2) * 0.4))}" height="2.4" fill="#2a2a2a"/>`;
+    if (G.ringel) for (let k = 0; k < 4; k++) o += `<rect x="${f1(x - wd / 2)}" y="${f1(y1 + 6 + k * 7)}" width="${f1(wd)}" height="1.6" fill="#c08a70" opacity=".7"/>`;
+    if (G.borke) for (let k = 0; k < 3; k++) o += `<path d="M${f1(x - wd / 2 + 2 + k * wd / 3)} ${f1(y0)} V${f1(y1 + 4)}" stroke="#2e241a" stroke-width="1.2"/>`;
+    if (G.drehborke) for (let k = 0; k < 3; k++) o += `<path d="M${f1(x - wd / 2)} ${f1(y0 - k * 9)} l${f1(wd)} -10" stroke="#3a2e20" stroke-width="1.2"/>`;
+    return o;
+  };
+  const fruechte = (cx, cy, rx, ry) => {
+    if (!fruchtJ) return '';
+    let o = ''; const n = G.fr === 'apfel' || G.fr === 'igel' || G.fr === 'walnuss' || G.fr === 'kastanie' ? 5 : 8;
+    for (let k = 0; k < n; k++) { const x = cx + (r(k + 2) - 0.5) * rx * 1.6, y = cy + (r(k + 7) - 0.4) * ry * 1.3;
+      if (G.fr === 'apfel') o += `<circle cx="${f1(x)}" cy="${f1(y)}" r="5" fill="${fcol}"/><circle cx="${f1(x - 1.5)}" cy="${f1(y - 1.5)}" r="1.5" fill="#fff" opacity=".5"/>`;
+      else if (G.fr === 'hagebutte') o += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="3" ry="4.6" fill="${fcol}"/>`;
+      else if (G.fr === 'nuss') o += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="3.4" ry="3" fill="${fcol}"/><path d="M${f1(x - 4)} ${f1(y - 2)} q4 -4 8 0" stroke="#8aa05a" stroke-width="2" fill="none"/>`;
+      else if (G.fr === 'eichel') o += `<ellipse cx="${f1(x)}" cy="${f1(y + 1)}" rx="2.4" ry="3.6" fill="#a88a3a"/><path d="M${f1(x - 3)} ${f1(y - 1)} h6 v-2 h-6z" fill="#6a5030"/>`;
+      else if (G.fr === 'igel') o += `<circle cx="${f1(x)}" cy="${f1(y)}" r="5" fill="#9ab040"/>` + [0, 1, 2, 3, 4, 5, 6, 7].map(j => `<path d="M${f1(x)} ${f1(y)} l${f1(Math.cos(j * 0.8) * 7)} ${f1(Math.sin(j * 0.8) * 7)}" stroke="#8aa030" stroke-width="1"/>`).join('');
+      else if (G.fr === 'walnuss' || G.fr === 'kastanie') o += `<circle cx="${f1(x)}" cy="${f1(y)}" r="4.6" fill="${G.fr === 'walnuss' ? '#6a8a3a' : '#8aa040'}"/>` + (G.fr === 'kastanie' ? `<circle cx="${f1(x)}" cy="${f1(y)}" r="2.6" fill="#6a3a1a"/>` : '');
+      else if (G.fr === 'flug') o += `<path d="M${f1(x)} ${f1(y)} q-6 2 -9 -3 M${f1(x)} ${f1(y)} q6 2 9 -3" stroke="#a89050" stroke-width="2.4" fill="none"/>`;
+      else if (G.fr === 'traube' || G.fr === 'trauben') o += [0, 1, 2, 3, 4].map(j => `<circle cx="${f1(x + (j % 2 ? 2.4 : -2.4))}" cy="${f1(y + j * 2.6)}" r="${f1(G.frz || 2.6)}" fill="${fcol}"/>`).join('');
+      else if (G.brombeere) o += [0, 1, 2, 3].map(j => `<circle cx="${f1(x + (j % 2) * 2.4)}" cy="${f1(y + (j > 1 ? 2.4 : 0))}" r="2" fill="${s === 1 && k % 3 === 0 ? '#c03030' : fcol}"/>`).join('');
+      else o += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(G.frz || 4)}" fill="${fcol}" stroke="rgba(0,0,0,.25)" stroke-width="1"/>`;
+    }
+    return o;
+  };
+  const blueten = (cx, cy, rx, ry) => {
+    if (!bluht) return '';
+    let o = ''; const col = P.bloom;
+    if (G.bl === 'kaetzchen') { for (let k = 0; k < 9; k++) { const x = cx + (r(k) - 0.5) * rx * 1.6, y = cy + (r(k + 4) - 0.5) * ry * 1.2; o += G.palm ? `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="3" ry="4.4" fill="#e8e4d0"/><ellipse cx="${f1(x)}" cy="${f1(y)}" rx="3.4" ry="4.8" fill="none" stroke="${col}" stroke-width="1.4" stroke-dasharray="1.5 1.5"/>` : `<path d="M${f1(x)} ${f1(y)} q2 6 0 12" stroke="${col}" stroke-width="3" fill="none" stroke-linecap="round"/>`; } return o; }
+    if (G.bl === 'wolke') { for (let k = 0; k < 14; k++) o += `<circle cx="${f1(cx + (r(k) - 0.5) * rx * 1.7)}" cy="${f1(cy + (r(k + 5) - 0.5) * ry * 1.5)}" r="${f1(4 + r(k + 9) * 3)}" fill="${col}"/>`; return o; }
+    if (G.bl === 'teller' || G.bl === 'dolden') { for (let k = 0; k < 6; k++) { const x = cx + (r(k) - 0.5) * rx * 1.5, y = cy + (r(k + 4) - 0.5) * ry * 1.3; o += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${G.bl === 'teller' ? 8 : 5}" ry="${G.bl === 'teller' ? 4 : 3.4}" fill="${col}"/>` + [0, 1, 2, 3].map(j => `<circle cx="${f1(x - 5 + j * 3.4)}" cy="${f1(y - 1 + (j % 2))}" r="1.4" fill="#fff" opacity=".6"/>`).join(''); } return o; }
+    if (G.bl === 'rose') { for (let k = 0; k < 5; k++) o += B.schale(cx + (r(k) - 0.5) * rx * 1.5, cy + (r(k + 4) - 0.5) * ry * 1.2, G.blz || 6, col, '#e8c030'); return o; }
+    if (G.bl === 'schmetterling') { for (let k = 0; k < 14; k++) o += `<ellipse cx="${f1(cx + (r(k) - 0.5) * rx * 1.6)}" cy="${f1(cy + (r(k + 5) - 0.5) * ry * 1.5)}" rx="2.6" ry="3.6" fill="${col}"/>`; return o; }
+    if (G.bl === 'trauben') { for (let k = 0; k < 6; k++) { const x = cx + (r(k) - 0.5) * rx * 1.5, y = cy + (r(k + 4) - 0.5) * ry * 1.2; o += [0, 1, 2, 3, 4].map(j => `<circle cx="${f1(x + (j % 2 ? 1.6 : -1.6))}" cy="${f1(y + j * 2.8)}" r="2" fill="${col}"/>`).join(''); } return o; }
+    if (G.bl === 'kerzen') { for (let k = 0; k < 6; k++) { const x = cx + (r(k) - 0.5) * rx * 1.5, y = cy + (r(k + 4) - 0.5) * ry * 1.2; o += `<path d="M${f1(x - 4)} ${f1(y + 6)} L${f1(x)} ${f1(y - 9)} L${f1(x + 4)} ${f1(y + 6)}Z" fill="${col}"/><circle cx="${f1(x)}" cy="${f1(y)}" r="1.4" fill="#e07a5a"/>`; } return o; }
+    if (G.bl === 'tulpe') { for (let k = 0; k < 6; k++) { const x = cx + (r(k) - 0.5) * rx * 1.5, y = cy + (r(k + 4) - 0.5) * ry * 1.2; o += `<path d="M${f1(x - 4)} ${f1(y)} q0 -9 4 -10 q4 1 4 10 q-4 3 -8 0Z" fill="${col}"/><path d="M${f1(x)} ${f1(y - 10)} v8" stroke="#c080a0" stroke-width="1"/>`; } return o; }
+    if (G.bl === 'roehren') { for (let k = 0; k < 6; k++) { const x = cx + (r(k) - 0.5) * rx * 1.5, y = cy + (r(k + 4) - 0.5) * ry * 1.2; o += [0, 72, 144, 216, 288].map(a => `<path d="M${f1(x)} ${f1(y)} l${f1(Math.cos(a * Math.PI / 180) * 7)} ${f1(Math.sin(a * Math.PI / 180) * 7)}" stroke="${col}" stroke-width="2.2" stroke-linecap="round"/>`).join(''); } return o; }
+    for (let k = 0; k < (P.early ? 12 : 9); k++) o += `<circle cx="${f1(cx + (r(k) - 0.5) * rx * 1.7)}" cy="${f1(cy + (r(k + 5) - 0.5) * ry * 1.5)}" r="${P.early ? 3.4 : 3.8}" fill="${col}"/>`;   // kleine Blüten
+    return o;
+  };
+  const blattHint = (cx, cy, rx, ry, art, n = 7) => {   // ein paar hellere Blätter in der Krone zeigen die Blattform
+    if (!art || !laub) return ''; let o = '';
+    for (let k = 0; k < n; k++) { const x = cx + (r(k + 40) - 0.5) * rx * 1.4, y = cy + (r(k + 45) - 0.4) * ry * 1.1, a = r(k) * 70 - 35;
+      if (art === 'hand') o += [-45, 0, 45].map(d => blatt(x, y, 8, 3, a + d, '#fff')).join('');
+      else if (art === 'fieder') o += PG.fieder(x, y + 6, 13, a, '#ffffff', 3, 2);
+      else if (art === 'faecher') o += `<path d="M${f1(x)} ${f1(y)} l-6 -8 a8 8 0 0 1 12 0Z" fill="#fff"/>`;
+      else if (art === 'nadel') o += `<path d="M${f1(x - 5)} ${f1(y)} l10 -3 M${f1(x - 4)} ${f1(y + 4)} l9 -3" stroke="#fff" stroke-width="1.4"/>`;
+      else o += blatt(x, y, art === 'gross' ? 14 : 9, art === 'lappen' ? 5 : art === 'gross' ? 6 : 4, a, '#fff', art === 'herz' ? 'herz' : art === 'lappen' ? 'saege' : art === 'oval' ? '' : 'rund'); }
+    return `<g opacity=".25">${o}</g>`;
+  };
+  const dornen = (cx, cy, rx, ry) => { if (!G.dorn) return ''; let o = ''; for (let k = 0; k < 8; k++) { const x = cx + (r(k + 30) - 0.5) * rx * 1.8, y = cy + (r(k + 33) - 0.5) * ry * 1.6; o += `<path d="M${f1(x)} ${f1(y)} l3 -4" stroke="#3a2a1a" stroke-width="1.4"/>`; } return o; };
+  if (c.c === 'mistel') return `<path d="M10 90 L50 50 L90 10 M50 50 L20 30" stroke="#6b5a44" stroke-width="7"/>` + wolke(58, 44, 22, 18, P.col, 6) + (fruchtJ ? [0, 1, 2, 3, 4, 5].map(k => `<circle cx="${f1(46 + r(k) * 24)}" cy="${f1(34 + r(k + 3) * 20)}" r="3" fill="${fcol}" stroke="#a8a890" stroke-width=".8"/>`).join('') : '');
+  // Formen
+  if (c.cut) { g += `<path d="M30 92 l6 -30 M50 92 v-36 M70 92 l-6 -30" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round"/>` + (laub ? wolke(50, 66, 22, 16, laub, 6) : ''); return g; }   // auf den Stock gesetzt
+  const F = G.form;
+  if (F === 'kegel') {
+    g += stamm(50, 98, 74, 8, G.stamm || '#6a4a32');
+    const col = P.col, n = 4;
+    for (let k = 0; k < n; k++) { const y = 12 + k * 17, w2 = 12 + k * 9; g += G.weich ? `<path d="M50 ${y - 6} Q${50 + w2 * 0.6} ${y + 10} ${50 + w2} ${y + 22} Q50 ${y + 18} ${50 - w2} ${y + 22} Q${50 - w2 * 0.6} ${y + 10} 50 ${y - 6}Z" fill="${col}"/>` : `<path d="M50 ${y - 6} L${50 + w2} ${y + 22} L${50 - w2} ${y + 22}Z" fill="${col}"/>`; }
+    if (G.flach) g += `<rect x="44" y="4" width="12" height="6" rx="2" fill="${col}"/>`;
+    if (s === 3) g += [0, 1, 2, 3].map(k => `<path d="M${50 - 10 - k * 9} ${32 + k * 17} L50 ${12 + k * 17} L${50 + 10 + k * 9} ${32 + k * 17}" stroke="#f4f6f8" stroke-width="3" fill="none" opacity=".8"/>`).join('');
+    if (G.zapfen) for (let k = 0; k < 4; k++) { const x = 36 + r(k) * 28, y = 30 + r(k + 3) * 40; g += G.haengZapfen ? `<ellipse cx="${f1(x)}" cy="${f1(y + 4)}" rx="2.4" ry="5.4" fill="#7a5030"/>` : `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="2.4" ry="5" fill="#6a6a4a"/>`; }
+    if (bluht && c.c === 'fichte') for (let k = 0; k < 4; k++) g += `<ellipse cx="${f1(38 + r(k + 9) * 24)}" cy="${f1(20 + r(k + 11) * 30)}" rx="2.4" ry="4" fill="${P.bloom}"/>`;
+    return g;
+  }
+  if (F === 'schirm') {   // Kiefer: oben orangeroter Stamm, flache Schirmkrone aus Büscheln
+    g += stamm(50, 98, 36, 7, '#6a4a32') + `<rect x="46.5" y="30" width="7" height="34" fill="${G.stamm}"/><path d="M50 50 L30 38 M50 44 L70 34" stroke="${G.stamm}" stroke-width="4"/>`;
+    g += wolke(30, 30, 18, 10, P.col, 5, 1) + wolke(66, 26, 20, 11, P.col, 5, 9) + wolke(48, 18, 16, 9, P.col, 5, 17);
+    if (s === 3) g += `<path d="M14 24 q16 -10 32 -4 M48 14 q16 -8 34 2" stroke="#f4f6f8" stroke-width="3" fill="none" opacity=".8"/>`;
+    for (let k = 0; k < 3; k++) g += `<ellipse cx="${f1(30 + k * 18)}" cy="${f1(34 + r(k) * 6)}" rx="2.4" ry="4" fill="#8a7a5a"/>`;
+    return g;
+  }
+  if (F === 'saeule') {
+    g += stamm(50, 98, 70, 7, G.stamm);
+    if (laub) g += `<ellipse cx="50" cy="40" rx="17" ry="36" fill="${laub}"/>` + `<ellipse cx="44" cy="30" rx="7" ry="20" fill="#fff" opacity=".12"/>`;
+    else g += `<path d="M50 96 V8 M50 70 L40 30 M50 70 L60 30 M50 50 L42 14 M50 50 L58 14" stroke="#6a6050" stroke-width="2"/>`;
+    return g + blueten(50, 40, 14, 30);
+  }
+  if (F === 'haengend') {   // Birke und Weide: dünne, herabhängende Zweige
+    g += stamm(50, 98, 30, 6, G.stamm);
+    const col = laub || '#7a6a58';
+    for (let k = 0; k < 11; k++) { const x0 = 50 + (k - 5) * 3, a = (k - 5) * 7; g += `<path d="M50 ${30 + Math.abs(k - 5)} q${f1(a)} -22 ${f1(a * 1.7)} -10 q${f1(a * 0.3)} 20 ${f1(a * 0.2)} ${f1(38 + r(k) * 18)}" stroke="${s === 3 ? '#6a5a48' : col}" stroke-width="${laub ? (G.locker ? 3.4 : 4.6) : 1.4}" fill="none" stroke-linecap="round" opacity="${laub ? 0.95 : 1}"/>`; }
+    if (laub && !G.locker) g += wolke(50, 30, 30, 18, laub, 6, 5);
+    if (laub && G.locker) for (let k = 0; k < 24; k++) g += `<circle cx="${f1(18 + r(k) * 64)}" cy="${f1(10 + r(k + 30) * 56)}" r="2.6" fill="${laub}"/>`;
+    return g + blueten(50, 34, 26, 20);
+  }
+  if (F === 'busch' || F === 'ruten' || F === 'bogen' || F === 'ginster') {
+    const kl = G.klein ? 0.75 : 1, cx = 50, cy = 56, rx = 38 * kl, ry = 32 * kl;
+    if (F === 'ruten') { for (let k = 0; k < 8; k++) { const x = 18 + k * 9; g += `<path d="M${x} 98 q${f1(r(k) * 6 - 3)} -40 ${f1(r(k + 2) * 10 - 5)} -76" stroke="${s === 3 ? '#8a5a4a' : '#6a7a4a'}" stroke-width="2.6" fill="none"/>`; if (laub) for (let j = 0; j < 4; j++) g += blatt(x + r(k + j) * 4 - 2, 84 - j * 17, 12, 5, j % 2 ? 50 : -50, laub, 'saege'); } return g + blueten(50, 40, 30, 26) + fruechte(50, 46, 30, 28); }
+    if (F === 'bogen') {   // Hundsrose, Brombeere: Triebe wachsen aus dem Grund, bogen sich hoch und hängen nach außen über
+      const tc = c.c === 'brombeere' ? '#6a2e40' : s === 3 ? '#7a4a3a' : '#5a6a3a', pts = [];
+      if (laub) g += wolke(50, 44, 30, 17, laub, 7, 11);   // das Laub der inneren Triebe bildet einen Hügel, die äußeren hängen darüber hinaus
+      for (let k = 0; k < 8; k++) { const sd = k % 2 ? 1 : -1, x0 = 50 + sd * (2 + k * 1.5), c1x = 50 + sd * (10 + r(k) * 16), c1y = 10 + r(k + 1) * 24 + (k > 5 ? 18 : 0), ex = 50 + sd * (30 + r(k + 2) * 18), ey = 50 + r(k + 3) * 30;
+        g += `<path d="M${f1(x0)} 98 Q${f1(c1x)} ${f1(c1y)} ${f1(ex)} ${f1(ey)}" stroke="${tc}" stroke-width="${k < 3 ? 3.4 : 2.6}" fill="none" stroke-linecap="round"/>`;
+        for (const t of [0.4, 0.6, 0.78, 0.95]) { const u = 1 - t, px = u * u * x0 + 2 * u * t * c1x + t * t * ex, py = u * u * 98 + 2 * u * t * c1y + t * t * ey; pts.push([px, py]); if (G.dorn && t < 0.9) g += `<path d="M${f1(px)} ${f1(py)} l${sd * 3} -3" stroke="${tc}" stroke-width="1.3"/>`; } }
+      if (laub) { pts.forEach(([px, py], k) => { if (k % 4 !== 0) g += wolke(px, py - 2, 11, 8, laub, 3, k * 3); }); g += blattHint(50, 46, 34, 22, G.blatt, 7); }
+      if (bluht) pts.forEach(([px, py], k) => { if (k % 3 === 1) g += B.schale(px, py - 4, G.blz || 6, P.bloom, '#e8c030'); });
+      if (fruchtJ) pts.forEach(([px, py], k) => { if (k % 2 === 1) g += c.c === 'hundsrose' ? `<ellipse cx="${f1(px)}" cy="${f1(py)}" rx="3" ry="4.6" fill="${fcol}"/>` : [0, 1, 2, 3].map(j => `<circle cx="${f1(px + (j % 2) * 2.4)}" cy="${f1(py + (j > 1 ? 2.4 : 0))}" r="2" fill="${s === 1 && k % 3 === 0 ? '#c03030' : fcol}"/>`).join(''); });
+      return g;
+    }
+    else if (F === 'ginster') { for (let k = 0; k < 12; k++) g += `<path d="M50 98 L${f1(14 + k * 6.5)} ${f1(20 + r(k) * 20)}" stroke="${P.col}" stroke-width="2.4"/>`; }
+    else if (laub) { if (G.ruten) for (let k = 0; k < 6; k++) g += `<path d="M${30 + k * 8} 98 L${24 + k * 10} 40" stroke="#7a6a50" stroke-width="2.4"/>`; g += wolke(cx, cy, rx, ry, laub, G.dicht ? 9 : 7, 1) + blattHint(cx, cy, rx, ry, G.blatt); }
+    if (!laub && F !== 'ginster') g += aeste(cx, 98, 30 * kl, 1.3, G.ruten ? '#7a6a50' : '#4a3a2a') + aeste(cx - 14, 98, 24 * kl, 1.1) + aeste(cx + 14, 98, 24 * kl, 1.1);
+    if (G.blueteVorLaub && s === 0 && !c.cut) { g = aeste(cx, 98, 30, 1.3, '#2e2a2a') + aeste(cx - 14, 98, 24, 1.1, '#2e2a2a') + aeste(cx + 14, 98, 24, 1.1, '#2e2a2a'); for (let k = 0; k < 26; k++) g += `<circle cx="${f1(cx + (r(k) - 0.5) * rx * 1.8)}" cy="${f1(cy - 10 + (r(k + 5) - 0.5) * ry * 1.5)}" r="3.4" fill="${P.bloom}"/>`; return g; }   // Schlehe: weiß, bevor die Blätter kommen
+    if (G.bl === 'kaetzchen' && s === bloomS && !laub) g += blueten(cx, cy - 6, rx * 0.9, ry * 0.8);
+    return g + dornen(cx, cy, rx, ry) + (G.bl === 'kaetzchen' && !laub ? '' : blueten(cx, cy - 4, rx * 0.85, ry * 0.8)) + fruechte(cx, cy - 2, rx * 0.8, ry * 0.75);
+  }
+  if (F === 'zwerg') { for (let n = 0; n < 7; n++) { const x = 12 + r(n) * 76, y = 60 + r(n + 4) * 30; g += `<path d="M${f1(x)} 98 V${f1(y)}" stroke="#4f6a3a" stroke-width="1.6"/>` + `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(9 + r(n + 8) * 5)}" fill="${s === 3 ? '#6b5a44' : s === 2 ? '#a0402a' : P.col}"/>`; } return g + fruechte(50, 70, 34, 18); }
+  if (F === 'efeu') { g += `<path d="M14 98 q20 -40 10 -90 M60 98 q-10 -50 20 -92" stroke="#4a3a2a" stroke-width="3" fill="none"/>`; for (let k = 0; k < 14; k++) { const x = 12 + r(k) * 76, y = 12 + r(k + 3) * 80; g += `<path d="M${f1(x)} ${f1(y)} l-6 -2 l2 -6 l4 -2 l4 2 l2 6Z" fill="${P.col}" transform="rotate(${f1(r(k + 6) * 60 - 30)} ${f1(x)} ${f1(y)})"/>`; } return g + blueten(50, 40, 30, 30) + fruechte(50, 36, 30, 26); }
+  if (F === 'ranke') {
+    for (let n = 0; n < 4; n++) g += `<path d="M${10 + n * 25} 100 q${f1(r(n) * 30 - 15)} -30 ${f1(r(n + 3) * 20 - 10)} -60 t${f1(r(n + 6) * 20 - 10)} -40" stroke="${laub || '#6b5a44'}" stroke-width="3" fill="none"/>`;
+    if (laub) for (let k = 0; k < 10; k++) g += blatt(12 + r(k) * 76, 20 + r(k + 5) * 74, 12, 6, r(k + 7) * 120 - 60, laub, G.blatt === 'hand' ? 'herz' : 'rund');
+    if (G.wolle && s >= 2) for (let k = 0; k < 9; k++) g += `<circle cx="${f1(14 + r(k + 20) * 72)}" cy="${f1(14 + r(k + 25) * 60)}" r="5" fill="#f0ece4" opacity=".85"/>`;   // Waldrebe: silbrige Samenwolle bis in den Winter
+    return g + blueten(50, 50, 32, 30) + fruechte(50, 50, 32, 28);
+  }
+  // Laubbäume: rund, breit, oval, herz, locker, vase, kegelLaub
+  const niedrig = G.niedrig, sy = niedrig ? 62 : 56, wd = G.form === 'breit' ? 12 : 10;
+  g += stamm(50, 98, sy, wd, G.stamm || '#5a3e26');
+  const kr = { rund: [50, 34, 34, 28], breit: [50, niedrig ? 40 : 32, 44, 26], oval: [50, 32, 28, 30], herz: [50, 32, 34, 30], locker: [50, 30, 36, 26], vase: [50, 30, 40, 24], kegelLaub: [50, 30, 26, 32] }[F] || [50, 34, 34, 28];
+  const [cx, cy, rx, ry] = kr;
+  if (!laub && !(c.c === 'buche' && s === 3 && G.winterLaub && r(50) < 0.5)) {
+    g += aeste(50, sy + 4, (niedrig ? 20 : 26), F === 'vase' ? 1.5 : F === 'breit' ? 1.7 : 1.2, '#4a3a2a');
+    if (G.zapfen) for (let k = 0; k < 5; k++) g += `<ellipse cx="${f1(cx + (r(k) - 0.5) * rx)}" cy="${f1(cy + (r(k + 3) - 0.5) * ry)}" rx="2" ry="3" fill="#2a2018"/>`;
+    return g + blueten(cx, cy, rx * 0.8, ry * 0.8) + (fruchtJ ? fruechte(cx, cy, rx * 0.7, ry * 0.6) : '');
+  }
+  const col = laub || G.winterLaub;
+  if (F === 'locker') { for (let k = 0; k < 7; k++) g += wolke(cx + (r(k) - 0.5) * rx * 1.3, cy + (r(k + 9) - 0.5) * ry * 1.1, 15, 12, col, 4, k * 5); if (G.blatt === 'fieder' || G.blatt === 'faecher') g += `<g opacity=".3">${[0, 1, 2, 3, 4].map(k => G.blatt === 'faecher' ? `<path d="M${f1(cx + (r(k + 40) - 0.5) * rx * 1.3)} ${f1(cy + (r(k + 45) - 0.5) * ry)} l-6 -8 a8 8 0 0 1 12 0Z" fill="#fff"/>` : PG.fieder(cx + (r(k + 40) - 0.5) * rx * 1.3, cy + 8 + (r(k + 45) - 0.5) * ry, 14, r(k) * 60 - 30, '#ffffff', 3, 2)).join('')}</g>`; }
+  else if (F === 'herz') g += `<path d="M50 ${cy + ry} C${50 - rx * 1.3} ${cy + ry * 0.2} ${50 - rx} ${cy - ry * 1.2} 50 ${cy - ry * 0.5} C${50 + rx} ${cy - ry * 1.2} ${50 + rx * 1.3} ${cy + ry * 0.2} 50 ${cy + ry}Z" fill="${col}"/>`;
+  else if (F === 'vase') g += `<path d="M50 ${sy} L28 ${cy} M50 ${sy} L72 ${cy}" stroke="${G.stamm}" stroke-width="5"/>` + wolke(cx, cy - 4, rx, ry * 0.8, col, 8, 2);
+  else if (F === 'kegelLaub') g += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${col}"/>` + wolke(cx, cy + 6, rx * 0.9, ry * 0.8, col, 5, 4);
+  else if (F === 'breit' && c.c === 'eiche') { for (let k = 0; k < 6; k++) g += wolke(cx + (k - 2.5) * 13, cy + (k % 2 ? -8 : 6) + r(k) * 6, 14, 12, col, 4, k * 3); }   // Eiche: knorrige, wolkige Krone
+  else g += wolke(cx, cy, rx, ry, col, 8, 1);
+  if (G.glatt) g += `<ellipse cx="${cx - rx * 0.35}" cy="${cy - ry * 0.35}" rx="${rx * 0.35}" ry="${ry * 0.25}" fill="#fff" opacity=".1"/>`;
+  if (['hand', 'lappen', 'herz', 'oval'].includes(G.blatt)) g += blattHint(cx, cy, rx, ry, G.blatt, 6);
+  if (s === 3) g += `<path d="M${cx - rx * 0.8} ${cy - ry * 0.5} q${rx * 0.8} ${-ry * 0.5} ${rx * 1.6} 0" stroke="#f4f6f8" stroke-width="3" fill="none" opacity=".7"/>`;
+  return g + blueten(cx, cy, rx * 0.8, ry * 0.75) + fruechte(cx, cy + 4, rx * 0.75, ry * 0.65);
+}
+
 function cellG(c, encs, k) {
   const P = S.PLANTS[c.c], s = w.season, r = (n) => { const x = Math.sin((k + 1) * 12.9898 + n * 78.233 + zi * 3.1) * 43758.5453; return x - Math.floor(x); };
   let bg = { boden: '#8a6b4a', laub: '#6e5a3c', nadeln: '#7a5a42', stamm: '#6e5a3c', wasser: '#4f8fb8', gumpe: '#2f5f80', acker: '#c9a85e', gebuesch: '#6f8a48', haus: '#d8cbb4', hofplatz: '#a8957a', beet: '#7d5d3c' }[c.c] || (c.c.startsWith('k_') ? '#7d5d3c' : c.u ? '#5d7446' : '#7aa04e');   // unter Kronen ist es dunkler
@@ -710,27 +1197,8 @@ function cellG(c, encs, k) {
   if (c.c === 'gumpe') g += `<ellipse cx="40" cy="40" rx="26" ry="18" fill="#1f4560"/><path d="M22 40 q9 -5 18 0 t18 0" stroke="#9cc8d8" stroke-width="3" fill="none"/>`;   // tiefes, ruhiges Wasser
   if (c.c === 'haus') g += `<path d="M12 52 L50 18 L88 52 Z" fill="#b0483a"/><rect x="20" y="52" width="60" height="40" fill="#efe6d4"/><rect x="44" y="68" width="13" height="24" fill="#6a4a30"/>`; // Haus und Hofgebäude
   if (c.c.startsWith('k_')) g += beetG(c.c.slice(2), s, r);
-  if (P && P.kind === 'herb') {
-    const hochK = { maedesuess: 1, brennnessel: 1, rainfarn: 1, blutweiderich: 1, schilf: 1, rohrkolben: 1 }, ros = c.c !== 'gras' && !hochK[c.c] && !P.forest && (s === 3 || (s !== 1 && !(P.bs || []).includes(s)));
-    if (ros) for (let n = 0; n < 3; n++) { const cx = 20 + n * 30 + r(n) * 8, cy = 72 + r(n + 4) * 16, lc = s === 3 ? '#5d7448' : '#4f7a32';  // Rosette: flach am Boden, überdauert so den Winter
-      for (let a = 0; a < 5; a++) g += `<ellipse cx="${cx}" cy="${cy - 7}" rx="3.5" ry="8" fill="${lc}" transform="rotate(${a * 72 + r(n + a) * 20} ${cx} ${cy})"/>`; }
-    else for (let n = 0; n < 6; n++) g += `<path d="M${15 + r(n) * 70} 95 l${r(n + 9) * 10 - 5} -${30 + r(n + 3) * 35}" stroke="${s === 3 ? (c.c === 'gras' ? '#7a9058' : '#9b8a66') : c.c === 'brennnessel' ? '#2f5a28' : '#4f7a32'}" stroke-width="4" stroke-linecap="round"/>`;
-    if (P.flower > 0.2 && (P.bs || []).includes(s) && !c.h) for (let n = 0; n < 5; n++) g += `<circle cx="${15 + r(n + 20) * 70}" cy="${15 + r(n + 30) * 45}" r="${7 + r(n) * 3}" fill="${P.col}" stroke="rgba(0,0,0,.25)"/>`;
-  }
-  if (P && P.kind === 'shrub') {
-    const ever = P.nadel || c.c === 'efeu' || c.c === 'mistel' || c.c === 'heidelbeere' && s !== 3;
-    const leaf = ever ? P.col : s === 3 ? '#6b5a44' : s === 2 ? '#a07a32' : '#3f6b34';
-    if (P.form === 'baum' && P.nadel) g += `<rect x="45" y="70" width="10" height="28" fill="#5a3e26"/><path d="M50 4 L86 76 L14 76 Z" fill="${leaf}"/><path d="M50 4 L72 48 L28 48 Z" fill="#ffffff" opacity=".08"/>`;
-    else if (P.form === 'baum') g += `<rect x="44" y="58" width="12" height="40" fill="${{ birke: '#ece8e0', kiefer: '#b0643a', pappel: '#c8c8b0', buche: '#8a8a80' }[c.c] || '#5a3e26'}"/>` + (s === 3 && !ever ? `<path d="M50 60 L28 22 M50 60 L72 20 M50 50 L50 10 M38 40 L24 36 M62 38 L78 34" stroke="#5a3e26" stroke-width="4" stroke-linecap="round"/>` : `<circle cx="50" cy="42" r="40" fill="${leaf}"/><circle cx="38" cy="32" r="20" fill="${P.col}" opacity=".55"/>`);
-    else if (P.form === 'ranke') { g += `<circle cx="50" cy="55" r="34" fill="#4c6e34" opacity=".5"/>`; for (let n = 0; n < 4; n++) g += `<path d="M${10 + n * 25} 100 q${r(n) * 30 - 15} -30 ${r(n + 3) * 20 - 10} -60 t${r(n + 6) * 20 - 10} -40" stroke="${leaf}" stroke-width="7" fill="none" stroke-linecap="round"/>`; }
-    else if (P.form === 'zwerg') for (let n = 0; n < 7; n++) g += `<circle cx="${12 + r(n) * 76}" cy="${55 + r(n + 4) * 35}" r="${10 + r(n + 8) * 6}" fill="${leaf}"/>`;
-    else if (P.form === 'mistel') g += `<path d="M10 90 L50 50 L90 10 M50 50 L20 30" stroke="#6b5a44" stroke-width="7"/><circle cx="58" cy="44" r="22" fill="${P.col}"/>`;
-    else g += `<circle cx="50" cy="52" r="40" fill="${leaf}"/><circle cx="38" cy="40" r="22" fill="${P.col}" opacity=".55"/>`;
-    const bloomS = P.spaet ? 2 : P.early ? 0 : 1;
-    if (s === bloomS && P.bloom) for (let n = 0; n < (P.early ? 9 : 7); n++) g += `<circle cx="${18 + r(n) * 64}" cy="${14 + r(n + 5) * 56}" r="${P.early ? 5 : 6}" fill="${P.bloom}"/>`;
-    if (c.cut) g += `<circle cx="50" cy="52" r="40" fill="${bg}"/><circle cx="50" cy="56" r="24" fill="${leaf}"/><path d="M30 30 l12 14 M70 28 l-10 16 M50 20 v18" stroke="#6b4f2e" stroke-width="4" stroke-linecap="round"/>`;
-    if (!c.h && !c.cut && (P.fruit.includes(s) || (s === 3 && (c.c === 'hundsrose' || c.c === 'weissdorn')))) for (let n = 0; n < 8; n++) g += `<circle cx="${20 + r(n + 2) * 60}" cy="${20 + r(n + 7) * 60}" r="5.5" fill="${P.fcol || FRUITC[c.c] || '#7a2a2a'}" stroke="rgba(255,255,255,.5)"/>`;
-  }
+  if (P && P.kind === 'herb') g += krautG(c, P, s, r);
+  if (P && P.kind === 'shrub') g += gehoelzG(c, P, s, r, bg);
   if (c.sown && s !== 3) for (let n = 0; n < 4; n++) { const x = 22 + n * 18, y = 70 + r(n) * 14; g += `<path d="M${x} ${y} q-6 -10 -10 -12 M${x} ${y} q6 -10 10 -12" stroke="#a5d66a" stroke-width="3.5" fill="none" stroke-linecap="round"/>`; }
   if (c.sown && s === 3) g += `<text x="50" y="58" text-anchor="middle" font-size="20" fill="#5a4630">gesät</text>`;
   if (c.c === 'totholz') g += [[10, 30, 90, 50], [5, 60, 80, 40], [20, 80, 95, 70], [15, 20, 70, 85]].map(([a, b, x, y]) => `<path d="M${a} ${b} L${x} ${y}" stroke="#6b4f2e" stroke-width="7" stroke-linecap="round"/>`).join('');
