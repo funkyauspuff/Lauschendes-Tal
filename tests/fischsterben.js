@@ -1,6 +1,6 @@
 // Fischsterben im Teich (v0.87): Der Rückblick nennt nur die Fische, die im Teich lebten.
 // Vorher stand dort immer „Rotfedern und Hechte trieben an der Oberfläche“, auch in Tälern ohne Hechte.
-require(process.argv[2] || require('path').join(__dirname,'..','sim-0.88.js')); const S = globalThis.TalSim; const fs = require('fs');
+require(process.argv[2] || require('path').join(__dirname,'..','sim-0.89.js')); const S = globalThis.TalSim; const fs = require('fs');
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const basis = JSON.parse(fs.readFileSync(process.env.TAL_BEISPIEL || require('path').join(__dirname,'fixtures','tal_beispiel.json'))).tal;
 const kopie = x => JSON.parse(JSON.stringify(x));

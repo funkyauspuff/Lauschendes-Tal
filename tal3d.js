@@ -1125,7 +1125,7 @@ $('bZeit').onclick = () => {
 // ---------- Hand anlegen ----------
 // Dieselben Taten wie auf der Karte, aus dem Kern (S.ACTIONS, S.actionState, S.applyAction), aber nur dort, wo du stehst.
 // Gehst du weiter, wechselt die Tafel mit dir zur nächsten Fläche. Was du getan hast, baut sich beim Schließen ins Tal.
-const WERKZEUGE = ['Hände', 'Spaten', 'Bauen', 'Sense', 'Sichel', 'Astschere', 'Säge', 'Hühner', 'Herden', 'Jagen', 'Bagger'];
+const WERKZEUGE = ['Hände', 'Spaten', 'Bauen', 'Sense', 'Sichel', 'Astschere', 'Säge', 'Hühner', 'Herden', 'Jagen'];
 const MONAT = { maerz: 'März', mai: 'Mai', juni: 'Juni', juli: 'Juli', august: 'Aug.', september: 'Sept.', oktober: 'Okt.' };
 const TIERTAT = ['weide', 'weide_fern', 'auslauf', 'pferch', 'pferch_umsetzen', 'pferch_abbauen', 'teich', 'vernaessen', 'biberrohr', 'zaun', 'zaun_weg'];
 let tafelI = -1, tafelMsg = '', heckeWahl = null, umbau = false, tiereNeu = false;
@@ -1204,7 +1204,7 @@ $('tafel').addEventListener('click', e => {
     else if (d.eigen) r = S.setEigenSaat(w, i);
     else if (d.mahd) r = S.setMahd(w, i, 'monat', d.mahd);
     else if (d.heuw) r = S.setHeu(w, i, d.heuw);
-    else if (d.act) { r = S.applyAction(w, d.ort ? +d.ort : i, d.act); const a = S.ACTIONS.find(x => x.id === d.act); if (r.ok && a && (['Herden', 'Hühner', 'Bagger'].includes(a.tool) || TIERTAT.includes(a.id))) tiereNeu = true; }
+    else if (d.act) { r = S.applyAction(w, d.ort ? +d.ort : i, d.act); const a = S.ACTIONS.find(x => x.id === d.act); if (r.ok && a && (['Herden', 'Hühner'].includes(a.tool) || TIERTAT.includes(a.id))) tiereNeu = true; }
   } catch (e) { r = { ok: false, why: 'Das ging nicht: ' + (e.message || e) }; console.error(e); }
   if (!r) return;
   if (r.ok === false) tafelMsg = r.why || 'Das geht hier gerade nicht.';

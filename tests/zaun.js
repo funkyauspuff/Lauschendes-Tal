@@ -1,6 +1,6 @@
 // Zaun auf Brachen und im Wald (v0.88): Ein Zaun hält Rehe, Hirsche und Weidetiere von jungen Gehölzen fern,
 // an einer Hecke, auf einer Brache und in einer Waldfläche. Eine Regel für alle Flächen. Und man kann ihn wieder abbauen.
-require(process.argv[2] || require('path').join(__dirname,'..','sim-0.88.js')); const S = globalThis.TalSim; const fs = require('fs');
+require(process.argv[2] || require('path').join(__dirname,'..','sim-0.89.js')); const S = globalThis.TalSim; const fs = require('fs');
 let fehler = 0; const pruef = (ok, text) => { console.log((ok ? 'ok   ' : 'FEHL ') + text); if (!ok) fehler++; };
 const basis = JSON.parse(fs.readFileSync(process.env.TAL_BEISPIEL || require('path').join(__dirname,'fixtures','tal_beispiel.json'))).tal;
 const kopie = x => JSON.parse(JSON.stringify(x));
